@@ -1,0 +1,5 @@
+eplusout.end: Indicates the completion status.
+eplusout.html: Contains the summary report in HTML format.
+eplusout.eso: Contains the time-series output data.
+eplusout.csv: Contains the comma-separated output data.
+eplusout.sql: Contains the SQL report.

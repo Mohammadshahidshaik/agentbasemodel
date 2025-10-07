@@ -1,0 +1,3475 @@
+
+OS:Version,
+  {a59d5e75-3a0a-4aeb-8c4a-7d8cfd40c00a}, !- Handle
+  3.8.0;                                  !- Version Identifier
+
+OS:SimulationControl,
+  {de42c269-8f28-4419-8c20-ec65d139f38b}, !- Handle
+  Yes,                                    !- Do Zone Sizing Calculation
+  Yes,                                    !- Do System Sizing Calculation
+  ,                                       !- Do Plant Sizing Calculation
+  Yes,                                    !- Run Simulation for Sizing Periods
+  Yes;                                    !- Run Simulation for Weather File Run Periods
+
+OS:Timestep,
+  {eede73e8-0ce8-4e53-90bf-10911e1d5f9f}, !- Handle
+  6;                                      !- Number of Timesteps per Hour
+
+OS:RunPeriod,
+  {8c92adc9-77e5-45b0-9489-1c90036f6983}, !- Handle
+  Run Period 1,                           !- Name
+  1,                                      !- Begin Month
+  1,                                      !- Begin Day of Month
+  12,                                     !- End Month
+  31,                                     !- End Day of Month
+  No,                                     !- Use Weather File Holidays and Special Days
+  No,                                     !- Use Weather File Daylight Saving Period
+  No,                                     !- Apply Weekend Holiday Rule
+  Yes,                                    !- Use Weather File Rain Indicators
+  Yes,                                    !- Use Weather File Snow Indicators
+  1;                                      !- Number of Times Runperiod to be Repeated
+
+OS:SurfaceConvectionAlgorithm:Inside,
+  {79c16739-2d02-4a08-8a16-8a4378a2e9cc}, !- Handle
+  TARP;                                   !- Algorithm
+
+OS:SurfaceConvectionAlgorithm:Outside,
+  {690bfc86-0abb-44d7-8c30-b7972b11d049}, !- Handle
+  DOE-2;                                  !- Algorithm
+
+OS:HeatBalanceAlgorithm,
+  {b0fb3e90-c081-4848-b3c4-fbb8089fed41}, !- Handle
+  ConductionTransferFunction,             !- Algorithm
+  200;                                    !- Surface Temperature Upper Limit {C}
+
+OS:ZoneAirHeatBalanceAlgorithm,
+  {874bd411-2903-4b28-a25d-40933501163f}, !- Handle
+  ,                                       !- Algorithm
+  ,                                       !- Do Space Heat Balance for Sizing
+  ;                                       !- Do Space Heat Balance for Simulation
+
+OS:ConvergenceLimits,
+  {8632c2b4-a545-4ba9-97d9-83c0c16d53a7}, !- Handle
+  1;                                      !- Minimum System Timestep {minutes}
+
+OS:ShadowCalculation,
+  {4ed54abb-6496-4037-bb40-f7d7574d3bb3}, !- Handle
+  PolygonClipping,                        !- Shading Calculation Method
+  ,                                       !- Shading Calculation Update Frequency Method
+  20,                                     !- Shading Calculation Update Frequency
+  15000,                                  !- Maximum Figures in Shadow Overlap Calculations
+  ,                                       !- Polygon Clipping Algorithm
+  512,                                    !- Pixel Counting Resolution
+  ,                                       !- Sky Diffuse Modeling Algorithm
+  No,                                     !- Output External Shading Calculation Results
+  No,                                     !- Disable Self-Shading Within Shading Zone Groups
+  No;                                     !- Disable Self-Shading From Shading Zone Groups to Other Zones
+
+OS:Site,
+  {ffa9919b-ca04-448f-9b03-9d39d9038450}, !- Handle
+  Site 1,                                 !- Name
+  41.77,                                  !- Latitude {deg}
+  -87.75,                                 !- Longitude {deg}
+  -6,                                     !- Time Zone {hr}
+  190,                                    !- Elevation {m}
+  ;                                       !- Terrain
+
+OS:Site:GroundTemperature:BuildingSurface,
+  {87777e6e-4fe5-4b3e-a19d-291b35d1fbd4}, !- Handle
+  19.527,                                 !- January Ground Temperature {C}
+  19.502,                                 !- February Ground Temperature {C}
+  19.536,                                 !- March Ground Temperature {C}
+  19.598,                                 !- April Ground Temperature {C}
+  20.002,                                 !- May Ground Temperature {C}
+  21.64,                                  !- June Ground Temperature {C}
+  22.225,                                 !- July Ground Temperature {C}
+  22.375,                                 !- August Ground Temperature {C}
+  21.449,                                 !- September Ground Temperature {C}
+  20.121,                                 !- October Ground Temperature {C}
+  19.802,                                 !- November Ground Temperature {C}
+  19.633;                                 !- December Ground Temperature {C}
+
+OS:Site:GroundTemperature:Deep,
+  {9e39700c-5dc3-4787-ace7-75f2f74c00c3}, !- Handle
+  19.527,                                 !- January Deep Ground Temperature {C}
+  19.502,                                 !- February Deep Ground Temperature {C}
+  19.536,                                 !- March Deep Ground Temperature {C}
+  19.598,                                 !- April Deep Ground Temperature {C}
+  20.002,                                 !- May Deep Ground Temperature {C}
+  21.64,                                  !- June Deep Ground Temperature {C}
+  22.225,                                 !- July Deep Ground Temperature {C}
+  22.375,                                 !- August Deep Ground Temperature {C}
+  21.449,                                 !- September Deep Ground Temperature {C}
+  20.121,                                 !- October Deep Ground Temperature {C}
+  19.802,                                 !- November Deep Ground Temperature {C}
+  19.633;                                 !- December Deep Ground Temperature {C}
+
+OS:Site:WaterMainsTemperature,
+  {3ce371d3-8ffd-4dfd-a9f4-d7b81b8a7953}, !- Handle
+  Correlation,                            !- Calculation Method
+  ,                                       !- Temperature Schedule Name
+  9.69,                                   !- Annual Average Outdoor Air Temperature {C}
+  28.1;                                   !- Maximum Difference In Monthly Average Outdoor Air Temperatures {deltaC}
+
+OS:SizingPeriod:DesignDay,
+  {d38f3af8-71ef-4aaf-a6c1-ce5733ce58c4}, !- Handle
+  Sizing Period Design Day 1,             !- Name
+  -20.6,                                  !- Maximum Dry-Bulb Temperature {C}
+  0,                                      !- Daily Dry-Bulb Temperature Range {deltaC}
+  99063,                                  !- Barometric Pressure {Pa}
+  4.9,                                    !- Wind Speed {m/s}
+  270,                                    !- Wind Direction {deg}
+  0,                                      !- Sky Clearness
+  No,                                     !- Rain Indicator
+  No,                                     !- Snow Indicator
+  21,                                     !- Day of Month
+  1,                                      !- Month
+  WinterDesignDay,                        !- Day Type
+  No,                                     !- Daylight Saving Time Indicator
+  WetBulb,                                !- Humidity Condition Type
+  ,                                       !- Humidity Condition Day Schedule Name
+  -20.6,                                  !- Wetbulb or DewPoint at Maximum Dry-Bulb {C}
+  ,                                       !- Humidity Ratio at Maximum Dry-Bulb {kgWater/kgDryAir}
+  ,                                       !- Enthalpy at Maximum Dry-Bulb {J/kg}
+  ;                                       !- Dry-Bulb Temperature Range Modifier Type
+
+OS:SizingPeriod:DesignDay,
+  {793a8f45-82b5-4561-9529-0f575c7216fd}, !- Handle
+  Sizing Period Design Day 2,             !- Name
+  33.2,                                   !- Maximum Dry-Bulb Temperature {C}
+  10.7,                                   !- Daily Dry-Bulb Temperature Range {deltaC}
+  99063,                                  !- Barometric Pressure {Pa}
+  5.3,                                    !- Wind Speed {m/s}
+  230,                                    !- Wind Direction {deg}
+  1,                                      !- Sky Clearness
+  No,                                     !- Rain Indicator
+  No,                                     !- Snow Indicator
+  21,                                     !- Day of Month
+  7,                                      !- Month
+  SummerDesignDay,                        !- Day Type
+  No,                                     !- Daylight Saving Time Indicator
+  WetBulb,                                !- Humidity Condition Type
+  ,                                       !- Humidity Condition Day Schedule Name
+  23.8,                                   !- Wetbulb or DewPoint at Maximum Dry-Bulb {C}
+  ,                                       !- Humidity Ratio at Maximum Dry-Bulb {kgWater/kgDryAir}
+  ,                                       !- Enthalpy at Maximum Dry-Bulb {J/kg}
+  ;                                       !- Dry-Bulb Temperature Range Modifier Type
+
+OS:ScheduleTypeLimits,
+  {733061ca-358e-4e6e-921a-7ea2852ce3b2}, !- Handle
+  Temperature,                            !- Name
+  -60,                                    !- Lower Limit Value
+  200,                                    !- Upper Limit Value
+  CONTINUOUS,                             !- Numeric Type
+  Temperature;                            !- Unit Type
+
+OS:DefaultScheduleSet,
+  {b1ddb3a5-bcf1-4b43-96df-35cd4abcde51}, !- Handle
+  Default Schedules,                      !- Name
+  ,                                       !- Hours of Operation Schedule Name
+  {47b9f4ea-1503-457f-af28-7e47424e1c79}, !- Number of People Schedule Name
+  {9b7f27bc-5d62-49bc-ad66-05fe923f1dc4}, !- People Activity Level Schedule Name
+  {21c8295c-deff-4905-aa14-cd8fb7251015}, !- Lighting Schedule Name
+  {72c7d486-7177-4cda-b794-c33738226991}, !- Electric Equipment Schedule Name
+  {b58d5ba3-e6f2-4bc4-99db-3792d04f2228}, !- Gas Equipment Schedule Name
+  {acb5964d-a0f1-4085-b3d0-493b1a46ec4b}, !- Hot Water Equipment Schedule Name
+  {b1b00e68-8ec3-484f-bc67-5b284cdeb8f0}, !- Infiltration Schedule Name
+  ,                                       !- Steam Equipment Schedule Name
+  ;                                       !- Other Equipment Schedule Name
+
+OS:Schedule:Ruleset,
+  {47b9f4ea-1503-457f-af28-7e47424e1c79}, !- Handle
+  Medium Office Number of People Schedule, !- Name
+  {6a59d405-8d8a-4c6b-a2e2-5c1fabb7dce3}, !- Schedule Type Limits Name
+  {05bf1bd5-9fdb-4d65-bc1d-81661e6ff3d9}, !- Default Day Schedule Name
+  {9319a4d6-e181-4147-886c-da5042e7ea47}; !- Summer Design Day Schedule Name
+
+OS:Schedule:Day,
+  {05bf1bd5-9fdb-4d65-bc1d-81661e6ff3d9}, !- Handle
+  Medium Office Number of People All Other Days Schedule, !- Name
+  {6a59d405-8d8a-4c6b-a2e2-5c1fabb7dce3}, !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  24,                                     !- Hour 1
+  0,                                      !- Minute 1
+  0;                                      !- Value Until Time 1
+
+OS:Schedule:Day,
+  {a7af86d6-ce5d-4f94-80c1-21cd9fc8b8e6}, !- Handle
+  Medium Office Number of People Summer Design Day Schedule, !- Name
+  ,                                       !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  6,                                      !- Hour 1
+  0,                                      !- Minute 1
+  0,                                      !- Value Until Time 1
+  22,                                     !- Hour 2
+  0,                                      !- Minute 2
+  1,                                      !- Value Until Time 2
+  24,                                     !- Hour 3
+  0,                                      !- Minute 3
+  0.05;                                   !- Value Until Time 3
+
+OS:Schedule:Day,
+  {9319a4d6-e181-4147-886c-da5042e7ea47}, !- Handle
+  Medium Office Number of People Summer Design Day Schedule 1, !- Name
+  {6a59d405-8d8a-4c6b-a2e2-5c1fabb7dce3}, !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  6,                                      !- Hour 1
+  0,                                      !- Minute 1
+  0,                                      !- Value Until Time 1
+  22,                                     !- Hour 2
+  0,                                      !- Minute 2
+  1,                                      !- Value Until Time 2
+  24,                                     !- Hour 3
+  0,                                      !- Minute 3
+  0.05;                                   !- Value Until Time 3
+
+OS:Schedule:Rule,
+  {3dfd92f7-d7ec-4d75-8370-406907d76a19}, !- Handle
+  Medium Office Number of People Schedule Weekdays Rule, !- Name
+  {47b9f4ea-1503-457f-af28-7e47424e1c79}, !- Schedule Ruleset Name
+  1,                                      !- Rule Order
+  {4d2f8f78-2b43-4957-a285-90ebb6dc0e2b}, !- Day Schedule Name
+  ,                                       !- Apply Sunday
+  Yes,                                    !- Apply Monday
+  Yes,                                    !- Apply Tuesday
+  Yes,                                    !- Apply Wednesday
+  Yes,                                    !- Apply Thursday
+  Yes;                                    !- Apply Friday
+
+OS:Schedule:Day,
+  {4d2f8f78-2b43-4957-a285-90ebb6dc0e2b}, !- Handle
+  Medium Office Number of People Weekdays Schedule, !- Name
+  {6a59d405-8d8a-4c6b-a2e2-5c1fabb7dce3}, !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  6,                                      !- Hour 1
+  0,                                      !- Minute 1
+  0,                                      !- Value Until Time 1
+  7,                                      !- Hour 2
+  0,                                      !- Minute 2
+  0.1,                                    !- Value Until Time 2
+  8,                                      !- Hour 3
+  0,                                      !- Minute 3
+  0.2,                                    !- Value Until Time 3
+  12,                                     !- Hour 4
+  0,                                      !- Minute 4
+  0.95,                                   !- Value Until Time 4
+  13,                                     !- Hour 5
+  0,                                      !- Minute 5
+  0.5,                                    !- Value Until Time 5
+  17,                                     !- Hour 6
+  0,                                      !- Minute 6
+  0.95,                                   !- Value Until Time 6
+  18,                                     !- Hour 7
+  0,                                      !- Minute 7
+  0.7,                                    !- Value Until Time 7
+  20,                                     !- Hour 8
+  0,                                      !- Minute 8
+  0.4,                                    !- Value Until Time 8
+  22,                                     !- Hour 9
+  0,                                      !- Minute 9
+  0.1,                                    !- Value Until Time 9
+  24,                                     !- Hour 10
+  0,                                      !- Minute 10
+  0.05;                                   !- Value Until Time 10
+
+OS:Schedule:Rule,
+  {047bb74a-0f42-4729-a1ff-1af4ab6995b4}, !- Handle
+  Medium Office Number of People Schedule Saturday Rule, !- Name
+  {47b9f4ea-1503-457f-af28-7e47424e1c79}, !- Schedule Ruleset Name
+  0,                                      !- Rule Order
+  {842c24fb-d8c4-45ed-bccd-59fcb7509af6}, !- Day Schedule Name
+  ,                                       !- Apply Sunday
+  ,                                       !- Apply Monday
+  ,                                       !- Apply Tuesday
+  ,                                       !- Apply Wednesday
+  ,                                       !- Apply Thursday
+  ,                                       !- Apply Friday
+  Yes;                                    !- Apply Saturday
+
+OS:Schedule:Day,
+  {842c24fb-d8c4-45ed-bccd-59fcb7509af6}, !- Handle
+  Medium Office Number of People Saturday Schedule, !- Name
+  {6a59d405-8d8a-4c6b-a2e2-5c1fabb7dce3}, !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  6,                                      !- Hour 1
+  0,                                      !- Minute 1
+  0,                                      !- Value Until Time 1
+  8,                                      !- Hour 2
+  0,                                      !- Minute 2
+  0.1,                                    !- Value Until Time 2
+  14,                                     !- Hour 3
+  0,                                      !- Minute 3
+  0.5,                                    !- Value Until Time 3
+  17,                                     !- Hour 4
+  0,                                      !- Minute 4
+  0.1,                                    !- Value Until Time 4
+  24,                                     !- Hour 5
+  0,                                      !- Minute 5
+  0;                                      !- Value Until Time 5
+
+OS:ScheduleTypeLimits,
+  {6a59d405-8d8a-4c6b-a2e2-5c1fabb7dce3}, !- Handle
+  Fractional,                             !- Name
+  0,                                      !- Lower Limit Value
+  1,                                      !- Upper Limit Value
+  Continuous;                             !- Numeric Type
+
+OS:Schedule:Ruleset,
+  {9b7f27bc-5d62-49bc-ad66-05fe923f1dc4}, !- Handle
+  Medium Office People Activity Level Schedule, !- Name
+  {cb71bdea-c89f-4925-b7e3-4b854c7ad1c5}, !- Schedule Type Limits Name
+  {d6c8108c-aee5-47e2-9e3f-9e5b8ebb34fa}; !- Default Day Schedule Name
+
+OS:Schedule:Day,
+  {d6c8108c-aee5-47e2-9e3f-9e5b8ebb34fa}, !- Handle
+  Medium Office People Activity Level All Days Schedule, !- Name
+  {cb71bdea-c89f-4925-b7e3-4b854c7ad1c5}, !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  24,                                     !- Hour 1
+  0,                                      !- Minute 1
+  120;                                    !- Value Until Time 1
+
+OS:ScheduleTypeLimits,
+  {cb71bdea-c89f-4925-b7e3-4b854c7ad1c5}, !- Handle
+  ActivityLevel,                          !- Name
+  0,                                      !- Lower Limit Value
+  ,                                       !- Upper Limit Value
+  Continuous,                             !- Numeric Type
+  ActivityLevel;                          !- Unit Type
+
+OS:Schedule:Ruleset,
+  {21c8295c-deff-4905-aa14-cd8fb7251015}, !- Handle
+  Medium Office Lighting Schedule,        !- Name
+  {6a59d405-8d8a-4c6b-a2e2-5c1fabb7dce3}, !- Schedule Type Limits Name
+  {b6dc0c71-280e-4653-a59d-ee0eeafd9048}, !- Default Day Schedule Name
+  {4b86c8b2-8cc5-4f56-8518-5689e0c1f080}, !- Summer Design Day Schedule Name
+  {bb647a63-cd6e-436d-a5d0-079678a5cdcf}; !- Winter Design Day Schedule Name
+
+OS:Schedule:Day,
+  {b6dc0c71-280e-4653-a59d-ee0eeafd9048}, !- Handle
+  Medium Office Lighting All Other Days Schedule, !- Name
+  {6a59d405-8d8a-4c6b-a2e2-5c1fabb7dce3}, !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  24,                                     !- Hour 1
+  0,                                      !- Minute 1
+  0.05;                                   !- Value Until Time 1
+
+OS:Schedule:Day,
+  {f17c6cbe-572a-4d8e-bf7b-7e35a0180298}, !- Handle
+  Medium Office Lighting Summer Design Day Schedule, !- Name
+  ,                                       !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  6,                                      !- Hour 1
+  0,                                      !- Minute 1
+  1,                                      !- Value Until Time 1
+  24,                                     !- Hour 2
+  0,                                      !- Minute 2
+  0;                                      !- Value Until Time 2
+
+OS:Schedule:Day,
+  {4b86c8b2-8cc5-4f56-8518-5689e0c1f080}, !- Handle
+  Medium Office Lighting Summer Design Day Schedule 1, !- Name
+  {6a59d405-8d8a-4c6b-a2e2-5c1fabb7dce3}, !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  6,                                      !- Hour 1
+  0,                                      !- Minute 1
+  1,                                      !- Value Until Time 1
+  24,                                     !- Hour 2
+  0,                                      !- Minute 2
+  0;                                      !- Value Until Time 2
+
+OS:Schedule:Day,
+  {29c6421a-1c50-427c-9b4b-290cb2470d01}, !- Handle
+  Medium Office Lighting Winter Design Day Schedule, !- Name
+  ,                                       !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  24,                                     !- Hour 1
+  0,                                      !- Minute 1
+  0;                                      !- Value Until Time 1
+
+OS:Schedule:Day,
+  {bb647a63-cd6e-436d-a5d0-079678a5cdcf}, !- Handle
+  Medium Office Lighting Winter Design Day Schedule 1, !- Name
+  {6a59d405-8d8a-4c6b-a2e2-5c1fabb7dce3}, !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  24,                                     !- Hour 1
+  0,                                      !- Minute 1
+  0;                                      !- Value Until Time 1
+
+OS:Schedule:Rule,
+  {c665bacc-b38a-4c11-86a5-4705110d1b68}, !- Handle
+  Medium Office Lighting Schedule Weekdays Rule, !- Name
+  {21c8295c-deff-4905-aa14-cd8fb7251015}, !- Schedule Ruleset Name
+  1,                                      !- Rule Order
+  {34a37ae4-2042-42b3-8847-31e3b590d039}, !- Day Schedule Name
+  ,                                       !- Apply Sunday
+  Yes,                                    !- Apply Monday
+  Yes,                                    !- Apply Tuesday
+  Yes,                                    !- Apply Wednesday
+  Yes,                                    !- Apply Thursday
+  Yes;                                    !- Apply Friday
+
+OS:Schedule:Day,
+  {34a37ae4-2042-42b3-8847-31e3b590d039}, !- Handle
+  Medium Office Lighting Weekdays Schedule, !- Name
+  {6a59d405-8d8a-4c6b-a2e2-5c1fabb7dce3}, !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  5,                                      !- Hour 1
+  0,                                      !- Minute 1
+  0.05,                                   !- Value Until Time 1
+  7,                                      !- Hour 2
+  0,                                      !- Minute 2
+  0.1,                                    !- Value Until Time 2
+  8,                                      !- Hour 3
+  0,                                      !- Minute 3
+  0.3,                                    !- Value Until Time 3
+  17,                                     !- Hour 4
+  0,                                      !- Minute 4
+  0.9,                                    !- Value Until Time 4
+  18,                                     !- Hour 5
+  0,                                      !- Minute 5
+  0.7,                                    !- Value Until Time 5
+  20,                                     !- Hour 6
+  0,                                      !- Minute 6
+  0.5,                                    !- Value Until Time 6
+  22,                                     !- Hour 7
+  0,                                      !- Minute 7
+  0.3,                                    !- Value Until Time 7
+  23,                                     !- Hour 8
+  0,                                      !- Minute 8
+  0.1,                                    !- Value Until Time 8
+  24,                                     !- Hour 9
+  0,                                      !- Minute 9
+  0.05;                                   !- Value Until Time 9
+
+OS:Schedule:Rule,
+  {2e9273e9-9666-4a38-8f0d-f2507a0d4b7d}, !- Handle
+  Medium Office Lighting Schedule Saturday Rule, !- Name
+  {21c8295c-deff-4905-aa14-cd8fb7251015}, !- Schedule Ruleset Name
+  0,                                      !- Rule Order
+  {24993de8-390c-40a6-93b5-9c212031d005}, !- Day Schedule Name
+  ,                                       !- Apply Sunday
+  ,                                       !- Apply Monday
+  ,                                       !- Apply Tuesday
+  ,                                       !- Apply Wednesday
+  ,                                       !- Apply Thursday
+  ,                                       !- Apply Friday
+  Yes;                                    !- Apply Saturday
+
+OS:Schedule:Day,
+  {24993de8-390c-40a6-93b5-9c212031d005}, !- Handle
+  Medium Office Lighting Saturday Schedule, !- Name
+  {6a59d405-8d8a-4c6b-a2e2-5c1fabb7dce3}, !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  6,                                      !- Hour 1
+  0,                                      !- Minute 1
+  0.05,                                   !- Value Until Time 1
+  8,                                      !- Hour 2
+  0,                                      !- Minute 2
+  0.1,                                    !- Value Until Time 2
+  14,                                     !- Hour 3
+  0,                                      !- Minute 3
+  0.5,                                    !- Value Until Time 3
+  17,                                     !- Hour 4
+  0,                                      !- Minute 4
+  0.15,                                   !- Value Until Time 4
+  24,                                     !- Hour 5
+  0,                                      !- Minute 5
+  0.05;                                   !- Value Until Time 5
+
+OS:Schedule:Ruleset,
+  {72c7d486-7177-4cda-b794-c33738226991}, !- Handle
+  Medium Office Electric Equipment Schedule, !- Name
+  {6a59d405-8d8a-4c6b-a2e2-5c1fabb7dce3}, !- Schedule Type Limits Name
+  {b51dd413-2aa5-4e21-8129-e3e1b0f89168}, !- Default Day Schedule Name
+  {7641b8bd-1201-4035-98e2-13087c658b06}, !- Summer Design Day Schedule Name
+  {4060697d-d5a8-41d8-af09-37dc2614892f}; !- Winter Design Day Schedule Name
+
+OS:Schedule:Day,
+  {b51dd413-2aa5-4e21-8129-e3e1b0f89168}, !- Handle
+  Medium Office Electric Equipment All Other Days Schedule, !- Name
+  {6a59d405-8d8a-4c6b-a2e2-5c1fabb7dce3}, !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  24,                                     !- Hour 1
+  0,                                      !- Minute 1
+  0.3;                                    !- Value Until Time 1
+
+OS:Schedule:Day,
+  {5b6ea14a-30cf-4894-b6c6-aa7481614b90}, !- Handle
+  Medium Office Electric Equipment Summer Design Day Schedule, !- Name
+  ,                                       !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  6,                                      !- Hour 1
+  0,                                      !- Minute 1
+  1,                                      !- Value Until Time 1
+  24,                                     !- Hour 2
+  0,                                      !- Minute 2
+  0;                                      !- Value Until Time 2
+
+OS:Schedule:Day,
+  {7641b8bd-1201-4035-98e2-13087c658b06}, !- Handle
+  Medium Office Electric Equipment Summer Design Day Schedule 1, !- Name
+  {6a59d405-8d8a-4c6b-a2e2-5c1fabb7dce3}, !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  6,                                      !- Hour 1
+  0,                                      !- Minute 1
+  1,                                      !- Value Until Time 1
+  24,                                     !- Hour 2
+  0,                                      !- Minute 2
+  0;                                      !- Value Until Time 2
+
+OS:Schedule:Day,
+  {7ebd6181-a39a-44ca-ad47-de2d27d530a1}, !- Handle
+  Medium Office Electric Equipment Winter Design Day Schedule, !- Name
+  ,                                       !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  24,                                     !- Hour 1
+  0,                                      !- Minute 1
+  0;                                      !- Value Until Time 1
+
+OS:Schedule:Day,
+  {4060697d-d5a8-41d8-af09-37dc2614892f}, !- Handle
+  Medium Office Electric Equipment Winter Design Day Schedule 1, !- Name
+  {6a59d405-8d8a-4c6b-a2e2-5c1fabb7dce3}, !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  24,                                     !- Hour 1
+  0,                                      !- Minute 1
+  0;                                      !- Value Until Time 1
+
+OS:Schedule:Rule,
+  {73cc4ff8-fe70-4aa4-9a41-5badc21ccf97}, !- Handle
+  Medium Office Electric Equipment Schedule Weekdays Rule, !- Name
+  {72c7d486-7177-4cda-b794-c33738226991}, !- Schedule Ruleset Name
+  1,                                      !- Rule Order
+  {dd300001-a58a-4177-9077-6b1a56a3b31a}, !- Day Schedule Name
+  ,                                       !- Apply Sunday
+  Yes,                                    !- Apply Monday
+  Yes,                                    !- Apply Tuesday
+  Yes,                                    !- Apply Wednesday
+  Yes,                                    !- Apply Thursday
+  Yes;                                    !- Apply Friday
+
+OS:Schedule:Day,
+  {dd300001-a58a-4177-9077-6b1a56a3b31a}, !- Handle
+  Medium Office Electric Equipment Weekdays Schedule, !- Name
+  {6a59d405-8d8a-4c6b-a2e2-5c1fabb7dce3}, !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  8,                                      !- Hour 1
+  0,                                      !- Minute 1
+  0.4,                                    !- Value Until Time 1
+  12,                                     !- Hour 2
+  0,                                      !- Minute 2
+  0.9,                                    !- Value Until Time 2
+  13,                                     !- Hour 3
+  0,                                      !- Minute 3
+  0.8,                                    !- Value Until Time 3
+  17,                                     !- Hour 4
+  0,                                      !- Minute 4
+  0.9,                                    !- Value Until Time 4
+  18,                                     !- Hour 5
+  0,                                      !- Minute 5
+  0.8,                                    !- Value Until Time 5
+  20,                                     !- Hour 6
+  0,                                      !- Minute 6
+  0.6,                                    !- Value Until Time 6
+  22,                                     !- Hour 7
+  0,                                      !- Minute 7
+  0.5,                                    !- Value Until Time 7
+  24,                                     !- Hour 8
+  0,                                      !- Minute 8
+  0.4;                                    !- Value Until Time 8
+
+OS:Schedule:Rule,
+  {65595477-2732-4677-b9d4-4b3ffd8552e2}, !- Handle
+  Medium Office Electric Equipment Schedule Saturday Rule, !- Name
+  {72c7d486-7177-4cda-b794-c33738226991}, !- Schedule Ruleset Name
+  0,                                      !- Rule Order
+  {29b4fa18-852f-4cfd-8981-e3d2561f5b8c}, !- Day Schedule Name
+  ,                                       !- Apply Sunday
+  ,                                       !- Apply Monday
+  ,                                       !- Apply Tuesday
+  ,                                       !- Apply Wednesday
+  ,                                       !- Apply Thursday
+  ,                                       !- Apply Friday
+  Yes;                                    !- Apply Saturday
+
+OS:Schedule:Day,
+  {29b4fa18-852f-4cfd-8981-e3d2561f5b8c}, !- Handle
+  Medium Office Electric Equipment Saturday Schedule, !- Name
+  {6a59d405-8d8a-4c6b-a2e2-5c1fabb7dce3}, !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  6,                                      !- Hour 1
+  0,                                      !- Minute 1
+  0.3,                                    !- Value Until Time 1
+  8,                                      !- Hour 2
+  0,                                      !- Minute 2
+  0.4,                                    !- Value Until Time 2
+  14,                                     !- Hour 3
+  0,                                      !- Minute 3
+  0.5,                                    !- Value Until Time 3
+  17,                                     !- Hour 4
+  0,                                      !- Minute 4
+  0.35,                                   !- Value Until Time 4
+  24,                                     !- Hour 5
+  0,                                      !- Minute 5
+  0.3;                                    !- Value Until Time 5
+
+OS:Schedule:Ruleset,
+  {b58d5ba3-e6f2-4bc4-99db-3792d04f2228}, !- Handle
+  Medium Office Gas Equipment Schedule,   !- Name
+  {6a59d405-8d8a-4c6b-a2e2-5c1fabb7dce3}, !- Schedule Type Limits Name
+  {076fc619-6458-4a17-a5ec-a075bc6f48c6}, !- Default Day Schedule Name
+  {b0aba41e-c3d3-40f9-ac6d-a2ce64ab8c9a}, !- Summer Design Day Schedule Name
+  {63202078-2eec-4264-98b1-68b526dd50b6}; !- Winter Design Day Schedule Name
+
+OS:Schedule:Day,
+  {076fc619-6458-4a17-a5ec-a075bc6f48c6}, !- Handle
+  Medium Office Gas Equipment All Other Days Schedule, !- Name
+  {6a59d405-8d8a-4c6b-a2e2-5c1fabb7dce3}, !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  24,                                     !- Hour 1
+  0,                                      !- Minute 1
+  0.3;                                    !- Value Until Time 1
+
+OS:Schedule:Day,
+  {fde828eb-748d-4cd1-92f1-4b45cdc73047}, !- Handle
+  Medium Office Gas Equipment Summer Design Day Schedule, !- Name
+  ,                                       !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  6,                                      !- Hour 1
+  0,                                      !- Minute 1
+  1,                                      !- Value Until Time 1
+  24,                                     !- Hour 2
+  0,                                      !- Minute 2
+  0;                                      !- Value Until Time 2
+
+OS:Schedule:Day,
+  {b0aba41e-c3d3-40f9-ac6d-a2ce64ab8c9a}, !- Handle
+  Medium Office Gas Equipment Summer Design Day Schedule 1, !- Name
+  {6a59d405-8d8a-4c6b-a2e2-5c1fabb7dce3}, !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  6,                                      !- Hour 1
+  0,                                      !- Minute 1
+  1,                                      !- Value Until Time 1
+  24,                                     !- Hour 2
+  0,                                      !- Minute 2
+  0;                                      !- Value Until Time 2
+
+OS:Schedule:Day,
+  {fe5b64bf-a634-4d90-a2cc-57e27075ad43}, !- Handle
+  Medium Office Gas Equipment Winter Design Day Schedule, !- Name
+  ,                                       !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  24,                                     !- Hour 1
+  0,                                      !- Minute 1
+  0;                                      !- Value Until Time 1
+
+OS:Schedule:Day,
+  {63202078-2eec-4264-98b1-68b526dd50b6}, !- Handle
+  Medium Office Gas Equipment Winter Design Day Schedule 1, !- Name
+  {6a59d405-8d8a-4c6b-a2e2-5c1fabb7dce3}, !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  24,                                     !- Hour 1
+  0,                                      !- Minute 1
+  0;                                      !- Value Until Time 1
+
+OS:Schedule:Rule,
+  {aa842536-3550-4b5c-869b-aa66ba74d965}, !- Handle
+  Medium Office Gas Equipment Schedule Weekdays Rule, !- Name
+  {b58d5ba3-e6f2-4bc4-99db-3792d04f2228}, !- Schedule Ruleset Name
+  1,                                      !- Rule Order
+  {9eaf2a46-b00c-42f3-aa5b-d9a658923855}, !- Day Schedule Name
+  ,                                       !- Apply Sunday
+  Yes,                                    !- Apply Monday
+  Yes,                                    !- Apply Tuesday
+  Yes,                                    !- Apply Wednesday
+  Yes,                                    !- Apply Thursday
+  Yes;                                    !- Apply Friday
+
+OS:Schedule:Day,
+  {9eaf2a46-b00c-42f3-aa5b-d9a658923855}, !- Handle
+  Medium Office Gas Equipment Weekdays Schedule, !- Name
+  {6a59d405-8d8a-4c6b-a2e2-5c1fabb7dce3}, !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  8,                                      !- Hour 1
+  0,                                      !- Minute 1
+  0.4,                                    !- Value Until Time 1
+  12,                                     !- Hour 2
+  0,                                      !- Minute 2
+  0.9,                                    !- Value Until Time 2
+  13,                                     !- Hour 3
+  0,                                      !- Minute 3
+  0.8,                                    !- Value Until Time 3
+  17,                                     !- Hour 4
+  0,                                      !- Minute 4
+  0.9,                                    !- Value Until Time 4
+  18,                                     !- Hour 5
+  0,                                      !- Minute 5
+  0.8,                                    !- Value Until Time 5
+  20,                                     !- Hour 6
+  0,                                      !- Minute 6
+  0.6,                                    !- Value Until Time 6
+  22,                                     !- Hour 7
+  0,                                      !- Minute 7
+  0.5,                                    !- Value Until Time 7
+  24,                                     !- Hour 8
+  0,                                      !- Minute 8
+  0.4;                                    !- Value Until Time 8
+
+OS:Schedule:Rule,
+  {d601bb04-65de-411b-844a-d72b2a4c1fb3}, !- Handle
+  Medium Office Gas Equipment Schedule Saturday Rule, !- Name
+  {b58d5ba3-e6f2-4bc4-99db-3792d04f2228}, !- Schedule Ruleset Name
+  0,                                      !- Rule Order
+  {6715e7bb-7d8e-4feb-8451-1c7af4dd9074}, !- Day Schedule Name
+  ,                                       !- Apply Sunday
+  ,                                       !- Apply Monday
+  ,                                       !- Apply Tuesday
+  ,                                       !- Apply Wednesday
+  ,                                       !- Apply Thursday
+  ,                                       !- Apply Friday
+  Yes;                                    !- Apply Saturday
+
+OS:Schedule:Day,
+  {6715e7bb-7d8e-4feb-8451-1c7af4dd9074}, !- Handle
+  Medium Office Gas Equipment Saturday Schedule, !- Name
+  {6a59d405-8d8a-4c6b-a2e2-5c1fabb7dce3}, !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  6,                                      !- Hour 1
+  0,                                      !- Minute 1
+  0.3,                                    !- Value Until Time 1
+  8,                                      !- Hour 2
+  0,                                      !- Minute 2
+  0.4,                                    !- Value Until Time 2
+  14,                                     !- Hour 3
+  0,                                      !- Minute 3
+  0.5,                                    !- Value Until Time 3
+  17,                                     !- Hour 4
+  0,                                      !- Minute 4
+  0.35,                                   !- Value Until Time 4
+  24,                                     !- Hour 5
+  0,                                      !- Minute 5
+  0.3;                                    !- Value Until Time 5
+
+OS:Schedule:Ruleset,
+  {acb5964d-a0f1-4085-b3d0-493b1a46ec4b}, !- Handle
+  Medium Office Hot Water Equipment Schedule, !- Name
+  {6a59d405-8d8a-4c6b-a2e2-5c1fabb7dce3}, !- Schedule Type Limits Name
+  {95cce020-f7b3-462a-8698-c6e21fcbcb7b}, !- Default Day Schedule Name
+  {7d455f6e-1520-4c95-9e94-a81fa0603467}, !- Summer Design Day Schedule Name
+  {2eab082f-9913-400e-8fb9-45cc69ae1b5c}; !- Winter Design Day Schedule Name
+
+OS:Schedule:Day,
+  {95cce020-f7b3-462a-8698-c6e21fcbcb7b}, !- Handle
+  Medium Office Hot Water Equipment Default Schedule, !- Name
+  {6a59d405-8d8a-4c6b-a2e2-5c1fabb7dce3}, !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  5,                                      !- Hour 1
+  0,                                      !- Minute 1
+  0.04,                                   !- Value Until Time 1
+  6,                                      !- Hour 2
+  0,                                      !- Minute 2
+  0.07,                                   !- Value Until Time 2
+  11,                                     !- Hour 3
+  0,                                      !- Minute 3
+  0.04,                                   !- Value Until Time 3
+  13,                                     !- Hour 4
+  0,                                      !- Minute 4
+  0.06,                                   !- Value Until Time 4
+  14,                                     !- Hour 5
+  0,                                      !- Minute 5
+  0.09,                                   !- Value Until Time 5
+  15,                                     !- Hour 6
+  0,                                      !- Minute 6
+  0.06,                                   !- Value Until Time 6
+  21,                                     !- Hour 7
+  0,                                      !- Minute 7
+  0.04,                                   !- Value Until Time 7
+  22,                                     !- Hour 8
+  0,                                      !- Minute 8
+  0.07,                                   !- Value Until Time 8
+  24,                                     !- Hour 9
+  0,                                      !- Minute 9
+  0.04;                                   !- Value Until Time 9
+
+OS:Schedule:Day,
+  {0cc67d6a-8d3b-4b03-9a17-6ba6a68329ef}, !- Handle
+  Medium Office Hot Water Equipment Summer Design Day Schedule, !- Name
+  ,                                       !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  5,                                      !- Hour 1
+  0,                                      !- Minute 1
+  0.05,                                   !- Value Until Time 1
+  6,                                      !- Hour 2
+  0,                                      !- Minute 2
+  0.08,                                   !- Value Until Time 2
+  7,                                      !- Hour 3
+  0,                                      !- Minute 3
+  0.07,                                   !- Value Until Time 3
+  8,                                      !- Hour 4
+  0,                                      !- Minute 4
+  0.19,                                   !- Value Until Time 4
+  9,                                      !- Hour 5
+  0,                                      !- Minute 5
+  0.35,                                   !- Value Until Time 5
+  10,                                     !- Hour 6
+  0,                                      !- Minute 6
+  0.38,                                   !- Value Until Time 6
+  11,                                     !- Hour 7
+  0,                                      !- Minute 7
+  0.39,                                   !- Value Until Time 7
+  12,                                     !- Hour 8
+  0,                                      !- Minute 8
+  0.47,                                   !- Value Until Time 8
+  13,                                     !- Hour 9
+  0,                                      !- Minute 9
+  0.57,                                   !- Value Until Time 9
+  14,                                     !- Hour 10
+  0,                                      !- Minute 10
+  0.54,                                   !- Value Until Time 10
+  15,                                     !- Hour 11
+  0,                                      !- Minute 11
+  0.34,                                   !- Value Until Time 11
+  16,                                     !- Hour 12
+  0,                                      !- Minute 12
+  0.33,                                   !- Value Until Time 12
+  17,                                     !- Hour 13
+  0,                                      !- Minute 13
+  0.44,                                   !- Value Until Time 13
+  18,                                     !- Hour 14
+  0,                                      !- Minute 14
+  0.26,                                   !- Value Until Time 14
+  19,                                     !- Hour 15
+  0,                                      !- Minute 15
+  0.21,                                   !- Value Until Time 15
+  20,                                     !- Hour 16
+  0,                                      !- Minute 16
+  0.15,                                   !- Value Until Time 16
+  21,                                     !- Hour 17
+  0,                                      !- Minute 17
+  0.17,                                   !- Value Until Time 17
+  22,                                     !- Hour 18
+  0,                                      !- Minute 18
+  0.08,                                   !- Value Until Time 18
+  24,                                     !- Hour 19
+  0,                                      !- Minute 19
+  0.05;                                   !- Value Until Time 19
+
+OS:Schedule:Day,
+  {7d455f6e-1520-4c95-9e94-a81fa0603467}, !- Handle
+  Medium Office Hot Water Equipment Summer Design Day Schedule 1, !- Name
+  {6a59d405-8d8a-4c6b-a2e2-5c1fabb7dce3}, !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  5,                                      !- Hour 1
+  0,                                      !- Minute 1
+  0.05,                                   !- Value Until Time 1
+  6,                                      !- Hour 2
+  0,                                      !- Minute 2
+  0.08,                                   !- Value Until Time 2
+  7,                                      !- Hour 3
+  0,                                      !- Minute 3
+  0.07,                                   !- Value Until Time 3
+  8,                                      !- Hour 4
+  0,                                      !- Minute 4
+  0.19,                                   !- Value Until Time 4
+  9,                                      !- Hour 5
+  0,                                      !- Minute 5
+  0.35,                                   !- Value Until Time 5
+  10,                                     !- Hour 6
+  0,                                      !- Minute 6
+  0.38,                                   !- Value Until Time 6
+  11,                                     !- Hour 7
+  0,                                      !- Minute 7
+  0.39,                                   !- Value Until Time 7
+  12,                                     !- Hour 8
+  0,                                      !- Minute 8
+  0.47,                                   !- Value Until Time 8
+  13,                                     !- Hour 9
+  0,                                      !- Minute 9
+  0.57,                                   !- Value Until Time 9
+  14,                                     !- Hour 10
+  0,                                      !- Minute 10
+  0.54,                                   !- Value Until Time 10
+  15,                                     !- Hour 11
+  0,                                      !- Minute 11
+  0.34,                                   !- Value Until Time 11
+  16,                                     !- Hour 12
+  0,                                      !- Minute 12
+  0.33,                                   !- Value Until Time 12
+  17,                                     !- Hour 13
+  0,                                      !- Minute 13
+  0.44,                                   !- Value Until Time 13
+  18,                                     !- Hour 14
+  0,                                      !- Minute 14
+  0.26,                                   !- Value Until Time 14
+  19,                                     !- Hour 15
+  0,                                      !- Minute 15
+  0.21,                                   !- Value Until Time 15
+  20,                                     !- Hour 16
+  0,                                      !- Minute 16
+  0.15,                                   !- Value Until Time 16
+  21,                                     !- Hour 17
+  0,                                      !- Minute 17
+  0.17,                                   !- Value Until Time 17
+  22,                                     !- Hour 18
+  0,                                      !- Minute 18
+  0.08,                                   !- Value Until Time 18
+  24,                                     !- Hour 19
+  0,                                      !- Minute 19
+  0.05;                                   !- Value Until Time 19
+
+OS:Schedule:Rule,
+  {38b1e9b6-3d38-44c5-b8b7-d49f026d9c40}, !- Handle
+  Medium Office Hot Water Schedule Weekdays Rule, !- Name
+  {acb5964d-a0f1-4085-b3d0-493b1a46ec4b}, !- Schedule Ruleset Name
+  1,                                      !- Rule Order
+  {5248bb05-9f97-4181-b9c2-c6e361656361}, !- Day Schedule Name
+  ,                                       !- Apply Sunday
+  Yes,                                    !- Apply Monday
+  Yes,                                    !- Apply Tuesday
+  Yes,                                    !- Apply Wednesday
+  Yes,                                    !- Apply Thursday
+  Yes;                                    !- Apply Friday
+
+OS:Schedule:Day,
+  {5248bb05-9f97-4181-b9c2-c6e361656361}, !- Handle
+  Medium Office Hot Water Equipment Weekdays Schedule, !- Name
+  {6a59d405-8d8a-4c6b-a2e2-5c1fabb7dce3}, !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  5,                                      !- Hour 1
+  0,                                      !- Minute 1
+  0.05,                                   !- Value Until Time 1
+  6,                                      !- Hour 2
+  0,                                      !- Minute 2
+  0.08,                                   !- Value Until Time 2
+  7,                                      !- Hour 3
+  0,                                      !- Minute 3
+  0.07,                                   !- Value Until Time 3
+  8,                                      !- Hour 4
+  0,                                      !- Minute 4
+  0.19,                                   !- Value Until Time 4
+  9,                                      !- Hour 5
+  0,                                      !- Minute 5
+  0.35,                                   !- Value Until Time 5
+  10,                                     !- Hour 6
+  0,                                      !- Minute 6
+  0.38,                                   !- Value Until Time 6
+  11,                                     !- Hour 7
+  0,                                      !- Minute 7
+  0.39,                                   !- Value Until Time 7
+  12,                                     !- Hour 8
+  0,                                      !- Minute 8
+  0.47,                                   !- Value Until Time 8
+  13,                                     !- Hour 9
+  0,                                      !- Minute 9
+  0.57,                                   !- Value Until Time 9
+  14,                                     !- Hour 10
+  0,                                      !- Minute 10
+  0.54,                                   !- Value Until Time 10
+  15,                                     !- Hour 11
+  0,                                      !- Minute 11
+  0.34,                                   !- Value Until Time 11
+  16,                                     !- Hour 12
+  0,                                      !- Minute 12
+  0.33,                                   !- Value Until Time 12
+  17,                                     !- Hour 13
+  0,                                      !- Minute 13
+  0.44,                                   !- Value Until Time 13
+  18,                                     !- Hour 14
+  0,                                      !- Minute 14
+  0.26,                                   !- Value Until Time 14
+  19,                                     !- Hour 15
+  0,                                      !- Minute 15
+  0.21,                                   !- Value Until Time 15
+  20,                                     !- Hour 16
+  0,                                      !- Minute 16
+  0.15,                                   !- Value Until Time 16
+  21,                                     !- Hour 17
+  0,                                      !- Minute 17
+  0.17,                                   !- Value Until Time 17
+  22,                                     !- Hour 18
+  0,                                      !- Minute 18
+  0.08,                                   !- Value Until Time 18
+  24,                                     !- Hour 19
+  0,                                      !- Minute 19
+  0.05;                                   !- Value Until Time 19
+
+OS:Schedule:Day,
+  {52a9f0e4-8cb6-4dc2-a0ac-e7180d783757}, !- Handle
+  Medium Office Hot Water Equipment Winter Design Day Schedule, !- Name
+  ,                                       !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  5,                                      !- Hour 1
+  0,                                      !- Minute 1
+  0.05,                                   !- Value Until Time 1
+  6,                                      !- Hour 2
+  0,                                      !- Minute 2
+  0.08,                                   !- Value Until Time 2
+  7,                                      !- Hour 3
+  0,                                      !- Minute 3
+  0.07,                                   !- Value Until Time 3
+  8,                                      !- Hour 4
+  0,                                      !- Minute 4
+  0.11,                                   !- Value Until Time 4
+  9,                                      !- Hour 5
+  0,                                      !- Minute 5
+  0.15,                                   !- Value Until Time 5
+  10,                                     !- Hour 6
+  0,                                      !- Minute 6
+  0.21,                                   !- Value Until Time 6
+  11,                                     !- Hour 7
+  0,                                      !- Minute 7
+  0.19,                                   !- Value Until Time 7
+  12,                                     !- Hour 8
+  0,                                      !- Minute 8
+  0.23,                                   !- Value Until Time 8
+  13,                                     !- Hour 9
+  0,                                      !- Minute 9
+  0.2,                                    !- Value Until Time 9
+  14,                                     !- Hour 10
+  0,                                      !- Minute 10
+  0.19,                                   !- Value Until Time 10
+  15,                                     !- Hour 11
+  0,                                      !- Minute 11
+  0.15,                                   !- Value Until Time 11
+  16,                                     !- Hour 12
+  0,                                      !- Minute 12
+  0.13,                                   !- Value Until Time 12
+  17,                                     !- Hour 13
+  0,                                      !- Minute 13
+  0.14,                                   !- Value Until Time 13
+  21,                                     !- Hour 14
+  0,                                      !- Minute 14
+  0.07,                                   !- Value Until Time 14
+  22,                                     !- Hour 15
+  0,                                      !- Minute 15
+  0.09,                                   !- Value Until Time 15
+  24,                                     !- Hour 16
+  0,                                      !- Minute 16
+  0.05;                                   !- Value Until Time 16
+
+OS:Schedule:Day,
+  {2eab082f-9913-400e-8fb9-45cc69ae1b5c}, !- Handle
+  Medium Office Hot Water Equipment Winter Design Day Schedule 1, !- Name
+  {6a59d405-8d8a-4c6b-a2e2-5c1fabb7dce3}, !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  5,                                      !- Hour 1
+  0,                                      !- Minute 1
+  0.05,                                   !- Value Until Time 1
+  6,                                      !- Hour 2
+  0,                                      !- Minute 2
+  0.08,                                   !- Value Until Time 2
+  7,                                      !- Hour 3
+  0,                                      !- Minute 3
+  0.07,                                   !- Value Until Time 3
+  8,                                      !- Hour 4
+  0,                                      !- Minute 4
+  0.11,                                   !- Value Until Time 4
+  9,                                      !- Hour 5
+  0,                                      !- Minute 5
+  0.15,                                   !- Value Until Time 5
+  10,                                     !- Hour 6
+  0,                                      !- Minute 6
+  0.21,                                   !- Value Until Time 6
+  11,                                     !- Hour 7
+  0,                                      !- Minute 7
+  0.19,                                   !- Value Until Time 7
+  12,                                     !- Hour 8
+  0,                                      !- Minute 8
+  0.23,                                   !- Value Until Time 8
+  13,                                     !- Hour 9
+  0,                                      !- Minute 9
+  0.2,                                    !- Value Until Time 9
+  14,                                     !- Hour 10
+  0,                                      !- Minute 10
+  0.19,                                   !- Value Until Time 10
+  15,                                     !- Hour 11
+  0,                                      !- Minute 11
+  0.15,                                   !- Value Until Time 11
+  16,                                     !- Hour 12
+  0,                                      !- Minute 12
+  0.13,                                   !- Value Until Time 12
+  17,                                     !- Hour 13
+  0,                                      !- Minute 13
+  0.14,                                   !- Value Until Time 13
+  21,                                     !- Hour 14
+  0,                                      !- Minute 14
+  0.07,                                   !- Value Until Time 14
+  22,                                     !- Hour 15
+  0,                                      !- Minute 15
+  0.09,                                   !- Value Until Time 15
+  24,                                     !- Hour 16
+  0,                                      !- Minute 16
+  0.05;                                   !- Value Until Time 16
+
+OS:Schedule:Rule,
+  {80a868cc-8655-41cf-9920-ff8c2c2f2609}, !- Handle
+  Medium Office Hot Water Schedule Saturday Rule, !- Name
+  {acb5964d-a0f1-4085-b3d0-493b1a46ec4b}, !- Schedule Ruleset Name
+  0,                                      !- Rule Order
+  {2ecfc790-e353-4ec7-8236-de10e770fdcb}, !- Day Schedule Name
+  ,                                       !- Apply Sunday
+  ,                                       !- Apply Monday
+  ,                                       !- Apply Tuesday
+  ,                                       !- Apply Wednesday
+  ,                                       !- Apply Thursday
+  ,                                       !- Apply Friday
+  Yes;                                    !- Apply Saturday
+
+OS:Schedule:Day,
+  {2ecfc790-e353-4ec7-8236-de10e770fdcb}, !- Handle
+  Medium Office Hot Water Equipment Saturday Schedule, !- Name
+  {6a59d405-8d8a-4c6b-a2e2-5c1fabb7dce3}, !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  5,                                      !- Hour 1
+  0,                                      !- Minute 1
+  0.05,                                   !- Value Until Time 1
+  6,                                      !- Hour 2
+  0,                                      !- Minute 2
+  0.08,                                   !- Value Until Time 2
+  7,                                      !- Hour 3
+  0,                                      !- Minute 3
+  0.07,                                   !- Value Until Time 3
+  8,                                      !- Hour 4
+  0,                                      !- Minute 4
+  0.11,                                   !- Value Until Time 4
+  9,                                      !- Hour 5
+  0,                                      !- Minute 5
+  0.15,                                   !- Value Until Time 5
+  10,                                     !- Hour 6
+  0,                                      !- Minute 6
+  0.21,                                   !- Value Until Time 6
+  11,                                     !- Hour 7
+  0,                                      !- Minute 7
+  0.19,                                   !- Value Until Time 7
+  12,                                     !- Hour 8
+  0,                                      !- Minute 8
+  0.23,                                   !- Value Until Time 8
+  13,                                     !- Hour 9
+  0,                                      !- Minute 9
+  0.2,                                    !- Value Until Time 9
+  14,                                     !- Hour 10
+  0,                                      !- Minute 10
+  0.19,                                   !- Value Until Time 10
+  15,                                     !- Hour 11
+  0,                                      !- Minute 11
+  0.15,                                   !- Value Until Time 11
+  16,                                     !- Hour 12
+  0,                                      !- Minute 12
+  0.13,                                   !- Value Until Time 12
+  17,                                     !- Hour 13
+  0,                                      !- Minute 13
+  0.14,                                   !- Value Until Time 13
+  21,                                     !- Hour 14
+  0,                                      !- Minute 14
+  0.07,                                   !- Value Until Time 14
+  22,                                     !- Hour 15
+  0,                                      !- Minute 15
+  0.09,                                   !- Value Until Time 15
+  24,                                     !- Hour 16
+  0,                                      !- Minute 16
+  0.05;                                   !- Value Until Time 16
+
+OS:Schedule:Ruleset,
+  {b1b00e68-8ec3-484f-bc67-5b284cdeb8f0}, !- Handle
+  Medium Office Infiltration Schedule,    !- Name
+  {6a59d405-8d8a-4c6b-a2e2-5c1fabb7dce3}, !- Schedule Type Limits Name
+  {2958002c-5cde-4ed0-909d-74badbbb84b4}, !- Default Day Schedule Name
+  {b4e91f1b-cd53-4ada-a206-1e3175b501b4}, !- Summer Design Day Schedule Name
+  {c2e3914b-dc35-4a5a-a3f9-254e7eccbba3}; !- Winter Design Day Schedule Name
+
+OS:Schedule:Day,
+  {2958002c-5cde-4ed0-909d-74badbbb84b4}, !- Handle
+  Medium Office Infiltration Default Schedule, !- Name
+  {6a59d405-8d8a-4c6b-a2e2-5c1fabb7dce3}, !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  24,                                     !- Hour 1
+  0,                                      !- Minute 1
+  1;                                      !- Value Until Time 1
+
+OS:Schedule:Day,
+  {0d607b89-23c6-409c-9be1-343aa5e0a866}, !- Handle
+  Medium Office Infiltration Summer Design Day Schedule, !- Name
+  ,                                       !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  6,                                      !- Hour 1
+  0,                                      !- Minute 1
+  1,                                      !- Value Until Time 1
+  22,                                     !- Hour 2
+  0,                                      !- Minute 2
+  0.25,                                   !- Value Until Time 2
+  24,                                     !- Hour 3
+  0,                                      !- Minute 3
+  1;                                      !- Value Until Time 3
+
+OS:Schedule:Day,
+  {b4e91f1b-cd53-4ada-a206-1e3175b501b4}, !- Handle
+  Medium Office Infiltration Summer Design Day Schedule 1, !- Name
+  {6a59d405-8d8a-4c6b-a2e2-5c1fabb7dce3}, !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  6,                                      !- Hour 1
+  0,                                      !- Minute 1
+  1,                                      !- Value Until Time 1
+  22,                                     !- Hour 2
+  0,                                      !- Minute 2
+  0.25,                                   !- Value Until Time 2
+  24,                                     !- Hour 3
+  0,                                      !- Minute 3
+  1;                                      !- Value Until Time 3
+
+OS:Schedule:Rule,
+  {c2eec760-ab6d-4f19-a8b0-53100c380dce}, !- Handle
+  Medium Office Infiltration Schedule Weekdays Rule, !- Name
+  {b1b00e68-8ec3-484f-bc67-5b284cdeb8f0}, !- Schedule Ruleset Name
+  1,                                      !- Rule Order
+  {5ffccce0-6017-4d81-a583-a1a295c2bd82}, !- Day Schedule Name
+  ,                                       !- Apply Sunday
+  Yes,                                    !- Apply Monday
+  Yes,                                    !- Apply Tuesday
+  Yes,                                    !- Apply Wednesday
+  Yes,                                    !- Apply Thursday
+  Yes;                                    !- Apply Friday
+
+OS:Schedule:Day,
+  {5ffccce0-6017-4d81-a583-a1a295c2bd82}, !- Handle
+  Medium Office Infiltration Weekdays Schedule, !- Name
+  {6a59d405-8d8a-4c6b-a2e2-5c1fabb7dce3}, !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  6,                                      !- Hour 1
+  0,                                      !- Minute 1
+  1,                                      !- Value Until Time 1
+  22,                                     !- Hour 2
+  0,                                      !- Minute 2
+  0.25,                                   !- Value Until Time 2
+  24,                                     !- Hour 3
+  0,                                      !- Minute 3
+  1;                                      !- Value Until Time 3
+
+OS:Schedule:Day,
+  {7267e54f-e3b4-46e1-99f0-30c2aaaf758d}, !- Handle
+  Medium Office Infiltration Winter Design Day Schedule, !- Name
+  ,                                       !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  6,                                      !- Hour 1
+  0,                                      !- Minute 1
+  1,                                      !- Value Until Time 1
+  18,                                     !- Hour 2
+  0,                                      !- Minute 2
+  0.25,                                   !- Value Until Time 2
+  24,                                     !- Hour 3
+  0,                                      !- Minute 3
+  1;                                      !- Value Until Time 3
+
+OS:Schedule:Day,
+  {c2e3914b-dc35-4a5a-a3f9-254e7eccbba3}, !- Handle
+  Medium Office Infiltration Winter Design Day Schedule 1, !- Name
+  {6a59d405-8d8a-4c6b-a2e2-5c1fabb7dce3}, !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  6,                                      !- Hour 1
+  0,                                      !- Minute 1
+  1,                                      !- Value Until Time 1
+  18,                                     !- Hour 2
+  0,                                      !- Minute 2
+  0.25,                                   !- Value Until Time 2
+  24,                                     !- Hour 3
+  0,                                      !- Minute 3
+  1;                                      !- Value Until Time 3
+
+OS:Schedule:Rule,
+  {df292f99-0030-4d07-94ad-dca8d9346821}, !- Handle
+  Medium Office Infiltration Schedule Saturday Rule, !- Name
+  {b1b00e68-8ec3-484f-bc67-5b284cdeb8f0}, !- Schedule Ruleset Name
+  0,                                      !- Rule Order
+  {46cbf17c-a125-46e3-bace-ddbfdbe422df}, !- Day Schedule Name
+  ,                                       !- Apply Sunday
+  ,                                       !- Apply Monday
+  ,                                       !- Apply Tuesday
+  ,                                       !- Apply Wednesday
+  ,                                       !- Apply Thursday
+  ,                                       !- Apply Friday
+  Yes;                                    !- Apply Saturday
+
+OS:Schedule:Day,
+  {46cbf17c-a125-46e3-bace-ddbfdbe422df}, !- Handle
+  Medium Office Infiltration Saturday Schedule, !- Name
+  {6a59d405-8d8a-4c6b-a2e2-5c1fabb7dce3}, !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  6,                                      !- Hour 1
+  0,                                      !- Minute 1
+  1,                                      !- Value Until Time 1
+  18,                                     !- Hour 2
+  0,                                      !- Minute 2
+  0.25,                                   !- Value Until Time 2
+  24,                                     !- Hour 3
+  0,                                      !- Minute 3
+  1;                                      !- Value Until Time 3
+
+OS:Schedule:Ruleset,
+  {c0cb9fe5-6889-41d1-bd67-2399ff8ed145}, !- Handle
+  Medium Office Cooling Setpoint Schedule, !- Name
+  {733061ca-358e-4e6e-921a-7ea2852ce3b2}, !- Schedule Type Limits Name
+  {5774c855-ce60-4113-8ef5-47e886fef0b5}, !- Default Day Schedule Name
+  {7c5f0dc1-781e-48b5-aa95-9afae3bf1be3}; !- Summer Design Day Schedule Name
+
+OS:Schedule:Day,
+  {5774c855-ce60-4113-8ef5-47e886fef0b5}, !- Handle
+  Medium Office Cooling Setpoint All Other Days Schedule, !- Name
+  {733061ca-358e-4e6e-921a-7ea2852ce3b2}, !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  24,                                     !- Hour 1
+  0,                                      !- Minute 1
+  26.7;                                   !- Value Until Time 1
+
+OS:Schedule:Day,
+  {d2c0f41d-43ec-42f5-88ba-7ad5c87bad33}, !- Handle
+  Medium Office Cooling Setpoint Summer Design Day Schedule, !- Name
+  {733061ca-358e-4e6e-921a-7ea2852ce3b2}, !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  6,                                      !- Hour 1
+  0,                                      !- Minute 1
+  26.7,                                   !- Value Until Time 1
+  22,                                     !- Hour 2
+  0,                                      !- Minute 2
+  24,                                     !- Value Until Time 2
+  24,                                     !- Hour 3
+  0,                                      !- Minute 3
+  26.7;                                   !- Value Until Time 3
+
+OS:Schedule:Day,
+  {7c5f0dc1-781e-48b5-aa95-9afae3bf1be3}, !- Handle
+  Medium Office Cooling Setpoint Summer Design Day Schedule 1, !- Name
+  {733061ca-358e-4e6e-921a-7ea2852ce3b2}, !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  6,                                      !- Hour 1
+  0,                                      !- Minute 1
+  26.7,                                   !- Value Until Time 1
+  22,                                     !- Hour 2
+  0,                                      !- Minute 2
+  24,                                     !- Value Until Time 2
+  24,                                     !- Hour 3
+  0,                                      !- Minute 3
+  26.7;                                   !- Value Until Time 3
+
+OS:Schedule:Rule,
+  {1e4bb0a9-bba3-4667-8202-a1715d2c8d36}, !- Handle
+  Medium Office Cooling Setpoint Schedule Weekdays Rule, !- Name
+  {c0cb9fe5-6889-41d1-bd67-2399ff8ed145}, !- Schedule Ruleset Name
+  1,                                      !- Rule Order
+  {eb84bde4-d453-4571-a5f7-032ee78b307d}, !- Day Schedule Name
+  ,                                       !- Apply Sunday
+  Yes,                                    !- Apply Monday
+  Yes,                                    !- Apply Tuesday
+  Yes,                                    !- Apply Wednesday
+  Yes,                                    !- Apply Thursday
+  Yes;                                    !- Apply Friday
+
+OS:Schedule:Day,
+  {eb84bde4-d453-4571-a5f7-032ee78b307d}, !- Handle
+  Medium Office Cooling Setpoint Weekdays Schedule, !- Name
+  {733061ca-358e-4e6e-921a-7ea2852ce3b2}, !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  6,                                      !- Hour 1
+  0,                                      !- Minute 1
+  26.7,                                   !- Value Until Time 1
+  22,                                     !- Hour 2
+  0,                                      !- Minute 2
+  24,                                     !- Value Until Time 2
+  24,                                     !- Hour 3
+  0,                                      !- Minute 3
+  26.7;                                   !- Value Until Time 3
+
+OS:Schedule:Rule,
+  {f87d4a06-78b1-4aea-9ae8-26ef464ccea3}, !- Handle
+  Medium Office Cooling Setpoint Schedule Saturday Rule, !- Name
+  {c0cb9fe5-6889-41d1-bd67-2399ff8ed145}, !- Schedule Ruleset Name
+  0,                                      !- Rule Order
+  {7af9e27e-5e3d-40e6-be86-90efeb828830}, !- Day Schedule Name
+  ,                                       !- Apply Sunday
+  ,                                       !- Apply Monday
+  ,                                       !- Apply Tuesday
+  ,                                       !- Apply Wednesday
+  ,                                       !- Apply Thursday
+  ,                                       !- Apply Friday
+  Yes;                                    !- Apply Saturday
+
+OS:Schedule:Day,
+  {7af9e27e-5e3d-40e6-be86-90efeb828830}, !- Handle
+  Medium Office Cooling Setpoint Saturday Schedule, !- Name
+  {733061ca-358e-4e6e-921a-7ea2852ce3b2}, !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  6,                                      !- Hour 1
+  0,                                      !- Minute 1
+  26.7,                                   !- Value Until Time 1
+  18,                                     !- Hour 2
+  0,                                      !- Minute 2
+  24,                                     !- Value Until Time 2
+  24,                                     !- Hour 3
+  0,                                      !- Minute 3
+  26.7;                                   !- Value Until Time 3
+
+OS:Schedule:Ruleset,
+  {4ca4d6d8-c62e-43cb-b8bc-1923253a3098}, !- Handle
+  Medium Office Heating Setpoint Schedule, !- Name
+  {733061ca-358e-4e6e-921a-7ea2852ce3b2}, !- Schedule Type Limits Name
+  {6cbf0e2a-b292-4160-a8ab-783d943b8c5c}, !- Default Day Schedule Name
+  ,                                       !- Summer Design Day Schedule Name
+  {994ece4a-a88f-4db8-b801-565bb8b3177f}; !- Winter Design Day Schedule Name
+
+OS:Schedule:Day,
+  {6cbf0e2a-b292-4160-a8ab-783d943b8c5c}, !- Handle
+  Medium Office Heating Setpoint All Other Days Schedule, !- Name
+  {733061ca-358e-4e6e-921a-7ea2852ce3b2}, !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  24,                                     !- Hour 1
+  0,                                      !- Minute 1
+  15.6;                                   !- Value Until Time 1
+
+OS:Schedule:Day,
+  {462a34ef-79f9-41df-b401-7e475a65dcea}, !- Handle
+  Medium Office Heating Setpoint Winter Design Day Schedule, !- Name
+  {733061ca-358e-4e6e-921a-7ea2852ce3b2}, !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  24,                                     !- Hour 1
+  0,                                      !- Minute 1
+  21;                                     !- Value Until Time 1
+
+OS:Schedule:Day,
+  {994ece4a-a88f-4db8-b801-565bb8b3177f}, !- Handle
+  Medium Office Heating Setpoint Winter Design Day Schedule 1, !- Name
+  {733061ca-358e-4e6e-921a-7ea2852ce3b2}, !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  24,                                     !- Hour 1
+  0,                                      !- Minute 1
+  21;                                     !- Value Until Time 1
+
+OS:Schedule:Rule,
+  {ac01bff8-be47-48b3-8771-33187545a37a}, !- Handle
+  Medium Office Heating Setpoint Schedule Weekdays Rule, !- Name
+  {4ca4d6d8-c62e-43cb-b8bc-1923253a3098}, !- Schedule Ruleset Name
+  1,                                      !- Rule Order
+  {79909a51-6bbc-4a67-9eca-85f5fd05d4cf}, !- Day Schedule Name
+  ,                                       !- Apply Sunday
+  Yes,                                    !- Apply Monday
+  Yes,                                    !- Apply Tuesday
+  Yes,                                    !- Apply Wednesday
+  Yes,                                    !- Apply Thursday
+  Yes;                                    !- Apply Friday
+
+OS:Schedule:Day,
+  {79909a51-6bbc-4a67-9eca-85f5fd05d4cf}, !- Handle
+  Medium Office Heating Setpoint Weekdays Schedule, !- Name
+  {733061ca-358e-4e6e-921a-7ea2852ce3b2}, !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  6,                                      !- Hour 1
+  0,                                      !- Minute 1
+  15.6,                                   !- Value Until Time 1
+  22,                                     !- Hour 2
+  0,                                      !- Minute 2
+  21,                                     !- Value Until Time 2
+  24,                                     !- Hour 3
+  0,                                      !- Minute 3
+  15.6;                                   !- Value Until Time 3
+
+OS:Schedule:Rule,
+  {197a74d3-1d40-4810-b3d8-0a2860c91f52}, !- Handle
+  Medium Office Heating Setpoint Schedule Saturday Rule, !- Name
+  {4ca4d6d8-c62e-43cb-b8bc-1923253a3098}, !- Schedule Ruleset Name
+  0,                                      !- Rule Order
+  {05b16a9e-1017-4132-abbe-c3ca706cfe04}, !- Day Schedule Name
+  ,                                       !- Apply Sunday
+  ,                                       !- Apply Monday
+  ,                                       !- Apply Tuesday
+  ,                                       !- Apply Wednesday
+  ,                                       !- Apply Thursday
+  ,                                       !- Apply Friday
+  Yes;                                    !- Apply Saturday
+
+OS:Schedule:Day,
+  {05b16a9e-1017-4132-abbe-c3ca706cfe04}, !- Handle
+  Medium Office Heating Setpoint Saturday Schedule, !- Name
+  {733061ca-358e-4e6e-921a-7ea2852ce3b2}, !- Schedule Type Limits Name
+  No,                                     !- Interpolate to Timestep
+  6,                                      !- Hour 1
+  0,                                      !- Minute 1
+  15.6,                                   !- Value Until Time 1
+  18,                                     !- Hour 2
+  0,                                      !- Minute 2
+  21,                                     !- Value Until Time 2
+  24,                                     !- Hour 3
+  0,                                      !- Minute 3
+  15.6;                                   !- Value Until Time 3
+
+OS:DefaultConstructionSet,
+  {75a390a0-d28d-418b-8f14-2399ff3532af}, !- Handle
+  Default Constructions,                  !- Name
+  {494e1b1f-aa0b-449a-a0bb-055ad6ad7f1f}, !- Default Exterior Surface Constructions Name
+  {f1e20b60-ec4a-4684-9ead-8c2e52b54f7e}, !- Default Interior Surface Constructions Name
+  {f5e19f9c-c7e9-4b92-8698-ce3e268c7f6b}, !- Default Ground Contact Surface Constructions Name
+  {d89890a8-1310-493c-bb61-686bf938dc67}, !- Default Exterior SubSurface Constructions Name
+  {6e9ea3a3-e81e-4133-931a-8c88822aac43}, !- Default Interior SubSurface Constructions Name
+  {a555324c-5e2d-4d03-85a0-947a47ff57cd}, !- Interior Partition Construction Name
+  ,                                       !- Space Shading Construction Name
+  ,                                       !- Building Shading Construction Name
+  ,                                       !- Site Shading Construction Name
+  ;                                       !- Adiabatic Surface Construction Name
+
+OS:DefaultSurfaceConstructions,
+  {494e1b1f-aa0b-449a-a0bb-055ad6ad7f1f}, !- Handle
+  Exterior Surface Constructions,         !- Name
+  ,                                       !- Floor Construction Name
+  {c0582a51-c7c4-4895-9237-6bad16a19061}, !- Wall Construction Name
+  {92f02d1c-d300-4ac4-85f5-d96b302f78ca}; !- Roof Ceiling Construction Name
+
+OS:DefaultSurfaceConstructions,
+  {f1e20b60-ec4a-4684-9ead-8c2e52b54f7e}, !- Handle
+  Interior Surface Constructions,         !- Name
+  {1f174074-89e3-4a68-ad94-f0fe1f16c009}, !- Floor Construction Name
+  {3f459d3e-0c09-4dcc-92ae-9326f7beea87}, !- Wall Construction Name
+  {0f00f173-ebfb-4248-a4dc-db91d20194f8}; !- Roof Ceiling Construction Name
+
+OS:DefaultSurfaceConstructions,
+  {f5e19f9c-c7e9-4b92-8698-ce3e268c7f6b}, !- Handle
+  Ground Contact Surface Constructions,   !- Name
+  {2e45d089-f8bd-40e4-9813-75a5b70db4d4}, !- Floor Construction Name
+  ,                                       !- Wall Construction Name
+  ;                                       !- Roof Ceiling Construction Name
+
+OS:DefaultSubSurfaceConstructions,
+  {d89890a8-1310-493c-bb61-686bf938dc67}, !- Handle
+  Exterior SubSurface Constructions,      !- Name
+  {7d7b7b4e-2410-434d-beda-4fbc2b651d94}, !- Fixed Window Construction Name
+  {7d7b7b4e-2410-434d-beda-4fbc2b651d94}, !- Operable Window Construction Name
+  {27429e87-1d33-4191-905d-8a75c7f36f35}, !- Door Construction Name
+  {7d7b7b4e-2410-434d-beda-4fbc2b651d94}, !- Glass Door Construction Name
+  {27429e87-1d33-4191-905d-8a75c7f36f35}, !- Overhead Door Construction Name
+  {7d7b7b4e-2410-434d-beda-4fbc2b651d94}, !- Skylight Construction Name
+  {7d7b7b4e-2410-434d-beda-4fbc2b651d94}, !- Tubular Daylight Dome Construction Name
+  {7d7b7b4e-2410-434d-beda-4fbc2b651d94}; !- Tubular Daylight Diffuser Construction Name
+
+OS:DefaultSubSurfaceConstructions,
+  {6e9ea3a3-e81e-4133-931a-8c88822aac43}, !- Handle
+  Interior SubSurface Constructions,      !- Name
+  {88491817-f37b-471d-b739-30ab1b9bd32b}, !- Fixed Window Construction Name
+  {88491817-f37b-471d-b739-30ab1b9bd32b}, !- Operable Window Construction Name
+  {9a3dc9c9-7c27-4c85-b3a4-7a9b611a10ea}, !- Door Construction Name
+  {88491817-f37b-471d-b739-30ab1b9bd32b}, !- Glass Door Construction Name
+  {9a3dc9c9-7c27-4c85-b3a4-7a9b611a10ea}, !- Overhead Door Construction Name
+  {88491817-f37b-471d-b739-30ab1b9bd32b}, !- Skylight Construction Name
+  {88491817-f37b-471d-b739-30ab1b9bd32b}, !- Tubular Daylight Dome Construction Name
+  {88491817-f37b-471d-b739-30ab1b9bd32b}; !- Tubular Daylight Diffuser Construction Name
+
+OS:Material,
+  {029d88dc-29ce-40ac-ae86-782c8d85d880}, !- Handle
+  M01 100mm brick,                        !- Name
+  MediumRough,                            !- Roughness
+  0.1016,                                 !- Thickness {m}
+  0.89,                                   !- Conductivity {W/m-K}
+  1920,                                   !- Density {kg/m3}
+  790;                                    !- Specific Heat {J/kg-K}
+
+OS:Material,
+  {bbf6f0e3-5f07-4d4a-a8d2-d77a2273a705}, !- Handle
+  M15 200mm heavyweight concrete,         !- Name
+  MediumRough,                            !- Roughness
+  0.2032,                                 !- Thickness {m}
+  1.95,                                   !- Conductivity {W/m-K}
+  2240,                                   !- Density {kg/m3}
+  900;                                    !- Specific Heat {J/kg-K}
+
+OS:Material,
+  {3f871e81-cbaf-4c04-bdf6-cbf552e2ff54}, !- Handle
+  I02 50mm insulation board,              !- Name
+  MediumRough,                            !- Roughness
+  0.0508,                                 !- Thickness {m}
+  0.03,                                   !- Conductivity {W/m-K}
+  43,                                     !- Density {kg/m3}
+  1210;                                   !- Specific Heat {J/kg-K}
+
+OS:Material:AirGap,
+  {3ab3a7f8-359e-40a5-aa4b-2eff87058f51}, !- Handle
+  F04 Wall air space resistance,          !- Name
+  0.15;                                   !- Thermal Resistance {m2-K/W}
+
+OS:Material,
+  {c4417dc0-3f71-4d68-bc7c-8d70809b22cf}, !- Handle
+  G01a 19mm gypsum board,                 !- Name
+  MediumSmooth,                           !- Roughness
+  0.019,                                  !- Thickness {m}
+  0.16,                                   !- Conductivity {W/m-K}
+  800,                                    !- Density {kg/m3}
+  1090;                                   !- Specific Heat {J/kg-K}
+
+OS:Construction,
+  {c0582a51-c7c4-4895-9237-6bad16a19061}, !- Handle
+  Exterior Wall,                          !- Name
+  {06181839-c158-49f2-a885-e641c8f7bc8a}, !- Surface Rendering Name
+  {029d88dc-29ce-40ac-ae86-782c8d85d880}, !- Layer 1
+  {bbf6f0e3-5f07-4d4a-a8d2-d77a2273a705}, !- Layer 2
+  {3f871e81-cbaf-4c04-bdf6-cbf552e2ff54}, !- Layer 3
+  {3ab3a7f8-359e-40a5-aa4b-2eff87058f51}, !- Layer 4
+  {c4417dc0-3f71-4d68-bc7c-8d70809b22cf}; !- Layer 5
+
+OS:StandardsInformation:Construction,
+  {677a6952-8a61-40e2-b78b-7885694439fc}, !- Handle
+  {c0582a51-c7c4-4895-9237-6bad16a19061}, !- Construction Name
+  ,                                       !- Intended Surface Type
+  ,                                       !- Standards Construction Type
+  2,                                      !- Perturbable Layer
+  Insulation,                             !- Perturbable Layer Type
+  ;                                       !- Other Perturbable Layer Type
+
+OS:Material,
+  {2501d16d-2e3b-4e4b-bd26-bcb551497b8b}, !- Handle
+  M11 100mm lightweight concrete,         !- Name
+  MediumRough,                            !- Roughness
+  0.1016,                                 !- Thickness {m}
+  0.53,                                   !- Conductivity {W/m-K}
+  1280,                                   !- Density {kg/m3}
+  840;                                    !- Specific Heat {J/kg-K}
+
+OS:Material:AirGap,
+  {cf49bf24-d5f7-4143-bf14-d2814c110722}, !- Handle
+  F05 Ceiling air space resistance,       !- Name
+  0.18;                                   !- Thermal Resistance {m2-K/W}
+
+OS:Material,
+  {93d23d56-fb77-4053-91fe-261876de29a3}, !- Handle
+  F16 Acoustic tile,                      !- Name
+  MediumSmooth,                           !- Roughness
+  0.0191,                                 !- Thickness {m}
+  0.06,                                   !- Conductivity {W/m-K}
+  368,                                    !- Density {kg/m3}
+  590;                                    !- Specific Heat {J/kg-K}
+
+OS:Construction,
+  {92f02d1c-d300-4ac4-85f5-d96b302f78ca}, !- Handle
+  Exterior Roof,                          !- Name
+  {7b2c69e0-db12-4185-95cc-007413e21e5b}, !- Surface Rendering Name
+  {2501d16d-2e3b-4e4b-bd26-bcb551497b8b}, !- Layer 1
+  {cf49bf24-d5f7-4143-bf14-d2814c110722}, !- Layer 2
+  {93d23d56-fb77-4053-91fe-261876de29a3}; !- Layer 3
+
+OS:Construction,
+  {1f174074-89e3-4a68-ad94-f0fe1f16c009}, !- Handle
+  Interior Floor,                         !- Name
+  {0c00b43a-e57c-45db-9d65-0eb0900e10e0}, !- Surface Rendering Name
+  {93d23d56-fb77-4053-91fe-261876de29a3}, !- Layer 1
+  {cf49bf24-d5f7-4143-bf14-d2814c110722}, !- Layer 2
+  {2501d16d-2e3b-4e4b-bd26-bcb551497b8b}; !- Layer 3
+
+OS:Construction:AirBoundary,
+  {3f459d3e-0c09-4dcc-92ae-9326f7beea87}, !- Handle
+  Air Wall,                               !- Name
+  ,                                       !- Air Exchange Method
+  0;                                      !- Simple Mixing Air Changes per Hour {1/hr}
+
+OS:Construction,
+  {0f00f173-ebfb-4248-a4dc-db91d20194f8}, !- Handle
+  Interior Ceiling,                       !- Name
+  {b05b7964-f2f2-4334-a3f5-62d86064cae2}, !- Surface Rendering Name
+  {2501d16d-2e3b-4e4b-bd26-bcb551497b8b}, !- Layer 1
+  {cf49bf24-d5f7-4143-bf14-d2814c110722}, !- Layer 2
+  {93d23d56-fb77-4053-91fe-261876de29a3}; !- Layer 3
+
+OS:Material,
+  {806b72d2-09f8-4940-9395-535df9ce6c39}, !- Handle
+  MAT-CC05 8 HW CONCRETE,                 !- Name
+  Rough,                                  !- Roughness
+  0.2032,                                 !- Thickness {m}
+  1.311,                                  !- Conductivity {W/m-K}
+  2240,                                   !- Density {kg/m3}
+  836.8,                                  !- Specific Heat {J/kg-K}
+  0.9,                                    !- Thermal Absorptance
+  0.7,                                    !- Solar Absorptance
+  0.7;                                    !- Visible Absorptance
+
+OS:Material:NoMass,
+  {be9e4409-0993-414f-87db-6e737fd1a8fa}, !- Handle
+  CP02 CARPET PAD,                        !- Name
+  VeryRough,                              !- Roughness
+  0.2165,                                 !- Thermal Resistance {m2-K/W}
+  0.9,                                    !- Thermal Absorptance
+  0.7,                                    !- Solar Absorptance
+  0.8;                                    !- Visible Absorptance
+
+OS:Construction,
+  {2e45d089-f8bd-40e4-9813-75a5b70db4d4}, !- Handle
+  Slab,                                   !- Name
+  {b15eda20-2594-4a61-b0a9-90c7033a2612}, !- Surface Rendering Name
+  {806b72d2-09f8-4940-9395-535df9ce6c39}, !- Layer 1
+  {be9e4409-0993-414f-87db-6e737fd1a8fa}; !- Layer 2
+
+OS:WindowMaterial:SimpleGlazingSystem,
+  {78b2082c-95ad-4426-ad87-e0c38f7adba5}, !- Handle
+  Simple Glazing,                         !- Name
+  3.23646,                                !- U-Factor {W/m2-K}
+  0.39,                                   !- Solar Heat Gain Coefficient
+  0.6;                                    !- Visible Transmittance
+
+OS:WindowMaterial:Glazing,
+  {729e6247-83bc-4347-897a-74af66878f4f}, !- Handle
+  Clear 3mm,                              !- Name
+  SpectralAverage,                        !- Optical Data Type
+  ,                                       !- Window Glass Spectral Data Set Name
+  0.003,                                  !- Thickness {m}
+  0.837,                                  !- Solar Transmittance at Normal Incidence
+  0.075,                                  !- Front Side Solar Reflectance at Normal Incidence
+  0.075,                                  !- Back Side Solar Reflectance at Normal Incidence
+  0.898,                                  !- Visible Transmittance at Normal Incidence
+  0.081,                                  !- Front Side Visible Reflectance at Normal Incidence
+  0.081,                                  !- Back Side Visible Reflectance at Normal Incidence
+  0,                                      !- Infrared Transmittance at Normal Incidence
+  0.084,                                  !- Front Side Infrared Hemispherical Emissivity
+  0.084,                                  !- Back Side Infrared Hemispherical Emissivity
+  0.9;                                    !- Conductivity {W/m-K}
+
+OS:WindowMaterial:Gas,
+  {d8cfde86-f739-4ab9-af7e-33e1377ea8b4}, !- Handle
+  Air 13mm,                               !- Name
+  Air,                                    !- Gas Type
+  0.0127;                                 !- Thickness {m}
+
+OS:Construction,
+  {7d7b7b4e-2410-434d-beda-4fbc2b651d94}, !- Handle
+  Exterior Window,                        !- Name
+  {d9104320-a03f-4364-acc5-a5f6e69f27fa}, !- Surface Rendering Name
+  {78b2082c-95ad-4426-ad87-e0c38f7adba5}; !- Layer 1
+
+OS:Material,
+  {abd96b7b-5192-48cb-a79e-323ce564fa0e}, !- Handle
+  F08 Metal surface,                      !- Name
+  Smooth,                                 !- Roughness
+  0.0008,                                 !- Thickness {m}
+  45.28,                                  !- Conductivity {W/m-K}
+  7824,                                   !- Density {kg/m3}
+  500;                                    !- Specific Heat {J/kg-K}
+
+OS:Material,
+  {faae8aa6-3e99-4381-87bf-be33538b35b8}, !- Handle
+  I02 25mm insulation board,              !- Name
+  MediumRough,                            !- Roughness
+  0.0254,                                 !- Thickness {m}
+  0.03,                                   !- Conductivity {W/m-K}
+  43,                                     !- Density {kg/m3}
+  1210;                                   !- Specific Heat {J/kg-K}
+
+OS:Construction,
+  {27429e87-1d33-4191-905d-8a75c7f36f35}, !- Handle
+  Exterior Door,                          !- Name
+  {6abbb941-53b4-45f1-a726-039f6294d55a}, !- Surface Rendering Name
+  {abd96b7b-5192-48cb-a79e-323ce564fa0e}, !- Layer 1
+  {faae8aa6-3e99-4381-87bf-be33538b35b8}; !- Layer 2
+
+OS:StandardsInformation:Construction,
+  {7d995875-f85d-40a6-a403-c574efa7f1b5}, !- Handle
+  {27429e87-1d33-4191-905d-8a75c7f36f35}, !- Construction Name
+  ,                                       !- Intended Surface Type
+  ,                                       !- Standards Construction Type
+  1,                                      !- Perturbable Layer
+  Insulation,                             !- Perturbable Layer Type
+  ;                                       !- Other Perturbable Layer Type
+
+OS:Construction,
+  {88491817-f37b-471d-b739-30ab1b9bd32b}, !- Handle
+  Interior Window,                        !- Name
+  {4843288b-08bc-4250-8769-efcf01b37e34}, !- Surface Rendering Name
+  {78b2082c-95ad-4426-ad87-e0c38f7adba5}; !- Layer 1
+
+OS:Material,
+  {22533f69-5ec6-4005-b7fe-70348502b7a3}, !- Handle
+  G05 25mm wood,                          !- Name
+  MediumSmooth,                           !- Roughness
+  0.0254,                                 !- Thickness {m}
+  0.15,                                   !- Conductivity {W/m-K}
+  608,                                    !- Density {kg/m3}
+  1630;                                   !- Specific Heat {J/kg-K}
+
+OS:Construction,
+  {9a3dc9c9-7c27-4c85-b3a4-7a9b611a10ea}, !- Handle
+  Interior Door,                          !- Name
+  {1f5cba90-3785-41dc-bb3b-e1fed598e083}, !- Surface Rendering Name
+  {22533f69-5ec6-4005-b7fe-70348502b7a3}; !- Layer 1
+
+OS:Construction,
+  {a555324c-5e2d-4d03-85a0-947a47ff57cd}, !- Handle
+  Interior Partition,                     !- Name
+  {1f52a0fb-a505-43b2-855c-d14acb68dae2}, !- Surface Rendering Name
+  {22533f69-5ec6-4005-b7fe-70348502b7a3}; !- Layer 1
+
+OS:SpaceType,
+  {82d59f2a-816e-463a-8a22-d0e0a9c20313}, !- Handle
+  Space Type 1,                           !- Name
+  ,                                       !- Default Construction Set Name
+  ,                                       !- Default Schedule Set Name
+  {3f135edb-93a8-43c1-b788-e48b1fe67b55}; !- Group Rendering Name
+
+OS:Lights:Definition,
+  {de254d0f-a702-48ed-94b0-b02c10d8ed24}, !- Handle
+  Lights Definition 1,                    !- Name
+  Watts/Area,                             !- Design Level Calculation Method
+  ,                                       !- Lighting Level {W}
+  10,                                     !- Watts per Space Floor Area {W/m2}
+  ;                                       !- Watts per Person {W/person}
+
+OS:Lights,
+  {c0c6ddf6-940f-421a-aa1e-37b225d53375}, !- Handle
+  Lights 1,                               !- Name
+  {de254d0f-a702-48ed-94b0-b02c10d8ed24}, !- Lights Definition Name
+  {82d59f2a-816e-463a-8a22-d0e0a9c20313}, !- Space or SpaceType Name
+  ,                                       !- Schedule Name
+  1,                                      !- Fraction Replaceable
+  ,                                       !- Multiplier
+  General;                                !- End-Use Subcategory
+
+OS:ElectricEquipment:Definition,
+  {52698a60-91ea-465d-83a8-4f295882c421}, !- Handle
+  Electric Equipment Definition 1,        !- Name
+  Watts/Area,                             !- Design Level Calculation Method
+  ,                                       !- Design Level {W}
+  5,                                      !- Watts per Space Floor Area {W/m2}
+  ;                                       !- Watts per Person {W/person}
+
+OS:ElectricEquipment,
+  {8e0b3b26-0dc9-47ff-a927-5d84c53c85e6}, !- Handle
+  Electric Equipment 1,                   !- Name
+  {52698a60-91ea-465d-83a8-4f295882c421}, !- Electric Equipment Definition Name
+  {82d59f2a-816e-463a-8a22-d0e0a9c20313}, !- Space or SpaceType Name
+  ,                                       !- Schedule Name
+  ,                                       !- Multiplier
+  General;                                !- End-Use Subcategory
+
+OS:People:Definition,
+  {3149401e-1211-45b0-b69c-b8dc800d5b4b}, !- Handle
+  People Definition 1,                    !- Name
+  People/Area,                            !- Number of People Calculation Method
+  ,                                       !- Number of People {people}
+  0.05,                                   !- People per Space Floor Area {person/m2}
+  ,                                       !- Space Floor Area per Person {m2/person}
+  0.3;                                    !- Fraction Radiant
+
+OS:People,
+  {c772f352-aa14-4365-ba93-c5a6f4aa3a7f}, !- Handle
+  People 1,                               !- Name
+  {3149401e-1211-45b0-b69c-b8dc800d5b4b}, !- People Definition Name
+  {82d59f2a-816e-463a-8a22-d0e0a9c20313}, !- Space or SpaceType Name
+  ,                                       !- Number of People Schedule Name
+  ,                                       !- Activity Level Schedule Name
+  ,                                       !- Surface Name/Angle Factor List Name
+  ,                                       !- Work Efficiency Schedule Name
+  ,                                       !- Clothing Insulation Schedule Name
+  ,                                       !- Air Velocity Schedule Name
+  1;                                      !- Multiplier
+
+OS:Facility,
+  {9f377381-d9d1-4447-b995-fc20f7cc8574}; !- Handle
+
+OS:Building,
+  {993c7c88-c052-4591-b0b9-05f1b196294d}, !- Handle
+  Building 1,                             !- Name
+  ,                                       !- Building Sector Type
+  ,                                       !- North Axis {deg}
+  ,                                       !- Nominal Floor to Floor Height {m}
+  {82d59f2a-816e-463a-8a22-d0e0a9c20313}, !- Space Type Name
+  {75a390a0-d28d-418b-8f14-2399ff3532af}, !- Default Construction Set Name
+  {b1ddb3a5-bcf1-4b43-96df-35cd4abcde51}; !- Default Schedule Set Name
+
+OS:ThermalZone,
+  {8fbd8640-96a7-4812-acf3-e51e73b3e4a6}, !- Handle
+  Thermal Zone 1,                         !- Name
+  ,                                       !- Multiplier
+  ,                                       !- Ceiling Height {m}
+  ,                                       !- Volume {m3}
+  ,                                       !- Floor Area {m2}
+  ,                                       !- Zone Inside Convection Algorithm
+  ,                                       !- Zone Outside Convection Algorithm
+  ,                                       !- Zone Conditioning Equipment List Name
+  {ffc37546-acb9-46ad-9494-11937e016514}, !- Zone Air Inlet Port List
+  {f170866c-dada-4040-a543-61d546c74752}, !- Zone Air Exhaust Port List
+  {4dbe4058-523d-4206-a7d6-f8e4e8a631be}, !- Zone Air Node Name
+  {01b4fd65-0ebd-4f07-9bfc-a8368dd13d99}, !- Zone Return Air Port List
+  {9e6534cb-af36-440d-88c5-434c70cd271a}, !- Primary Daylighting Control Name
+  0.25,                                   !- Fraction of Zone Controlled by Primary Daylighting Control
+  ,                                       !- Secondary Daylighting Control Name
+  ,                                       !- Fraction of Zone Controlled by Secondary Daylighting Control
+  {80d39f87-8a2a-4747-992b-ddf91b8606ff}, !- Illuminance Map Name
+  {3da366dc-c4a4-42ba-a644-baa2cbc88668}, !- Group Rendering Name
+  {897f1a3c-2038-4cbf-9871-c2a4f2d9eee9}, !- Thermostat Name
+  No;                                     !- Use Ideal Air Loads
+
+OS:Node,
+  {521bcfd2-dcf4-4a6b-9115-13916a782af2}, !- Handle
+  Node 1,                                 !- Name
+  {4dbe4058-523d-4206-a7d6-f8e4e8a631be}, !- Inlet Port
+  ;                                       !- Outlet Port
+
+OS:Connection,
+  {4dbe4058-523d-4206-a7d6-f8e4e8a631be}, !- Handle
+  {8fbd8640-96a7-4812-acf3-e51e73b3e4a6}, !- Source Object
+  11,                                     !- Outlet Port
+  {521bcfd2-dcf4-4a6b-9115-13916a782af2}, !- Target Object
+  2;                                      !- Inlet Port
+
+OS:PortList,
+  {ffc37546-acb9-46ad-9494-11937e016514}, !- Handle
+  {8fbd8640-96a7-4812-acf3-e51e73b3e4a6}, !- HVAC Component
+  {8e00dc03-d541-4601-8dd4-29fd8a8f6f14}; !- Port 1
+
+OS:PortList,
+  {f170866c-dada-4040-a543-61d546c74752}, !- Handle
+  {8fbd8640-96a7-4812-acf3-e51e73b3e4a6}; !- HVAC Component
+
+OS:PortList,
+  {01b4fd65-0ebd-4f07-9bfc-a8368dd13d99}, !- Handle
+  {8fbd8640-96a7-4812-acf3-e51e73b3e4a6}, !- HVAC Component
+  {7bd99837-3ccc-483f-85fa-9529da488c68}; !- Port 1
+
+OS:Sizing:Zone,
+  {e57735d2-4b5b-4057-8f97-805f273830d3}, !- Handle
+  {8fbd8640-96a7-4812-acf3-e51e73b3e4a6}, !- Zone or ZoneList Name
+  SupplyAirTemperature,                   !- Zone Cooling Design Supply Air Temperature Input Method
+  14,                                     !- Zone Cooling Design Supply Air Temperature {C}
+  11.11,                                  !- Zone Cooling Design Supply Air Temperature Difference {deltaC}
+  SupplyAirTemperature,                   !- Zone Heating Design Supply Air Temperature Input Method
+  40,                                     !- Zone Heating Design Supply Air Temperature {C}
+  11.11,                                  !- Zone Heating Design Supply Air Temperature Difference {deltaC}
+  0.0085,                                 !- Zone Cooling Design Supply Air Humidity Ratio {kg-H2O/kg-air}
+  0.008,                                  !- Zone Heating Design Supply Air Humidity Ratio {kg-H2O/kg-air}
+  ,                                       !- Zone Heating Sizing Factor
+  ,                                       !- Zone Cooling Sizing Factor
+  DesignDay,                              !- Cooling Design Air Flow Method
+  ,                                       !- Cooling Design Air Flow Rate {m3/s}
+  ,                                       !- Cooling Minimum Air Flow per Zone Floor Area {m3/s-m2}
+  ,                                       !- Cooling Minimum Air Flow {m3/s}
+  ,                                       !- Cooling Minimum Air Flow Fraction
+  DesignDay,                              !- Heating Design Air Flow Method
+  ,                                       !- Heating Design Air Flow Rate {m3/s}
+  ,                                       !- Heating Maximum Air Flow per Zone Floor Area {m3/s-m2}
+  ,                                       !- Heating Maximum Air Flow {m3/s}
+  ,                                       !- Heating Maximum Air Flow Fraction
+  No,                                     !- Account for Dedicated Outdoor Air System
+  NeutralSupplyAir,                       !- Dedicated Outdoor Air System Control Strategy
+  autosize,                               !- Dedicated Outdoor Air Low Setpoint Temperature for Design {C}
+  autosize,                               !- Dedicated Outdoor Air High Setpoint Temperature for Design {C}
+  Sensible Load Only No Latent Load,      !- Zone Load Sizing Method
+  HumidityRatioDifference,                !- Zone Latent Cooling Design Supply Air Humidity Ratio Input Method
+  ,                                       !- Zone Dehumidification Design Supply Air Humidity Ratio {kgWater/kgDryAir}
+  0.005,                                  !- Zone Cooling Design Supply Air Humidity Ratio Difference {kgWater/kgDryAir}
+  HumidityRatioDifference,                !- Zone Latent Heating Design Supply Air Humidity Ratio Input Method
+  ,                                       !- Zone Humidification Design Supply Air Humidity Ratio {kgWater/kgDryAir}
+  0.005;                                  !- Zone Humidification Design Supply Air Humidity Ratio Difference {kgWater/kgDryAir}
+
+OS:ZoneHVAC:EquipmentList,
+  {4a314893-a803-496e-9db5-9d129b27300a}, !- Handle
+  Zone HVAC Equipment List 1,             !- Name
+  {8fbd8640-96a7-4812-acf3-e51e73b3e4a6}, !- Thermal Zone
+  ,                                       !- Load Distribution Scheme
+  {e1b99323-0cbf-46e7-bb2c-88584fbf6b93}, !- Zone Equipment 1
+  1,                                      !- Zone Equipment Cooling Sequence 1
+  1,                                      !- Zone Equipment Heating or No-Load Sequence 1
+  ,                                       !- Zone Equipment Sequential Cooling Fraction Schedule Name 1
+  ;                                       !- Zone Equipment Sequential Heating Fraction Schedule Name 1
+
+OS:ThermostatSetpoint:DualSetpoint,
+  {897f1a3c-2038-4cbf-9871-c2a4f2d9eee9}, !- Handle
+  Thermostat Setpoint Dual Setpoint 1,    !- Name
+  {4ca4d6d8-c62e-43cb-b8bc-1923253a3098}, !- Heating Setpoint Temperature Schedule Name
+  {c0cb9fe5-6889-41d1-bd67-2399ff8ed145}; !- Cooling Setpoint Temperature Schedule Name
+
+OS:BuildingStory,
+  {113738c6-1166-4c6a-8380-0e56dfd6f7b7}, !- Handle
+  Building Story 1,                       !- Name
+  0,                                      !- Nominal Z Coordinate {m}
+  3,                                      !- Nominal Floor to Floor Height {m}
+  ,                                       !- Default Construction Set Name
+  ,                                       !- Default Schedule Set Name
+  {4dd1bfb4-05d1-41f6-9a92-fa941879e4e8}; !- Group Rendering Name
+
+OS:Space,
+  {9b706f09-903e-427f-a5a0-892f22c60d6d}, !- Handle
+  Space 1,                                !- Name
+  ,                                       !- Space Type Name
+  ,                                       !- Default Construction Set Name
+  ,                                       !- Default Schedule Set Name
+  ,                                       !- Direction of Relative North {deg}
+  ,                                       !- X Origin {m}
+  ,                                       !- Y Origin {m}
+  ,                                       !- Z Origin {m}
+  {113738c6-1166-4c6a-8380-0e56dfd6f7b7}, !- Building Story Name
+  {8fbd8640-96a7-4812-acf3-e51e73b3e4a6}; !- Thermal Zone Name
+
+OS:Surface,
+  {83b1c00e-012c-4cab-8792-f7959d17c797}, !- Handle
+  Surface 1,                              !- Name
+  Floor,                                  !- Surface Type
+  ,                                       !- Construction Name
+  {9b706f09-903e-427f-a5a0-892f22c60d6d}, !- Space Name
+  Ground,                                 !- Outside Boundary Condition
+  ,                                       !- Outside Boundary Condition Object
+  NoSun,                                  !- Sun Exposure
+  NoWind,                                 !- Wind Exposure
+  ,                                       !- View Factor to Ground
+  ,                                       !- Number of Vertices
+  0, 0, 0,                                !- X,Y,Z Vertex 1 {m}
+  0, 10, 0,                               !- X,Y,Z Vertex 2 {m}
+  10, 10, 0,                              !- X,Y,Z Vertex 3 {m}
+  10, 0, 0;                               !- X,Y,Z Vertex 4 {m}
+
+OS:Surface,
+  {a717a2e7-2d27-416a-9c43-8b5ecec6d0e0}, !- Handle
+  Surface 2,                              !- Name
+  Wall,                                   !- Surface Type
+  ,                                       !- Construction Name
+  {9b706f09-903e-427f-a5a0-892f22c60d6d}, !- Space Name
+  Outdoors,                               !- Outside Boundary Condition
+  ,                                       !- Outside Boundary Condition Object
+  SunExposed,                             !- Sun Exposure
+  WindExposed,                            !- Wind Exposure
+  ,                                       !- View Factor to Ground
+  ,                                       !- Number of Vertices
+  0, 0, 3,                                !- X,Y,Z Vertex 1 {m}
+  0, 10, 3,                               !- X,Y,Z Vertex 2 {m}
+  0, 10, 0,                               !- X,Y,Z Vertex 3 {m}
+  0, 0, 0;                                !- X,Y,Z Vertex 4 {m}
+
+OS:Surface,
+  {5bb832c9-b5e2-4d80-bb52-7de36ac87eb1}, !- Handle
+  Surface 3,                              !- Name
+  Wall,                                   !- Surface Type
+  ,                                       !- Construction Name
+  {9b706f09-903e-427f-a5a0-892f22c60d6d}, !- Space Name
+  Surface,                                !- Outside Boundary Condition
+  {ca048656-1493-4603-a6aa-35ef90587d71}, !- Outside Boundary Condition Object
+  NoSun,                                  !- Sun Exposure
+  NoWind,                                 !- Wind Exposure
+  ,                                       !- View Factor to Ground
+  ,                                       !- Number of Vertices
+  0, 10, 3,                               !- X,Y,Z Vertex 1 {m}
+  10, 10, 3,                              !- X,Y,Z Vertex 2 {m}
+  10, 10, 0,                              !- X,Y,Z Vertex 3 {m}
+  0, 10, 0;                               !- X,Y,Z Vertex 4 {m}
+
+OS:Surface,
+  {8bb0185d-ebc4-4423-85c3-02fbbf419205}, !- Handle
+  Surface 4,                              !- Name
+  Wall,                                   !- Surface Type
+  ,                                       !- Construction Name
+  {9b706f09-903e-427f-a5a0-892f22c60d6d}, !- Space Name
+  Surface,                                !- Outside Boundary Condition
+  {f5bc340e-52c5-4128-8c7c-40280437bde6}, !- Outside Boundary Condition Object
+  NoSun,                                  !- Sun Exposure
+  NoWind,                                 !- Wind Exposure
+  ,                                       !- View Factor to Ground
+  ,                                       !- Number of Vertices
+  10, 10, 3,                              !- X,Y,Z Vertex 1 {m}
+  10, 0, 3,                               !- X,Y,Z Vertex 2 {m}
+  10, 0, 0,                               !- X,Y,Z Vertex 3 {m}
+  10, 10, 0;                              !- X,Y,Z Vertex 4 {m}
+
+OS:Surface,
+  {cad99160-7329-4bb1-b28a-13881dc0b6d5}, !- Handle
+  Surface 5,                              !- Name
+  Wall,                                   !- Surface Type
+  ,                                       !- Construction Name
+  {9b706f09-903e-427f-a5a0-892f22c60d6d}, !- Space Name
+  Outdoors,                               !- Outside Boundary Condition
+  ,                                       !- Outside Boundary Condition Object
+  SunExposed,                             !- Sun Exposure
+  WindExposed,                            !- Wind Exposure
+  ,                                       !- View Factor to Ground
+  ,                                       !- Number of Vertices
+  10, 0, 3,                               !- X,Y,Z Vertex 1 {m}
+  0, 0, 3,                                !- X,Y,Z Vertex 2 {m}
+  0, 0, 0,                                !- X,Y,Z Vertex 3 {m}
+  10, 0, 0;                               !- X,Y,Z Vertex 4 {m}
+
+OS:Surface,
+  {282f4817-2989-4e7d-8040-af4ba8754cd9}, !- Handle
+  Surface 6,                              !- Name
+  RoofCeiling,                            !- Surface Type
+  ,                                       !- Construction Name
+  {9b706f09-903e-427f-a5a0-892f22c60d6d}, !- Space Name
+  Outdoors,                               !- Outside Boundary Condition
+  ,                                       !- Outside Boundary Condition Object
+  SunExposed,                             !- Sun Exposure
+  WindExposed,                            !- Wind Exposure
+  ,                                       !- View Factor to Ground
+  ,                                       !- Number of Vertices
+  10, 0, 3,                               !- X,Y,Z Vertex 1 {m}
+  10, 10, 3,                              !- X,Y,Z Vertex 2 {m}
+  0, 10, 3,                               !- X,Y,Z Vertex 3 {m}
+  0, 0, 3;                                !- X,Y,Z Vertex 4 {m}
+
+OS:Space,
+  {265751b1-afb4-445c-99e4-04764b884cb5}, !- Handle
+  Space 2,                                !- Name
+  ,                                       !- Space Type Name
+  ,                                       !- Default Construction Set Name
+  ,                                       !- Default Schedule Set Name
+  ,                                       !- Direction of Relative North {deg}
+  10,                                     !- X Origin {m}
+  ,                                       !- Y Origin {m}
+  ,                                       !- Z Origin {m}
+  {113738c6-1166-4c6a-8380-0e56dfd6f7b7}, !- Building Story Name
+  {8fbd8640-96a7-4812-acf3-e51e73b3e4a6}; !- Thermal Zone Name
+
+OS:Surface,
+  {f5bc340e-52c5-4128-8c7c-40280437bde6}, !- Handle
+  Surface 7,                              !- Name
+  Wall,                                   !- Surface Type
+  ,                                       !- Construction Name
+  {265751b1-afb4-445c-99e4-04764b884cb5}, !- Space Name
+  Surface,                                !- Outside Boundary Condition
+  {8bb0185d-ebc4-4423-85c3-02fbbf419205}, !- Outside Boundary Condition Object
+  NoSun,                                  !- Sun Exposure
+  NoWind,                                 !- Wind Exposure
+  ,                                       !- View Factor to Ground
+  ,                                       !- Number of Vertices
+  0, 0, 3,                                !- X,Y,Z Vertex 1 {m}
+  0, 10, 3,                               !- X,Y,Z Vertex 2 {m}
+  0, 10, 0,                               !- X,Y,Z Vertex 3 {m}
+  0, 0, 0;                                !- X,Y,Z Vertex 4 {m}
+
+OS:Surface,
+  {582286a3-8932-479a-9d5e-28a6a340bd3a}, !- Handle
+  Surface 8,                              !- Name
+  Floor,                                  !- Surface Type
+  ,                                       !- Construction Name
+  {265751b1-afb4-445c-99e4-04764b884cb5}, !- Space Name
+  Ground,                                 !- Outside Boundary Condition
+  ,                                       !- Outside Boundary Condition Object
+  NoSun,                                  !- Sun Exposure
+  NoWind,                                 !- Wind Exposure
+  ,                                       !- View Factor to Ground
+  ,                                       !- Number of Vertices
+  0, 0, 0,                                !- X,Y,Z Vertex 1 {m}
+  0, 10, 0,                               !- X,Y,Z Vertex 2 {m}
+  10, 10, 0,                              !- X,Y,Z Vertex 3 {m}
+  10, 0, 0;                               !- X,Y,Z Vertex 4 {m}
+
+OS:Surface,
+  {882e9b76-5009-4098-8ac5-5a8c8a4d233b}, !- Handle
+  Surface 9,                              !- Name
+  Wall,                                   !- Surface Type
+  ,                                       !- Construction Name
+  {265751b1-afb4-445c-99e4-04764b884cb5}, !- Space Name
+  Outdoors,                               !- Outside Boundary Condition
+  ,                                       !- Outside Boundary Condition Object
+  SunExposed,                             !- Sun Exposure
+  WindExposed,                            !- Wind Exposure
+  ,                                       !- View Factor to Ground
+  ,                                       !- Number of Vertices
+  10, 10, 3,                              !- X,Y,Z Vertex 1 {m}
+  10, 0, 3,                               !- X,Y,Z Vertex 2 {m}
+  10, 0, 0,                               !- X,Y,Z Vertex 3 {m}
+  10, 10, 0;                              !- X,Y,Z Vertex 4 {m}
+
+OS:Surface,
+  {bdc2f551-e5dc-46c8-aefb-1c3fef509119}, !- Handle
+  Surface 10,                             !- Name
+  RoofCeiling,                            !- Surface Type
+  ,                                       !- Construction Name
+  {265751b1-afb4-445c-99e4-04764b884cb5}, !- Space Name
+  Outdoors,                               !- Outside Boundary Condition
+  ,                                       !- Outside Boundary Condition Object
+  SunExposed,                             !- Sun Exposure
+  WindExposed,                            !- Wind Exposure
+  ,                                       !- View Factor to Ground
+  ,                                       !- Number of Vertices
+  10, 0, 3,                               !- X,Y,Z Vertex 1 {m}
+  10, 10, 3,                              !- X,Y,Z Vertex 2 {m}
+  0, 10, 3,                               !- X,Y,Z Vertex 3 {m}
+  0, 0, 3;                                !- X,Y,Z Vertex 4 {m}
+
+OS:Surface,
+  {1b44043e-9165-42dc-a88a-0344167babec}, !- Handle
+  Surface 11,                             !- Name
+  Wall,                                   !- Surface Type
+  ,                                       !- Construction Name
+  {265751b1-afb4-445c-99e4-04764b884cb5}, !- Space Name
+  Outdoors,                               !- Outside Boundary Condition
+  ,                                       !- Outside Boundary Condition Object
+  SunExposed,                             !- Sun Exposure
+  WindExposed,                            !- Wind Exposure
+  ,                                       !- View Factor to Ground
+  ,                                       !- Number of Vertices
+  10, 0, 3,                               !- X,Y,Z Vertex 1 {m}
+  0, 0, 3,                                !- X,Y,Z Vertex 2 {m}
+  0, 0, 0,                                !- X,Y,Z Vertex 3 {m}
+  10, 0, 0;                               !- X,Y,Z Vertex 4 {m}
+
+OS:Surface,
+  {818af7f2-a12e-4612-9952-e229fc37ae5e}, !- Handle
+  Surface 12,                             !- Name
+  Wall,                                   !- Surface Type
+  ,                                       !- Construction Name
+  {265751b1-afb4-445c-99e4-04764b884cb5}, !- Space Name
+  Surface,                                !- Outside Boundary Condition
+  {2a7677dd-01c6-456f-bb44-d44210482fd0}, !- Outside Boundary Condition Object
+  NoSun,                                  !- Sun Exposure
+  NoWind,                                 !- Wind Exposure
+  ,                                       !- View Factor to Ground
+  ,                                       !- Number of Vertices
+  0, 10, 3,                               !- X,Y,Z Vertex 1 {m}
+  10, 10, 3,                              !- X,Y,Z Vertex 2 {m}
+  10, 10, 0,                              !- X,Y,Z Vertex 3 {m}
+  0, 10, 0;                               !- X,Y,Z Vertex 4 {m}
+
+OS:Space,
+  {cf065ded-b6eb-4987-98c5-0fb8a505ffd4}, !- Handle
+  Space 3,                                !- Name
+  ,                                       !- Space Type Name
+  ,                                       !- Default Construction Set Name
+  ,                                       !- Default Schedule Set Name
+  ,                                       !- Direction of Relative North {deg}
+  ,                                       !- X Origin {m}
+  10,                                     !- Y Origin {m}
+  ,                                       !- Z Origin {m}
+  {113738c6-1166-4c6a-8380-0e56dfd6f7b7}, !- Building Story Name
+  {8fbd8640-96a7-4812-acf3-e51e73b3e4a6}; !- Thermal Zone Name
+
+OS:Surface,
+  {e4e2f8ed-cc54-42d2-ab56-d5a28c947bd3}, !- Handle
+  Surface 13,                             !- Name
+  Wall,                                   !- Surface Type
+  ,                                       !- Construction Name
+  {cf065ded-b6eb-4987-98c5-0fb8a505ffd4}, !- Space Name
+  Outdoors,                               !- Outside Boundary Condition
+  ,                                       !- Outside Boundary Condition Object
+  SunExposed,                             !- Sun Exposure
+  WindExposed,                            !- Wind Exposure
+  ,                                       !- View Factor to Ground
+  ,                                       !- Number of Vertices
+  0, 0, 3,                                !- X,Y,Z Vertex 1 {m}
+  0, 10, 3,                               !- X,Y,Z Vertex 2 {m}
+  0, 10, 0,                               !- X,Y,Z Vertex 3 {m}
+  0, 0, 0;                                !- X,Y,Z Vertex 4 {m}
+
+OS:Surface,
+  {01a2ef3b-ceb6-4fae-9583-faf1a40964ca}, !- Handle
+  Surface 14,                             !- Name
+  Floor,                                  !- Surface Type
+  ,                                       !- Construction Name
+  {cf065ded-b6eb-4987-98c5-0fb8a505ffd4}, !- Space Name
+  Ground,                                 !- Outside Boundary Condition
+  ,                                       !- Outside Boundary Condition Object
+  NoSun,                                  !- Sun Exposure
+  NoWind,                                 !- Wind Exposure
+  ,                                       !- View Factor to Ground
+  ,                                       !- Number of Vertices
+  0, 0, 0,                                !- X,Y,Z Vertex 1 {m}
+  0, 10, 0,                               !- X,Y,Z Vertex 2 {m}
+  10, 10, 0,                              !- X,Y,Z Vertex 3 {m}
+  10, 0, 0;                               !- X,Y,Z Vertex 4 {m}
+
+OS:Surface,
+  {77a3c466-0bd1-4d51-ae3c-f98df3045d0f}, !- Handle
+  Surface 15,                             !- Name
+  Wall,                                   !- Surface Type
+  ,                                       !- Construction Name
+  {cf065ded-b6eb-4987-98c5-0fb8a505ffd4}, !- Space Name
+  Surface,                                !- Outside Boundary Condition
+  {5d97375b-42a4-4c35-b55c-c18ea89f3eb8}, !- Outside Boundary Condition Object
+  NoSun,                                  !- Sun Exposure
+  NoWind,                                 !- Wind Exposure
+  ,                                       !- View Factor to Ground
+  ,                                       !- Number of Vertices
+  10, 10, 3,                              !- X,Y,Z Vertex 1 {m}
+  10, 0, 3,                               !- X,Y,Z Vertex 2 {m}
+  10, 0, 0,                               !- X,Y,Z Vertex 3 {m}
+  10, 10, 0;                              !- X,Y,Z Vertex 4 {m}
+
+OS:Surface,
+  {cf1de44c-1077-4e78-b584-21dba1632e25}, !- Handle
+  Surface 16,                             !- Name
+  RoofCeiling,                            !- Surface Type
+  ,                                       !- Construction Name
+  {cf065ded-b6eb-4987-98c5-0fb8a505ffd4}, !- Space Name
+  Outdoors,                               !- Outside Boundary Condition
+  ,                                       !- Outside Boundary Condition Object
+  SunExposed,                             !- Sun Exposure
+  WindExposed,                            !- Wind Exposure
+  ,                                       !- View Factor to Ground
+  ,                                       !- Number of Vertices
+  10, 0, 3,                               !- X,Y,Z Vertex 1 {m}
+  10, 10, 3,                              !- X,Y,Z Vertex 2 {m}
+  0, 10, 3,                               !- X,Y,Z Vertex 3 {m}
+  0, 0, 3;                                !- X,Y,Z Vertex 4 {m}
+
+OS:Surface,
+  {ca048656-1493-4603-a6aa-35ef90587d71}, !- Handle
+  Surface 17,                             !- Name
+  Wall,                                   !- Surface Type
+  ,                                       !- Construction Name
+  {cf065ded-b6eb-4987-98c5-0fb8a505ffd4}, !- Space Name
+  Surface,                                !- Outside Boundary Condition
+  {5bb832c9-b5e2-4d80-bb52-7de36ac87eb1}, !- Outside Boundary Condition Object
+  NoSun,                                  !- Sun Exposure
+  NoWind,                                 !- Wind Exposure
+  ,                                       !- View Factor to Ground
+  ,                                       !- Number of Vertices
+  10, 0, 3,                               !- X,Y,Z Vertex 1 {m}
+  0, 0, 3,                                !- X,Y,Z Vertex 2 {m}
+  0, 0, 0,                                !- X,Y,Z Vertex 3 {m}
+  10, 0, 0;                               !- X,Y,Z Vertex 4 {m}
+
+OS:Surface,
+  {501fa0a6-895d-4a71-96a9-c415ab979fd6}, !- Handle
+  Surface 18,                             !- Name
+  Wall,                                   !- Surface Type
+  ,                                       !- Construction Name
+  {cf065ded-b6eb-4987-98c5-0fb8a505ffd4}, !- Space Name
+  Outdoors,                               !- Outside Boundary Condition
+  ,                                       !- Outside Boundary Condition Object
+  SunExposed,                             !- Sun Exposure
+  WindExposed,                            !- Wind Exposure
+  ,                                       !- View Factor to Ground
+  ,                                       !- Number of Vertices
+  0, 10, 3,                               !- X,Y,Z Vertex 1 {m}
+  10, 10, 3,                              !- X,Y,Z Vertex 2 {m}
+  10, 10, 0,                              !- X,Y,Z Vertex 3 {m}
+  0, 10, 0;                               !- X,Y,Z Vertex 4 {m}
+
+OS:Space,
+  {1ac61503-a7dc-4fa7-9e95-b20cbe2127f4}, !- Handle
+  Space 4,                                !- Name
+  ,                                       !- Space Type Name
+  ,                                       !- Default Construction Set Name
+  ,                                       !- Default Schedule Set Name
+  ,                                       !- Direction of Relative North {deg}
+  10,                                     !- X Origin {m}
+  10,                                     !- Y Origin {m}
+  ,                                       !- Z Origin {m}
+  {113738c6-1166-4c6a-8380-0e56dfd6f7b7}, !- Building Story Name
+  {8fbd8640-96a7-4812-acf3-e51e73b3e4a6}; !- Thermal Zone Name
+
+OS:Surface,
+  {5d97375b-42a4-4c35-b55c-c18ea89f3eb8}, !- Handle
+  Surface 19,                             !- Name
+  Wall,                                   !- Surface Type
+  ,                                       !- Construction Name
+  {1ac61503-a7dc-4fa7-9e95-b20cbe2127f4}, !- Space Name
+  Surface,                                !- Outside Boundary Condition
+  {77a3c466-0bd1-4d51-ae3c-f98df3045d0f}, !- Outside Boundary Condition Object
+  NoSun,                                  !- Sun Exposure
+  NoWind,                                 !- Wind Exposure
+  ,                                       !- View Factor to Ground
+  ,                                       !- Number of Vertices
+  0, 0, 3,                                !- X,Y,Z Vertex 1 {m}
+  0, 10, 3,                               !- X,Y,Z Vertex 2 {m}
+  0, 10, 0,                               !- X,Y,Z Vertex 3 {m}
+  0, 0, 0;                                !- X,Y,Z Vertex 4 {m}
+
+OS:Surface,
+  {4eca526d-f077-4e9c-80a8-9b72ae6a2c3d}, !- Handle
+  Surface 20,                             !- Name
+  Floor,                                  !- Surface Type
+  ,                                       !- Construction Name
+  {1ac61503-a7dc-4fa7-9e95-b20cbe2127f4}, !- Space Name
+  Ground,                                 !- Outside Boundary Condition
+  ,                                       !- Outside Boundary Condition Object
+  NoSun,                                  !- Sun Exposure
+  NoWind,                                 !- Wind Exposure
+  ,                                       !- View Factor to Ground
+  ,                                       !- Number of Vertices
+  0, 0, 0,                                !- X,Y,Z Vertex 1 {m}
+  0, 10, 0,                               !- X,Y,Z Vertex 2 {m}
+  10, 10, 0,                              !- X,Y,Z Vertex 3 {m}
+  10, 0, 0;                               !- X,Y,Z Vertex 4 {m}
+
+OS:Surface,
+  {ceeebd81-b452-4930-aa6f-ce9203dc4419}, !- Handle
+  Surface 21,                             !- Name
+  Wall,                                   !- Surface Type
+  ,                                       !- Construction Name
+  {1ac61503-a7dc-4fa7-9e95-b20cbe2127f4}, !- Space Name
+  Outdoors,                               !- Outside Boundary Condition
+  ,                                       !- Outside Boundary Condition Object
+  SunExposed,                             !- Sun Exposure
+  WindExposed,                            !- Wind Exposure
+  ,                                       !- View Factor to Ground
+  ,                                       !- Number of Vertices
+  10, 10, 3,                              !- X,Y,Z Vertex 1 {m}
+  10, 0, 3,                               !- X,Y,Z Vertex 2 {m}
+  10, 0, 0,                               !- X,Y,Z Vertex 3 {m}
+  10, 10, 0;                              !- X,Y,Z Vertex 4 {m}
+
+OS:Surface,
+  {21b8511e-946d-46e5-8970-ddb86d0e9d86}, !- Handle
+  Surface 22,                             !- Name
+  RoofCeiling,                            !- Surface Type
+  ,                                       !- Construction Name
+  {1ac61503-a7dc-4fa7-9e95-b20cbe2127f4}, !- Space Name
+  Outdoors,                               !- Outside Boundary Condition
+  ,                                       !- Outside Boundary Condition Object
+  SunExposed,                             !- Sun Exposure
+  WindExposed,                            !- Wind Exposure
+  ,                                       !- View Factor to Ground
+  ,                                       !- Number of Vertices
+  10, 0, 3,                               !- X,Y,Z Vertex 1 {m}
+  10, 10, 3,                              !- X,Y,Z Vertex 2 {m}
+  0, 10, 3,                               !- X,Y,Z Vertex 3 {m}
+  0, 0, 3;                                !- X,Y,Z Vertex 4 {m}
+
+OS:Surface,
+  {2a7677dd-01c6-456f-bb44-d44210482fd0}, !- Handle
+  Surface 23,                             !- Name
+  Wall,                                   !- Surface Type
+  ,                                       !- Construction Name
+  {1ac61503-a7dc-4fa7-9e95-b20cbe2127f4}, !- Space Name
+  Surface,                                !- Outside Boundary Condition
+  {818af7f2-a12e-4612-9952-e229fc37ae5e}, !- Outside Boundary Condition Object
+  NoSun,                                  !- Sun Exposure
+  NoWind,                                 !- Wind Exposure
+  ,                                       !- View Factor to Ground
+  ,                                       !- Number of Vertices
+  10, 0, 3,                               !- X,Y,Z Vertex 1 {m}
+  0, 0, 3,                                !- X,Y,Z Vertex 2 {m}
+  0, 0, 0,                                !- X,Y,Z Vertex 3 {m}
+  10, 0, 0;                               !- X,Y,Z Vertex 4 {m}
+
+OS:Surface,
+  {fa94fe11-c55f-43c7-babe-99085bfc2784}, !- Handle
+  Surface 24,                             !- Name
+  Wall,                                   !- Surface Type
+  ,                                       !- Construction Name
+  {1ac61503-a7dc-4fa7-9e95-b20cbe2127f4}, !- Space Name
+  Outdoors,                               !- Outside Boundary Condition
+  ,                                       !- Outside Boundary Condition Object
+  SunExposed,                             !- Sun Exposure
+  WindExposed,                            !- Wind Exposure
+  ,                                       !- View Factor to Ground
+  ,                                       !- Number of Vertices
+  0, 10, 3,                               !- X,Y,Z Vertex 1 {m}
+  10, 10, 3,                              !- X,Y,Z Vertex 2 {m}
+  10, 10, 0,                              !- X,Y,Z Vertex 3 {m}
+  0, 10, 0;                               !- X,Y,Z Vertex 4 {m}
+
+OS:SubSurface,
+  {14d13fba-5c00-4034-9fc6-8fcc1f2cb78b}, !- Handle
+  Sub Surface 1,                          !- Name
+  Door,                                   !- Sub Surface Type
+  ,                                       !- Construction Name
+  {cad99160-7329-4bb1-b28a-13881dc0b6d5}, !- Surface Name
+  ,                                       !- Outside Boundary Condition Object
+  ,                                       !- View Factor to Ground
+  ,                                       !- Frame and Divider Name
+  ,                                       !- Multiplier
+  ,                                       !- Number of Vertices
+  2, 0, 2,                                !- X,Y,Z Vertex 1 {m}
+  2, 0, 0,                                !- X,Y,Z Vertex 2 {m}
+  4, 0, 0,                                !- X,Y,Z Vertex 3 {m}
+  4, 0, 2;                                !- X,Y,Z Vertex 4 {m}
+
+OS:SubSurface,
+  {1d065a07-973a-4481-be06-1ac7ff36d2cd}, !- Handle
+  Sub Surface 2,                          !- Name
+  FixedWindow,                            !- Sub Surface Type
+  ,                                       !- Construction Name
+  {882e9b76-5009-4098-8ac5-5a8c8a4d233b}, !- Surface Name
+  ,                                       !- Outside Boundary Condition Object
+  ,                                       !- View Factor to Ground
+  ,                                       !- Frame and Divider Name
+  ,                                       !- Multiplier
+  ,                                       !- Number of Vertices
+  10, 2, 2,                               !- X,Y,Z Vertex 1 {m}
+  10, 2, 1,                               !- X,Y,Z Vertex 2 {m}
+  10, 8, 1,                               !- X,Y,Z Vertex 3 {m}
+  10, 8, 2;                               !- X,Y,Z Vertex 4 {m}
+
+OS:ShadingSurfaceGroup,
+  {ad35f3a2-be07-432a-8e56-bc4cafbc93b7}, !- Handle
+  Sub Surface 2 Shading Surfaces,         !- Name
+  Space,                                  !- Shading Surface Type
+  {265751b1-afb4-445c-99e4-04764b884cb5}, !- Space Name
+  ,                                       !- Direction of Relative North {deg}
+  ,                                       !- X Origin {m}
+  ,                                       !- Y Origin {m}
+  ,                                       !- Z Origin {m}
+  {1d065a07-973a-4481-be06-1ac7ff36d2cd}; !- Shaded Object Name
+
+OS:ShadingSurface,
+  {4eabe788-7f02-45f3-b308-ca8e898e94f9}, !- Handle
+  Shading Surface 1,                      !- Name
+  ,                                       !- Construction Name
+  {ad35f3a2-be07-432a-8e56-bc4cafbc93b7}, !- Shading Surface Group Name
+  ,                                       !- Transmittance Schedule Name
+  ,                                       !- Number of Vertices
+  10, 8.1, 2.1,                           !- X,Y,Z Vertex 1 {m}
+  10, 1.9, 2.1,                           !- X,Y,Z Vertex 2 {m}
+  10.55, 1.9, 2.1,                        !- X,Y,Z Vertex 3 {m}
+  10.55, 8.1, 2.1;                        !- X,Y,Z Vertex 4 {m}
+
+OS:Daylighting:Control,
+  {9e6534cb-af36-440d-88c5-434c70cd271a}, !- Handle
+  Daylighting Control 1,                  !- Name
+  {265751b1-afb4-445c-99e4-04764b884cb5}, !- Space Name
+  5,                                      !- Position X-Coordinate {m}
+  5,                                      !- Position Y-Coordinate {m}
+  1.1;                                    !- Position Z-Coordinate {m}
+
+OS:IlluminanceMap,
+  {80d39f87-8a2a-4747-992b-ddf91b8606ff}, !- Handle
+  Illuminance Map 1,                      !- Name
+  {265751b1-afb4-445c-99e4-04764b884cb5}, !- Space Name
+  1,                                      !- Origin X-Coordinate {m}
+  1,                                      !- Origin Y-Coordinate {m}
+  1.1,                                    !- Origin Z-Coordinate {m}
+  ,                                       !- Psi Rotation Around X-Axis {deg}
+  ,                                       !- Theta Rotation Around Y-Axis {deg}
+  ,                                       !- Phi Rotation Around Z-Axis {deg}
+  8,                                      !- X Length {m}
+  ,                                       !- Number of X Grid Points
+  8;                                      !- Y Length {m}
+
+OS:Glare:Sensor,
+  {6fbabdb1-640a-471c-8d41-b5d48f18044c}, !- Handle
+  Glare Sensor 1,                         !- Name
+  {265751b1-afb4-445c-99e4-04764b884cb5}, !- Space Name
+  5,                                      !- Position X-Coordinate {m}
+  5,                                      !- Position Y-Coordinate {m}
+  1.1;                                    !- Position Z-Coordinate {m}
+
+OS:InteriorPartitionSurfaceGroup,
+  {4d885257-3e9b-4aee-ab45-8aeb51c45829}, !- Handle
+  Interior Partition Surface Group 1,     !- Name
+  {265751b1-afb4-445c-99e4-04764b884cb5}; !- Space Name
+
+OS:InteriorPartitionSurface,
+  {a347d290-7d3f-4047-aead-39f4854bb518}, !- Handle
+  Interior Partition Surface 1,           !- Name
+  ,                                       !- Construction Name
+  {4d885257-3e9b-4aee-ab45-8aeb51c45829}, !- Interior Partition Surface Group Name
+  ,                                       !- Convert to Internal Mass
+  ,                                       !- Surface Area {m2}
+  ,                                       !- Number of Vertices
+  5, 8, 1,                                !- X,Y,Z Vertex 1 {m}
+  5, 6, 1,                                !- X,Y,Z Vertex 2 {m}
+  8, 6, 1,                                !- X,Y,Z Vertex 3 {m}
+  8, 8, 1;                                !- X,Y,Z Vertex 4 {m}
+
+OS:ElectricEquipment:Definition,
+  {49793442-d106-4399-90c7-1b9054e37e69}, !- Handle
+  Printer Definition,                     !- Name
+  EquipmentLevel,                         !- Design Level Calculation Method
+  200,                                    !- Design Level {W}
+  ,                                       !- Watts per Space Floor Area {W/m2}
+  ;                                       !- Watts per Person {W/person}
+
+OS:ElectricEquipment,
+  {c9abfdc6-f1da-4e2b-a2af-f05f10a68ee7}, !- Handle
+  Printer,                                !- Name
+  {49793442-d106-4399-90c7-1b9054e37e69}, !- Electric Equipment Definition Name
+  {1ac61503-a7dc-4fa7-9e95-b20cbe2127f4}, !- Space or SpaceType Name
+  ,                                       !- Schedule Name
+  ,                                       !- Multiplier
+  General;                                !- End-Use Subcategory
+
+OS:ShadingSurfaceGroup,
+  {28d3fdb1-973c-44b7-a489-e9c62bd68f6f}, !- Handle
+  Shading Surface Group 1,                !- Name
+  Building;                               !- Shading Surface Type
+
+OS:ShadingSurface,
+  {096b3596-9b02-4933-bdaf-5d2cc682bfa9}, !- Handle
+  Shading Surface 2,                      !- Name
+  ,                                       !- Construction Name
+  {28d3fdb1-973c-44b7-a489-e9c62bd68f6f}, !- Shading Surface Group Name
+  ,                                       !- Transmittance Schedule Name
+  ,                                       !- Number of Vertices
+  2, 0, 2,                                !- X,Y,Z Vertex 1 {m}
+  2, -1, 2,                               !- X,Y,Z Vertex 2 {m}
+  4, -1, 2,                               !- X,Y,Z Vertex 3 {m}
+  4, 0, 2;                                !- X,Y,Z Vertex 4 {m}
+
+OS:ShadingSurfaceGroup,
+  {ead7ad70-d2e4-4d65-bb0a-f74074866029}, !- Handle
+  Shading Surface Group 2,                !- Name
+  Site;                                   !- Shading Surface Type
+
+OS:ShadingSurface,
+  {efd895b0-99cf-4d51-8957-8c2125c07df1}, !- Handle
+  Shading Surface 3,                      !- Name
+  ,                                       !- Construction Name
+  {ead7ad70-d2e4-4d65-bb0a-f74074866029}, !- Shading Surface Group Name
+  ,                                       !- Transmittance Schedule Name
+  ,                                       !- Number of Vertices
+  -30, 0, 20,                             !- X,Y,Z Vertex 1 {m}
+  -30, 0, 0,                              !- X,Y,Z Vertex 2 {m}
+  -30, 20, 0,                             !- X,Y,Z Vertex 3 {m}
+  -30, 20, 20;                            !- X,Y,Z Vertex 4 {m}
+
+OS:Schedule:Compact,
+  {8cdede17-0c1b-4bde-856f-c75538fbc474}, !- Handle
+  ALWAYS_ON,                              !- Name
+  {bd267bdf-990b-4376-8b45-9f8284836f40}, !- Schedule Type Limits Name
+  Through: 12/31,                         !- Field 1
+  For: AllDays,                           !- Field 2
+  Until: 24:00,                           !- Field 3
+  1;                                      !- Field 4
+
+OS:Fan:ConstantVolume,
+  {a244a800-58a6-4f30-8f8f-64846e2fef20}, !- Handle
+  Standard Fan,                           !- Name
+  {8cdede17-0c1b-4bde-856f-c75538fbc474}, !- Availability Schedule Name
+  ,                                       !- Fan Total Efficiency
+  ,                                       !- Pressure Rise {Pa}
+  AutoSize,                               !- Maximum Flow Rate {m3/s}
+  ,                                       !- Motor Efficiency
+  ,                                       !- Motor In Airstream Fraction
+  {b6b5c792-264d-49a8-9cca-def4a141d0d2}, !- Air Inlet Node Name
+  {6fe1c401-600f-4172-b807-b406c21ed309}, !- Air Outlet Node Name
+  ;                                       !- End-Use Subcategory
+
+OS:ScheduleTypeLimits,
+  {bd267bdf-990b-4376-8b45-9f8284836f40}, !- Handle
+  OnOff,                                  !- Name
+  0,                                      !- Lower Limit Value
+  1,                                      !- Upper Limit Value
+  Discrete,                               !- Numeric Type
+  Availability;                           !- Unit Type
+
+OS:Coil:Heating:Gas,
+  {c939046a-ce34-4ba1-b76c-20c7ce0c5c04}, !- Handle
+  Coil Heating Gas 1,                     !- Name
+  {8cdede17-0c1b-4bde-856f-c75538fbc474}, !- Availability Schedule Name
+  0.8,                                    !- Gas Burner Efficiency
+  AutoSize,                               !- Nominal Capacity {W}
+  {3c2e625d-7dd6-4bfa-aa63-a196b51a3bff}, !- Air Inlet Node Name
+  {73d1e49d-ff89-4fdc-9255-6953b9d93d8b}, !- Air Outlet Node Name
+  ,                                       !- Temperature Setpoint Node Name
+  0,                                      !- On Cycle Parasitic Electric Load {W}
+  ,                                       !- Part Load Fraction Correlation Curve Name
+  0;                                      !- Off Cycle Parasitic Gas Load {W}
+
+OS:Curve:Biquadratic,
+  {f1485aeb-4dc1-47ca-836f-f2cdc9c46034}, !- Handle
+  Curve Biquadratic 1,                    !- Name
+  0.42415,                                !- Coefficient1 Constant
+  0.04426,                                !- Coefficient2 x
+  -0.00042,                               !- Coefficient3 x**2
+  0.00333,                                !- Coefficient4 y
+  -8e-05,                                 !- Coefficient5 y**2
+  -0.00021,                               !- Coefficient6 x*y
+  17,                                     !- Minimum Value of x
+  22,                                     !- Maximum Value of x
+  13,                                     !- Minimum Value of y
+  46,                                     !- Maximum Value of y
+  -1000,                                  !- Minimum Curve Output
+  1000;                                   !- Maximum Curve Output
+
+OS:Curve:Quadratic,
+  {d390f35c-bc61-415b-bfae-419eab49fe9f}, !- Handle
+  Curve Quadratic 1,                      !- Name
+  0.77136,                                !- Coefficient1 Constant
+  0.34053,                                !- Coefficient2 x
+  -0.11088,                               !- Coefficient3 x**2
+  0.75918,                                !- Minimum Value of x
+  1.13877,                                !- Maximum Value of x
+  -1000,                                  !- Minimum Curve Output
+  1000;                                   !- Maximum Curve Output
+
+OS:Curve:Biquadratic,
+  {4dbf75f1-1876-4b97-9fe4-32b6d2f0a654}, !- Handle
+  Curve Biquadratic 2,                    !- Name
+  1.23649,                                !- Coefficient1 Constant
+  -0.02431,                               !- Coefficient2 x
+  0.00057,                                !- Coefficient3 x**2
+  -0.01434,                               !- Coefficient4 y
+  0.00063,                                !- Coefficient5 y**2
+  -0.00038,                               !- Coefficient6 x*y
+  17,                                     !- Minimum Value of x
+  22,                                     !- Maximum Value of x
+  0,                                      !- Minimum Value of y
+  46,                                     !- Maximum Value of y
+  -1000,                                  !- Minimum Curve Output
+  1000;                                   !- Maximum Curve Output
+
+OS:Curve:Quadratic,
+  {4978cd5a-5f74-4866-93b3-ae0267e6c763}, !- Handle
+  Curve Quadratic 2,                      !- Name
+  1.2055,                                 !- Coefficient1 Constant
+  -0.32953,                               !- Coefficient2 x
+  0.12308,                                !- Coefficient3 x**2
+  0.75918,                                !- Minimum Value of x
+  1.13877,                                !- Maximum Value of x
+  -1000,                                  !- Minimum Curve Output
+  1000;                                   !- Maximum Curve Output
+
+OS:Curve:Quadratic,
+  {b228a211-7e89-4211-978c-2266a92655b7}, !- Handle
+  Curve Quadratic 3,                      !- Name
+  0.771,                                  !- Coefficient1 Constant
+  0.229,                                  !- Coefficient2 x
+  0,                                      !- Coefficient3 x**2
+  0,                                      !- Minimum Value of x
+  1,                                      !- Maximum Value of x
+  0.71,                                   !- Minimum Curve Output
+  1;                                      !- Maximum Curve Output
+
+OS:Coil:Cooling:DX:SingleSpeed,
+  {f6cef0b0-3e5a-4dc1-9995-711486abde26}, !- Handle
+  Coil Cooling DX Single Speed 1,         !- Name
+  {8cdede17-0c1b-4bde-856f-c75538fbc474}, !- Availability Schedule Name
+  autosize,                               !- Rated Total Cooling Capacity {W}
+  autosize,                               !- Rated Sensible Heat Ratio
+  3,                                      !- Rated COP {W/W}
+  autosize,                               !- Rated Air Flow Rate {m3/s}
+  773.3,                                  !- Rated Evaporator Fan Power Per Volume Flow Rate 2017 {W/(m3/s)}
+  934.4,                                  !- Rated Evaporator Fan Power Per Volume Flow Rate 2023 {W/(m3/s)}
+  {ef965df3-04ad-4247-b17e-bc7350270001}, !- Air Inlet Node Name
+  {2c716358-8704-4ad5-b0c6-74ea718812b4}, !- Air Outlet Node Name
+  {f1485aeb-4dc1-47ca-836f-f2cdc9c46034}, !- Total Cooling Capacity Function of Temperature Curve Name
+  {d390f35c-bc61-415b-bfae-419eab49fe9f}, !- Total Cooling Capacity Function of Flow Fraction Curve Name
+  {4dbf75f1-1876-4b97-9fe4-32b6d2f0a654}, !- Energy Input Ratio Function of Temperature Curve Name
+  {4978cd5a-5f74-4866-93b3-ae0267e6c763}, !- Energy Input Ratio Function of Flow Fraction Curve Name
+  {b228a211-7e89-4211-978c-2266a92655b7}, !- Part Load Fraction Correlation Curve Name
+  -25,                                    !- Minimum Outdoor Dry-Bulb Temperature for Compressor Operation {C}
+  0,                                      !- Nominal Time for Condensate Removal to Begin {s}
+  0,                                      !- Ratio of Initial Moisture Evaporation Rate and Steady State Latent Capacity {dimensionless}
+  0,                                      !- Maximum Cycling Rate {cycles/hr}
+  0,                                      !- Latent Capacity Time Constant {s}
+  ,                                       !- Condenser Air Inlet Node Name
+  AirCooled,                              !- Condenser Type
+  0.9,                                    !- Evaporative Condenser Effectiveness {dimensionless}
+  autosize,                               !- Evaporative Condenser Air Flow Rate {m3/s}
+  autosize,                               !- Evaporative Condenser Pump Rated Power Consumption {W}
+  0,                                      !- Crankcase Heater Capacity {W}
+  ,                                       !- Crankcase Heater Capacity Function of Temperature Curve Name
+  10,                                     !- Maximum Outdoor Dry-Bulb Temperature for Crankcase Heater Operation {C}
+  ,                                       !- Supply Water Storage Tank Name
+  ,                                       !- Condensate Collection Water Storage Tank Name
+  0,                                      !- Basin Heater Capacity {W/K}
+  2;                                      !- Basin Heater Setpoint Temperature {C}
+
+OS:EvaporativeCooler:Direct:ResearchSpecial,
+  {fa8f58a1-3d95-4d15-8537-72cf7c2e1b55}, !- Handle
+  Evaporative Cooler Direct Research Special 1, !- Name
+  {8cdede17-0c1b-4bde-856f-c75538fbc474}, !- Availability Schedule Name
+  1,                                      !- Cooler Design Effectiveness
+  0,                                      !- Recirculating Water Pump Power Consumption {W}
+  ,                                       !- Primary Air Design Flow Rate {m3/s}
+  {6ab6d990-d0b9-4840-8990-2bb019415bbf}, !- Air Inlet Node Name
+  {79bdcbc1-9ff0-4ffc-8a16-daa8c19e8f38}, !- Air Outlet Node Name
+  {07c6c778-5e45-401e-a6af-566d113d253e}, !- Sensor Node Name
+  0,                                      !- Drift Loss Fraction
+  0,                                      !- Blowdown Concentration Ratio
+  ,                                       !- Effectiveness Flow Ratio Modifier Curve Name
+  0.1,                                    !- Water Pump Power Sizing Factor {W/(m3/s)}
+  ,                                       !- Water Pump Power Modifier Curve Name
+  16,                                     !- Evaporative Operation Minimum Drybulb Temperature
+  24,                                     !- Evaporative Operation Maximum Limit Wetbulb Temperature
+  28;                                     !- Evaporative Operation Maximum Limit Drybulb Temperature
+
+OS:AirTerminal:SingleDuct:ConstantVolume:NoReheat,
+  {e1b99323-0cbf-46e7-bb2c-88584fbf6b93}, !- Handle
+  Air Terminal Single Duct Constant Volume No Reheat 1, !- Name
+  {8cdede17-0c1b-4bde-856f-c75538fbc474}, !- Availability Schedule Name
+  {4db102a4-85d1-4c5e-b533-ffc6e6e0f833}, !- Air Inlet Node Name
+  {430f2958-b7b2-4d41-82f5-eb15ca277e93}, !- Air Outlet Node Name
+  AutoSize;                               !- Maximum Air Flow Rate {m3/s}
+
+OS:Controller:OutdoorAir,
+  {aa3e623c-6d3b-4154-aac2-7411bf2bf185}, !- Handle
+  Controller Outdoor Air 1,               !- Name
+  ,                                       !- Relief Air Outlet Node Name
+  ,                                       !- Return Air Node Name
+  ,                                       !- Mixed Air Node Name
+  ,                                       !- Actuator Node Name
+  0,                                      !- Minimum Outdoor Air Flow Rate {m3/s}
+  Autosize,                               !- Maximum Outdoor Air Flow Rate {m3/s}
+  NoEconomizer,                           !- Economizer Control Type
+  ModulateFlow,                           !- Economizer Control Action Type
+  28,                                     !- Economizer Maximum Limit Dry-Bulb Temperature {C}
+  64000,                                  !- Economizer Maximum Limit Enthalpy {J/kg}
+  ,                                       !- Economizer Maximum Limit Dewpoint Temperature {C}
+  ,                                       !- Electronic Enthalpy Limit Curve Name
+  -100,                                   !- Economizer Minimum Limit Dry-Bulb Temperature {C}
+  NoLockout,                              !- Lockout Type
+  FixedMinimum,                           !- Minimum Limit Type
+  ,                                       !- Minimum Outdoor Air Schedule Name
+  ,                                       !- Minimum Fraction of Outdoor Air Schedule Name
+  ,                                       !- Maximum Fraction of Outdoor Air Schedule Name
+  {1ad91850-f0b5-4aea-ae33-f7106a261ecb}, !- Controller Mechanical Ventilation
+  ,                                       !- Time of Day Economizer Control Schedule Name
+  No,                                     !- High Humidity Control
+  ,                                       !- Humidistat Control Zone Name
+  ,                                       !- High Humidity Outdoor Air Flow Ratio
+  ,                                       !- Control High Indoor Humidity Based on Outdoor Humidity Ratio
+  BypassWhenWithinEconomizerLimits,       !- Heat Recovery Bypass Control Type
+  InterlockedWithMechanicalCooling;       !- Economizer Operation Staging
+
+OS:Controller:MechanicalVentilation,
+  {1ad91850-f0b5-4aea-ae33-f7106a261ecb}, !- Handle
+  Controller Mechanical Ventilation 1,    !- Name
+  {cfe2e89a-f2a6-4773-9642-4e3da99bc02f}, !- Availability Schedule
+  ,                                       !- Demand Controlled Ventilation
+  ;                                       !- System Outdoor Air Method
+
+OS:Schedule:Constant,
+  {cfe2e89a-f2a6-4773-9642-4e3da99bc02f}, !- Handle
+  Always On Discrete,                     !- Name
+  {96dfa4fa-3823-47d6-ad8e-082548daa961}, !- Schedule Type Limits Name
+  1;                                      !- Value
+
+OS:ScheduleTypeLimits,
+  {96dfa4fa-3823-47d6-ad8e-082548daa961}, !- Handle
+  OnOff 1,                                !- Name
+  0,                                      !- Lower Limit Value
+  1,                                      !- Upper Limit Value
+  Discrete,                               !- Numeric Type
+  Availability;                           !- Unit Type
+
+OS:AirLoopHVAC:OutdoorAirSystem,
+  {2274c82a-998c-47c1-b517-e8019c0ac3c6}, !- Handle
+  Air Loop HVAC Outdoor Air System 1,     !- Name
+  {aa3e623c-6d3b-4154-aac2-7411bf2bf185}, !- Controller Name
+  ,                                       !- Outdoor Air Equipment List Name
+  ,                                       !- Availability Manager List Name
+  {a6644f9e-7ac5-4b09-907f-5240153f42a7}, !- Mixed Air Node Name
+  {e029d176-0120-4a4f-baf1-51fc57219432}, !- Outdoor Air Stream Node Name
+  {96cfc7da-c82f-487e-afcc-6346e52ce053}, !- Relief Air Stream Node Name
+  {d52fd5f6-e07b-4d7b-b3d8-923d8e2ff1a4}; !- Return Air Stream Node Name
+
+OS:Node,
+  {00eac006-8c69-4aa0-8771-e37643e13a9f}, !- Handle
+  Outboard OA Node,                       !- Name
+  ,                                       !- Inlet Port
+  {6ab6d990-d0b9-4840-8990-2bb019415bbf}; !- Outlet Port
+
+OS:Node,
+  {455a36f0-7d92-4a0b-bf61-fd9e56aa10f7}, !- Handle
+  Relief Node,                            !- Name
+  {96cfc7da-c82f-487e-afcc-6346e52ce053}, !- Inlet Port
+  ;                                       !- Outlet Port
+
+OS:Connection,
+  {96cfc7da-c82f-487e-afcc-6346e52ce053}, !- Handle
+  {2274c82a-998c-47c1-b517-e8019c0ac3c6}, !- Source Object
+  7,                                      !- Outlet Port
+  {455a36f0-7d92-4a0b-bf61-fd9e56aa10f7}, !- Target Object
+  2;                                      !- Inlet Port
+
+OS:AirLoopHVAC,
+  {8d619b14-6ea6-4fd1-8af6-095747ddcb67}, !- Handle
+  Air Loop HVAC 1,                        !- Name
+  ,                                       !- Controller List Name
+  {cfe2e89a-f2a6-4773-9642-4e3da99bc02f}, !- Availability Schedule
+  {89140fe1-ea33-4207-8a73-1cdb043c388c}, !- Availability Manager List Name
+  autosize,                               !- Design Supply Air Flow Rate {m3/s}
+  1,                                      !- Design Return Air Flow Fraction of Supply Air Flow
+  ,                                       !- Branch List Name
+  ,                                       !- Connector List Name
+  {ddd50696-6040-4030-9746-c1cb4a6c84c2}, !- Supply Side Inlet Node Name
+  {ea781f97-cbb1-4572-98df-47e23175b661}, !- Demand Side Outlet Node Name
+  {bd1cb7a7-633f-4c10-865a-fa8fa8002970}, !- Demand Side Inlet Node A
+  {6e50af51-5374-40ac-a55d-73569252e6c8}, !- Supply Side Outlet Node A
+  ,                                       !- Demand Side Inlet Node B
+  ,                                       !- Supply Side Outlet Node B
+  ,                                       !- Return Air Bypass Flow Temperature Setpoint Schedule Name
+  {e0176e41-e7ea-4e1c-b694-3e3cc0c65ea3}, !- Demand Mixer Name
+  {dd053036-aab8-473c-a089-4dc6a30078b2}, !- Demand Splitter A Name
+  ,                                       !- Demand Splitter B Name
+  ;                                       !- Supply Splitter Name
+
+OS:Node,
+  {c02d3c11-4182-4b63-a9ed-26d3bd7aa7eb}, !- Handle
+  Node 2,                                 !- Name
+  {ddd50696-6040-4030-9746-c1cb4a6c84c2}, !- Inlet Port
+  {d52fd5f6-e07b-4d7b-b3d8-923d8e2ff1a4}; !- Outlet Port
+
+OS:Node,
+  {8c71f03e-6d8e-4467-8ecb-2a46c1e02738}, !- Handle
+  Node 3,                                 !- Name
+  {6fe1c401-600f-4172-b807-b406c21ed309}, !- Inlet Port
+  {6e50af51-5374-40ac-a55d-73569252e6c8}; !- Outlet Port
+
+OS:Connection,
+  {ddd50696-6040-4030-9746-c1cb4a6c84c2}, !- Handle
+  {8d619b14-6ea6-4fd1-8af6-095747ddcb67}, !- Source Object
+  9,                                      !- Outlet Port
+  {c02d3c11-4182-4b63-a9ed-26d3bd7aa7eb}, !- Target Object
+  2;                                      !- Inlet Port
+
+OS:Connection,
+  {6e50af51-5374-40ac-a55d-73569252e6c8}, !- Handle
+  {8c71f03e-6d8e-4467-8ecb-2a46c1e02738}, !- Source Object
+  3,                                      !- Outlet Port
+  {8d619b14-6ea6-4fd1-8af6-095747ddcb67}, !- Target Object
+  12;                                     !- Inlet Port
+
+OS:Node,
+  {4d8e74e0-e506-4547-a67c-329afac6b436}, !- Handle
+  Node 4,                                 !- Name
+  {bd1cb7a7-633f-4c10-865a-fa8fa8002970}, !- Inlet Port
+  {4d2c7aac-ea39-4946-9d02-d0159c0e3cb4}; !- Outlet Port
+
+OS:Node,
+  {ef8bf187-dd40-4b19-bff8-9ed578bd903c}, !- Handle
+  Node 5,                                 !- Name
+  {c8c6ba90-3280-442f-bbf0-1171fb53de9c}, !- Inlet Port
+  {ea781f97-cbb1-4572-98df-47e23175b661}; !- Outlet Port
+
+OS:Node,
+  {2b3480b9-eb18-43a0-aa00-d31a169c8e86}, !- Handle
+  Node 6,                                 !- Name
+  {430f2958-b7b2-4d41-82f5-eb15ca277e93}, !- Inlet Port
+  {8e00dc03-d541-4601-8dd4-29fd8a8f6f14}; !- Outlet Port
+
+OS:Connection,
+  {bd1cb7a7-633f-4c10-865a-fa8fa8002970}, !- Handle
+  {8d619b14-6ea6-4fd1-8af6-095747ddcb67}, !- Source Object
+  11,                                     !- Outlet Port
+  {4d8e74e0-e506-4547-a67c-329afac6b436}, !- Target Object
+  2;                                      !- Inlet Port
+
+OS:Connection,
+  {ea781f97-cbb1-4572-98df-47e23175b661}, !- Handle
+  {ef8bf187-dd40-4b19-bff8-9ed578bd903c}, !- Source Object
+  3,                                      !- Outlet Port
+  {8d619b14-6ea6-4fd1-8af6-095747ddcb67}, !- Target Object
+  10;                                     !- Inlet Port
+
+OS:AirLoopHVAC:ZoneSplitter,
+  {dd053036-aab8-473c-a089-4dc6a30078b2}, !- Handle
+  Air Loop HVAC Zone Splitter 1,          !- Name
+  {4d2c7aac-ea39-4946-9d02-d0159c0e3cb4}, !- Inlet Node Name
+  {29d77597-9cd3-47e0-8546-1b788e587262}; !- Outlet Node Name 1
+
+OS:AirLoopHVAC:ZoneMixer,
+  {e0176e41-e7ea-4e1c-b694-3e3cc0c65ea3}, !- Handle
+  Air Loop HVAC Zone Mixer 1,             !- Name
+  {c8c6ba90-3280-442f-bbf0-1171fb53de9c}, !- Outlet Node Name
+  {afba8bca-4206-4082-8424-c7ad7b92d08c}; !- Inlet Node Name 1
+
+OS:Connection,
+  {4d2c7aac-ea39-4946-9d02-d0159c0e3cb4}, !- Handle
+  {4d8e74e0-e506-4547-a67c-329afac6b436}, !- Source Object
+  3,                                      !- Outlet Port
+  {dd053036-aab8-473c-a089-4dc6a30078b2}, !- Target Object
+  2;                                      !- Inlet Port
+
+OS:Connection,
+  {c8c6ba90-3280-442f-bbf0-1171fb53de9c}, !- Handle
+  {e0176e41-e7ea-4e1c-b694-3e3cc0c65ea3}, !- Source Object
+  2,                                      !- Outlet Port
+  {ef8bf187-dd40-4b19-bff8-9ed578bd903c}, !- Target Object
+  2;                                      !- Inlet Port
+
+OS:Sizing:System,
+  {af94c7a9-3e11-4ac6-9c27-c8f68f42e46f}, !- Handle
+  {8d619b14-6ea6-4fd1-8af6-095747ddcb67}, !- AirLoop Name
+  ,                                       !- Type of Load to Size On
+  ,                                       !- Design Outdoor Air Flow Rate {m3/s}
+  0.3,                                    !- Central Heating Maximum System Air Flow Ratio
+  7,                                      !- Preheat Design Temperature {C}
+  0.008,                                  !- Preheat Design Humidity Ratio {kg-H2O/kg-Air}
+  12.8,                                   !- Precool Design Temperature {C}
+  0.008,                                  !- Precool Design Humidity Ratio {kg-H2O/kg-Air}
+  12.8,                                   !- Central Cooling Design Supply Air Temperature {C}
+  16.7,                                   !- Central Heating Design Supply Air Temperature {C}
+  ,                                       !- Sizing Option
+  Yes,                                    !- 100% Outdoor Air in Cooling
+  Yes,                                    !- 100% Outdoor Air in Heating
+  0.0085,                                 !- Central Cooling Design Supply Air Humidity Ratio {kg-H2O/kg-Air}
+  ,                                       !- Central Heating Design Supply Air Humidity Ratio {kg-H2O/kg-Air}
+  ,                                       !- Cooling Design Air Flow Method
+  ,                                       !- Cooling Design Air Flow Rate {m3/s}
+  ,                                       !- Heating Design Air Flow Method
+  ,                                       !- Heating Design Air Flow Rate {m3/s}
+  ,                                       !- System Outdoor Air Method
+  1,                                      !- Zone Maximum Outdoor Air Fraction {dimensionless}
+  0.0099676501,                           !- Cooling Supply Air Flow Rate Per Floor Area {m3/s-m2}
+  1,                                      !- Cooling Fraction of Autosized Cooling Supply Air Flow Rate
+  3.9475456e-05,                          !- Cooling Supply Air Flow Rate Per Unit Cooling Capacity {m3/s-W}
+  0.0099676501,                           !- Heating Supply Air Flow Rate Per Floor Area {m3/s-m2}
+  1,                                      !- Heating Fraction of Autosized Heating Supply Air Flow Rate
+  1,                                      !- Heating Fraction of Autosized Cooling Supply Air Flow Rate
+  3.1588213e-05,                          !- Heating Supply Air Flow Rate Per Unit Heating Capacity {m3/s-W}
+  CoolingDesignCapacity,                  !- Cooling Design Capacity Method
+  autosize,                               !- Cooling Design Capacity {W}
+  234.7,                                  !- Cooling Design Capacity Per Floor Area {W/m2}
+  1,                                      !- Fraction of Autosized Cooling Design Capacity
+  HeatingDesignCapacity,                  !- Heating Design Capacity Method
+  autosize,                               !- Heating Design Capacity {W}
+  157,                                    !- Heating Design Capacity Per Floor Area {W/m2}
+  1,                                      !- Fraction of Autosized Heating Design Capacity
+  OnOff,                                  !- Central Cooling Capacity Control Method
+  autosize;                               !- Occupant Diversity
+
+OS:AvailabilityManagerAssignmentList,
+  {89140fe1-ea33-4207-8a73-1cdb043c388c}, !- Handle
+  Air Loop HVAC 1 AvailabilityManagerAssignmentList; !- Name
+
+OS:Node,
+  {f5fc2495-8e12-4e2c-bdcf-afd87284677d}, !- Handle
+  Node 7,                                 !- Name
+  {7bd99837-3ccc-483f-85fa-9529da488c68}, !- Inlet Port
+  {afba8bca-4206-4082-8424-c7ad7b92d08c}; !- Outlet Port
+
+OS:Connection,
+  {8e00dc03-d541-4601-8dd4-29fd8a8f6f14}, !- Handle
+  {2b3480b9-eb18-43a0-aa00-d31a169c8e86}, !- Source Object
+  3,                                      !- Outlet Port
+  {ffc37546-acb9-46ad-9494-11937e016514}, !- Target Object
+  2;                                      !- Inlet Port
+
+OS:Connection,
+  {7bd99837-3ccc-483f-85fa-9529da488c68}, !- Handle
+  {01b4fd65-0ebd-4f07-9bfc-a8368dd13d99}, !- Source Object
+  2,                                      !- Outlet Port
+  {f5fc2495-8e12-4e2c-bdcf-afd87284677d}, !- Target Object
+  2;                                      !- Inlet Port
+
+OS:Connection,
+  {afba8bca-4206-4082-8424-c7ad7b92d08c}, !- Handle
+  {f5fc2495-8e12-4e2c-bdcf-afd87284677d}, !- Source Object
+  3,                                      !- Outlet Port
+  {e0176e41-e7ea-4e1c-b694-3e3cc0c65ea3}, !- Target Object
+  3;                                      !- Inlet Port
+
+OS:Node,
+  {f06af26a-71ca-4c83-a022-8c50146cbe0d}, !- Handle
+  Node 8,                                 !- Name
+  {29d77597-9cd3-47e0-8546-1b788e587262}, !- Inlet Port
+  {4db102a4-85d1-4c5e-b533-ffc6e6e0f833}; !- Outlet Port
+
+OS:Connection,
+  {29d77597-9cd3-47e0-8546-1b788e587262}, !- Handle
+  {dd053036-aab8-473c-a089-4dc6a30078b2}, !- Source Object
+  3,                                      !- Outlet Port
+  {f06af26a-71ca-4c83-a022-8c50146cbe0d}, !- Target Object
+  2;                                      !- Inlet Port
+
+OS:Connection,
+  {4db102a4-85d1-4c5e-b533-ffc6e6e0f833}, !- Handle
+  {f06af26a-71ca-4c83-a022-8c50146cbe0d}, !- Source Object
+  3,                                      !- Outlet Port
+  {e1b99323-0cbf-46e7-bb2c-88584fbf6b93}, !- Target Object
+  3;                                      !- Inlet Port
+
+OS:Connection,
+  {430f2958-b7b2-4d41-82f5-eb15ca277e93}, !- Handle
+  {e1b99323-0cbf-46e7-bb2c-88584fbf6b93}, !- Source Object
+  4,                                      !- Outlet Port
+  {2b3480b9-eb18-43a0-aa00-d31a169c8e86}, !- Target Object
+  2;                                      !- Inlet Port
+
+OS:Connection,
+  {6fe1c401-600f-4172-b807-b406c21ed309}, !- Handle
+  {a244a800-58a6-4f30-8f8f-64846e2fef20}, !- Source Object
+  9,                                      !- Outlet Port
+  {8c71f03e-6d8e-4467-8ecb-2a46c1e02738}, !- Target Object
+  2;                                      !- Inlet Port
+
+OS:Node,
+  {352ce2dd-5c43-40ea-ac4c-51f099d2ab5f}, !- Handle
+  Node 9,                                 !- Name
+  {73d1e49d-ff89-4fdc-9255-6953b9d93d8b}, !- Inlet Port
+  {b6b5c792-264d-49a8-9cca-def4a141d0d2}; !- Outlet Port
+
+OS:Connection,
+  {73d1e49d-ff89-4fdc-9255-6953b9d93d8b}, !- Handle
+  {c939046a-ce34-4ba1-b76c-20c7ce0c5c04}, !- Source Object
+  6,                                      !- Outlet Port
+  {352ce2dd-5c43-40ea-ac4c-51f099d2ab5f}, !- Target Object
+  2;                                      !- Inlet Port
+
+OS:Connection,
+  {b6b5c792-264d-49a8-9cca-def4a141d0d2}, !- Handle
+  {352ce2dd-5c43-40ea-ac4c-51f099d2ab5f}, !- Source Object
+  3,                                      !- Outlet Port
+  {a244a800-58a6-4f30-8f8f-64846e2fef20}, !- Target Object
+  8;                                      !- Inlet Port
+
+OS:Node,
+  {67fa4dbe-51fd-4a31-8c84-fe7bc848ff42}, !- Handle
+  Node 10,                                !- Name
+  {2c716358-8704-4ad5-b0c6-74ea718812b4}, !- Inlet Port
+  {3c2e625d-7dd6-4bfa-aa63-a196b51a3bff}; !- Outlet Port
+
+OS:Connection,
+  {2c716358-8704-4ad5-b0c6-74ea718812b4}, !- Handle
+  {f6cef0b0-3e5a-4dc1-9995-711486abde26}, !- Source Object
+  10,                                     !- Outlet Port
+  {67fa4dbe-51fd-4a31-8c84-fe7bc848ff42}, !- Target Object
+  2;                                      !- Inlet Port
+
+OS:Connection,
+  {3c2e625d-7dd6-4bfa-aa63-a196b51a3bff}, !- Handle
+  {67fa4dbe-51fd-4a31-8c84-fe7bc848ff42}, !- Source Object
+  3,                                      !- Outlet Port
+  {c939046a-ce34-4ba1-b76c-20c7ce0c5c04}, !- Target Object
+  5;                                      !- Inlet Port
+
+OS:Node,
+  {6e0c50d2-77b2-4a37-a96c-3f6de2959b06}, !- Handle
+  Node 11,                                !- Name
+  {a6644f9e-7ac5-4b09-907f-5240153f42a7}, !- Inlet Port
+  {ef965df3-04ad-4247-b17e-bc7350270001}; !- Outlet Port
+
+OS:Connection,
+  {d52fd5f6-e07b-4d7b-b3d8-923d8e2ff1a4}, !- Handle
+  {c02d3c11-4182-4b63-a9ed-26d3bd7aa7eb}, !- Source Object
+  3,                                      !- Outlet Port
+  {2274c82a-998c-47c1-b517-e8019c0ac3c6}, !- Target Object
+  8;                                      !- Inlet Port
+
+OS:Connection,
+  {a6644f9e-7ac5-4b09-907f-5240153f42a7}, !- Handle
+  {2274c82a-998c-47c1-b517-e8019c0ac3c6}, !- Source Object
+  5,                                      !- Outlet Port
+  {6e0c50d2-77b2-4a37-a96c-3f6de2959b06}, !- Target Object
+  2;                                      !- Inlet Port
+
+OS:Connection,
+  {ef965df3-04ad-4247-b17e-bc7350270001}, !- Handle
+  {6e0c50d2-77b2-4a37-a96c-3f6de2959b06}, !- Source Object
+  3,                                      !- Outlet Port
+  {f6cef0b0-3e5a-4dc1-9995-711486abde26}, !- Target Object
+  9;                                      !- Inlet Port
+
+OS:Node,
+  {07c6c778-5e45-401e-a6af-566d113d253e}, !- Handle
+  Node 12,                                !- Name
+  {79bdcbc1-9ff0-4ffc-8a16-daa8c19e8f38}, !- Inlet Port
+  {e029d176-0120-4a4f-baf1-51fc57219432}; !- Outlet Port
+
+OS:Connection,
+  {e029d176-0120-4a4f-baf1-51fc57219432}, !- Handle
+  {07c6c778-5e45-401e-a6af-566d113d253e}, !- Source Object
+  3,                                      !- Outlet Port
+  {2274c82a-998c-47c1-b517-e8019c0ac3c6}, !- Target Object
+  6;                                      !- Inlet Port
+
+OS:Connection,
+  {6ab6d990-d0b9-4840-8990-2bb019415bbf}, !- Handle
+  {00eac006-8c69-4aa0-8771-e37643e13a9f}, !- Source Object
+  3,                                      !- Outlet Port
+  {fa8f58a1-3d95-4d15-8537-72cf7c2e1b55}, !- Target Object
+  6;                                      !- Inlet Port
+
+OS:Connection,
+  {79bdcbc1-9ff0-4ffc-8a16-daa8c19e8f38}, !- Handle
+  {fa8f58a1-3d95-4d15-8537-72cf7c2e1b55}, !- Source Object
+  7,                                      !- Outlet Port
+  {07c6c778-5e45-401e-a6af-566d113d253e}, !- Target Object
+  2;                                      !- Inlet Port
+
+OS:SetpointManager:MixedAir,
+  {8a04ad5a-33c2-406e-b823-24899165b612}, !- Handle
+  Setpoint Manager Mixed Air 1,           !- Name
+  Temperature,                            !- Control Variable
+  {8c71f03e-6d8e-4467-8ecb-2a46c1e02738}, !- Reference Setpoint Node Name
+  {352ce2dd-5c43-40ea-ac4c-51f099d2ab5f}, !- Fan Inlet Node Name
+  {8c71f03e-6d8e-4467-8ecb-2a46c1e02738}, !- Fan Outlet Node Name
+  {6e0c50d2-77b2-4a37-a96c-3f6de2959b06}; !- Setpoint Node or NodeList Name
+
+OS:SetpointManager:MixedAir,
+  {520b8a7c-33c6-4272-b6ce-ab4789de2e26}, !- Handle
+  Setpoint Manager Mixed Air 2,           !- Name
+  Temperature,                            !- Control Variable
+  {8c71f03e-6d8e-4467-8ecb-2a46c1e02738}, !- Reference Setpoint Node Name
+  {352ce2dd-5c43-40ea-ac4c-51f099d2ab5f}, !- Fan Inlet Node Name
+  {8c71f03e-6d8e-4467-8ecb-2a46c1e02738}, !- Fan Outlet Node Name
+  {67fa4dbe-51fd-4a31-8c84-fe7bc848ff42}; !- Setpoint Node or NodeList Name
+
+OS:SetpointManager:MixedAir,
+  {116f6889-01e8-4fb5-810f-b6d5386e89eb}, !- Handle
+  Setpoint Manager Mixed Air 3,           !- Name
+  Temperature,                            !- Control Variable
+  {8c71f03e-6d8e-4467-8ecb-2a46c1e02738}, !- Reference Setpoint Node Name
+  {352ce2dd-5c43-40ea-ac4c-51f099d2ab5f}, !- Fan Inlet Node Name
+  {8c71f03e-6d8e-4467-8ecb-2a46c1e02738}, !- Fan Outlet Node Name
+  {352ce2dd-5c43-40ea-ac4c-51f099d2ab5f}; !- Setpoint Node or NodeList Name
+
+OS:SetpointManager:MixedAir,
+  {0c1c597e-299c-4076-a105-559fa918acf4}, !- Handle
+  Setpoint Manager Mixed Air 4,           !- Name
+  Temperature,                            !- Control Variable
+  {8c71f03e-6d8e-4467-8ecb-2a46c1e02738}, !- Reference Setpoint Node Name
+  {352ce2dd-5c43-40ea-ac4c-51f099d2ab5f}, !- Fan Inlet Node Name
+  {8c71f03e-6d8e-4467-8ecb-2a46c1e02738}, !- Fan Outlet Node Name
+  {07c6c778-5e45-401e-a6af-566d113d253e}; !- Setpoint Node or NodeList Name
+
+OS:SetpointManager:SingleZone:Reheat,
+  {c7e1859d-38e3-47e4-bafb-3c922cd752ed}, !- Handle
+  Setpoint Manager Single Zone Reheat 1,  !- Name
+  -99,                                    !- Minimum Supply Air Temperature {C}
+  99,                                     !- Maximum Supply Air Temperature {C}
+  {8fbd8640-96a7-4812-acf3-e51e73b3e4a6}, !- Control Zone Name
+  {8c71f03e-6d8e-4467-8ecb-2a46c1e02738}; !- Setpoint Node or NodeList Name
+
+OS:Output:Variable,
+  {3c7c27b9-cb4e-438b-89b1-379d602eb99f}, !- Handle
+  Output Variable 1,                      !- Name
+  ,                                       !- Key Value
+  Zone Outdoor Air Drybulb Temperature;   !- Variable Name
+
+OS:Output:Variable,
+  {594be175-1a2b-494b-8b21-6a6deb44fbac}, !- Handle
+  Output Variable 2,                      !- Name
+  ,                                       !- Key Value
+  Surface Inside Face Temperature;        !- Variable Name
+
+OS:Output:Meter,
+  {73a46330-4395-4d74-935a-187d14c890bb}, !- Handle
+  Electricity:Facility,                   !- Name
+  Hourly;                                 !- Reporting Frequency
+
+OS:Output:Meter,
+  {b35b2584-593a-45e0-92e4-0254577de02b}, !- Handle
+  NaturalGas:Facility,                    !- Name
+  Hourly;                                 !- Reporting Frequency
+
+OS:Output:Meter,
+  {30e52978-ef75-4065-9a64-db97f94c087d}, !- Handle
+  Propane:Facility,                       !- Name
+  Hourly;                                 !- Reporting Frequency
+
+OS:YearDescription,
+  {da120515-7a12-41c7-9e76-5f57b23d85f8}; !- Handle
+
+OS:ClimateZones,
+  {db05fc43-a08a-4620-a6f3-b22dfc6c5b7c}, !- Handle
+  ASHRAE,                                 !- Climate Zone Institution Name 1
+  ANSI/ASHRAE Standard 169,               !- Climate Zone Document Name 1
+  2006,                                   !- Climate Zone Document Year 1
+  ,                                       !- Climate Zone Value 1
+  CEC,                                    !- Climate Zone Institution Name 2
+  California Climate Zone Descriptions,   !- Climate Zone Document Name 2
+  1995,                                   !- Climate Zone Document Year 2
+  ;                                       !- Climate Zone Value 2
+
+OS:Sizing:Parameters,
+  {7dea4741-9fda-4146-bc6c-26b26fceb7c0}, !- Handle
+  1.25,                                   !- Heating Sizing Factor
+  1.15;                                   !- Cooling Sizing Factor
+
+OS:LifeCycleCost:Parameters,
+  {9d47f14b-babb-4f48-9770-d0001d5db9b0}, !- Handle
+  ,                                       !- Analysis Type
+  ,                                       !- Discounting Convention
+  ,                                       !- Inflation Approach
+  ,                                       !- Real Discount Rate
+  ,                                       !- Nominal Discount Rate
+  ,                                       !- Inflation
+  ,                                       !- Base Date Month
+  ,                                       !- Base Date Year
+  ,                                       !- Service Date Month
+  ,                                       !- Service Date Year
+  ;                                       !- Length of Study Period in Years
+
+OS:StandardsInformation:Construction,
+  {c367366a-0c58-4822-a98e-7168101d58a0}, !- Handle
+  {a555324c-5e2d-4d03-85a0-947a47ff57cd}; !- Construction Name
+
+OS:StandardsInformation:Construction,
+  {4fc444b7-ebd2-420b-9f4f-a6f943f3279f}, !- Handle
+  {9a3dc9c9-7c27-4c85-b3a4-7a9b611a10ea}; !- Construction Name
+
+OS:StandardsInformation:Material,
+  {b7c6f74e-f693-4d3c-acaf-732f498d3876}, !- Handle
+  {22533f69-5ec6-4005-b7fe-70348502b7a3}; !- Material Name
+
+OS:StandardsInformation:Construction,
+  {34375e13-d062-4ed5-a25e-166f53ba384f}, !- Handle
+  {88491817-f37b-471d-b739-30ab1b9bd32b}; !- Construction Name
+
+OS:StandardsInformation:Material,
+  {34af49f5-737a-4021-8d78-c9015e11544a}, !- Handle
+  {faae8aa6-3e99-4381-87bf-be33538b35b8}; !- Material Name
+
+OS:StandardsInformation:Material,
+  {f8496c38-b0ba-4aef-a0fd-da92aedff9ce}, !- Handle
+  {abd96b7b-5192-48cb-a79e-323ce564fa0e}; !- Material Name
+
+OS:StandardsInformation:Construction,
+  {4f732db3-f9db-47c6-b785-cdb9948fddf7}, !- Handle
+  {7d7b7b4e-2410-434d-beda-4fbc2b651d94}; !- Construction Name
+
+OS:StandardsInformation:Material,
+  {03e7ca54-6d0e-43a8-b44a-daf69d1d2851}, !- Handle
+  {d8cfde86-f739-4ab9-af7e-33e1377ea8b4}; !- Material Name
+
+OS:StandardsInformation:Material,
+  {d449449a-e7da-4c70-a809-7283337c2012}, !- Handle
+  {729e6247-83bc-4347-897a-74af66878f4f}; !- Material Name
+
+OS:StandardsInformation:Material,
+  {ede16c47-3a15-4572-8e72-28ceef6fe6b7}, !- Handle
+  {78b2082c-95ad-4426-ad87-e0c38f7adba5}; !- Material Name
+
+OS:StandardsInformation:Construction,
+  {65413359-c100-4e4d-9ec9-d42e97e4c981}, !- Handle
+  {2e45d089-f8bd-40e4-9813-75a5b70db4d4}; !- Construction Name
+
+OS:StandardsInformation:Material,
+  {7cc4da87-5e3f-4947-83df-129d5a4de076}, !- Handle
+  {be9e4409-0993-414f-87db-6e737fd1a8fa}; !- Material Name
+
+OS:StandardsInformation:Material,
+  {c8c6c98c-80f9-490e-804a-8cb9b05bcb92}, !- Handle
+  {806b72d2-09f8-4940-9395-535df9ce6c39}; !- Material Name
+
+OS:StandardsInformation:Construction,
+  {5a20e952-10b3-4661-9850-f38410febcb2}, !- Handle
+  {0f00f173-ebfb-4248-a4dc-db91d20194f8}; !- Construction Name
+
+OS:StandardsInformation:Construction,
+  {95e30b71-2675-4007-88f5-7834d20bb563}, !- Handle
+  {3f459d3e-0c09-4dcc-92ae-9326f7beea87}; !- Construction Name
+
+OS:StandardsInformation:Construction,
+  {fd2a15fe-64b5-496b-9a3f-2ab492b265bd}, !- Handle
+  {1f174074-89e3-4a68-ad94-f0fe1f16c009}; !- Construction Name
+
+OS:StandardsInformation:Construction,
+  {646f3528-8573-491c-a4d2-e483b3a7a2f4}, !- Handle
+  {92f02d1c-d300-4ac4-85f5-d96b302f78ca}; !- Construction Name
+
+OS:StandardsInformation:Material,
+  {50ae22dd-6ef9-442e-bc08-20cb1961e7f0}, !- Handle
+  {93d23d56-fb77-4053-91fe-261876de29a3}; !- Material Name
+
+OS:StandardsInformation:Material,
+  {1536e563-87e6-4ce0-a903-6ff87893de2b}, !- Handle
+  {cf49bf24-d5f7-4143-bf14-d2814c110722}; !- Material Name
+
+OS:StandardsInformation:Material,
+  {43bcf694-53c8-4e4b-b688-5d32986e5d08}, !- Handle
+  {2501d16d-2e3b-4e4b-bd26-bcb551497b8b}; !- Material Name
+
+OS:StandardsInformation:Material,
+  {2c324ae7-9a9e-45f9-819d-b7b584b08486}, !- Handle
+  {c4417dc0-3f71-4d68-bc7c-8d70809b22cf}; !- Material Name
+
+OS:StandardsInformation:Material,
+  {9f67c22f-df3c-4159-a51e-1240479ff8af}, !- Handle
+  {3ab3a7f8-359e-40a5-aa4b-2eff87058f51}; !- Material Name
+
+OS:StandardsInformation:Material,
+  {17cc889d-a373-41bd-8c56-5868ba6bdc84}, !- Handle
+  {3f871e81-cbaf-4c04-bdf6-cbf552e2ff54}; !- Material Name
+
+OS:StandardsInformation:Material,
+  {becca556-3b14-45cd-b249-4b0468ad1de6}, !- Handle
+  {bbf6f0e3-5f07-4d4a-a8d2-d77a2273a705}; !- Material Name
+
+OS:StandardsInformation:Material,
+  {6b209d03-4297-4f32-876b-37788a8a00f2}, !- Handle
+  {029d88dc-29ce-40ac-ae86-782c8d85d880}; !- Material Name
+
+OS:Rendering:Color,
+  {1f52a0fb-a505-43b2-855c-d14acb68dae2}, !- Handle
+  Rendering Color 1,                      !- Name
+  165,                                    !- Rendering Red Value
+  42,                                     !- Rendering Green Value
+  42;                                     !- Rendering Blue Value
+
+OS:Rendering:Color,
+  {1f5cba90-3785-41dc-bb3b-e1fed598e083}, !- Handle
+  Rendering Color 2,                      !- Name
+  192,                                    !- Rendering Red Value
+  192,                                    !- Rendering Green Value
+  192;                                    !- Rendering Blue Value
+
+OS:Rendering:Color,
+  {4843288b-08bc-4250-8769-efcf01b37e34}, !- Handle
+  Rendering Color 3,                      !- Name
+  64,                                     !- Rendering Red Value
+  208,                                    !- Rendering Green Value
+  224;                                    !- Rendering Blue Value
+
+OS:Rendering:Color,
+  {6abbb941-53b4-45f1-a726-039f6294d55a}, !- Handle
+  Rendering Color 4,                      !- Name
+  105,                                    !- Rendering Red Value
+  105,                                    !- Rendering Green Value
+  105;                                    !- Rendering Blue Value
+
+OS:Rendering:Color,
+  {d9104320-a03f-4364-acc5-a5f6e69f27fa}, !- Handle
+  Rendering Color 5,                      !- Name
+  178,                                    !- Rendering Red Value
+  34,                                     !- Rendering Green Value
+  34;                                     !- Rendering Blue Value
+
+OS:Rendering:Color,
+  {b15eda20-2594-4a61-b0a9-90c7033a2612}, !- Handle
+  Rendering Color 6,                      !- Name
+  218,                                    !- Rendering Red Value
+  32,                                     !- Rendering Green Value
+  165;                                    !- Rendering Blue Value
+
+OS:Rendering:Color,
+  {b05b7964-f2f2-4334-a3f5-62d86064cae2}, !- Handle
+  Rendering Color 7,                      !- Name
+  70,                                     !- Rendering Red Value
+  180,                                    !- Rendering Green Value
+  130;                                    !- Rendering Blue Value
+
+OS:Rendering:Color,
+  {0c00b43a-e57c-45db-9d65-0eb0900e10e0}, !- Handle
+  Rendering Color 8,                      !- Name
+  135,                                    !- Rendering Red Value
+  250,                                    !- Rendering Green Value
+  206;                                    !- Rendering Blue Value
+
+OS:Rendering:Color,
+  {7b2c69e0-db12-4185-95cc-007413e21e5b}, !- Handle
+  Rendering Color 9,                      !- Name
+  147,                                    !- Rendering Red Value
+  219,                                    !- Rendering Green Value
+  112;                                    !- Rendering Blue Value
+
+OS:Rendering:Color,
+  {06181839-c158-49f2-a885-e641c8f7bc8a}, !- Handle
+  Rendering Color 10,                     !- Name
+  245,                                    !- Rendering Red Value
+  250,                                    !- Rendering Green Value
+  255;                                    !- Rendering Blue Value
+
+OS:Rendering:Color,
+  {3da366dc-c4a4-42ba-a644-baa2cbc88668}, !- Handle
+  Rendering Color 11,                     !- Name
+  160,                                    !- Rendering Red Value
+  45,                                     !- Rendering Green Value
+  82;                                     !- Rendering Blue Value
+
+OS:Rendering:Color,
+  {3f135edb-93a8-43c1-b788-e48b1fe67b55}, !- Handle
+  Rendering Color 12,                     !- Name
+  245,                                    !- Rendering Red Value
+  245,                                    !- Rendering Green Value
+  245;                                    !- Rendering Blue Value
+
+OS:Rendering:Color,
+  {4dd1bfb4-05d1-41f6-9a92-fa941879e4e8}, !- Handle
+  Rendering Color 13,                     !- Name
+  85,                                     !- Rendering Red Value
+  47,                                     !- Rendering Green Value
+  107;                                    !- Rendering Blue Value
+
+OS:Rendering:Color,
+  {0953bb5b-0306-48d4-8cf2-658773582407}, !- Handle
+  Rendering Color 14,                     !- Name
+  85,                                     !- Rendering Red Value
+  47,                                     !- Rendering Green Value
+  107;                                    !- Rendering Blue Value
+
+OS:WeatherFile,
+  {40aa7368-e51b-42ec-adbe-3dde01563ca3}, !- Handle
+  Stillwater Rgnl,                        !- City
+  OK,                                     !- State Province Region
+  USA,                                    !- Country
+  TMY3,                                   !- Data Source
+  723545,                                 !- WMO Number
+  36.15,                                  !- Latitude {deg}
+  -97.08,                                 !- Longitude {deg}
+  -6,                                     !- Time Zone {hr}
+  308,                                    !- Elevation {m}
+  /Users/shaikmohammadshaid/Documents/projects/opsample/weatherfile.epw, !- Url
+  49DE331E,                               !- Checksum
+  ,                                       !- Start Date Actual Year
+  Sunday;                                 !- Start Day of Week
+

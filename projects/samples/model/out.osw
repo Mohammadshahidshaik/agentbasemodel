@@ -1,0 +1,55 @@
+{
+   "completed_at" : "20240722T005039Z",
+   "completed_status" : "Fail",
+   "created_at" : "20240715T130118Z",
+   "current_step" : 1,
+   "file_paths" : 
+   [
+      "/private/var/folders/hx/kyz6bykn5x14f2s_mknmjxcr0000gn/T/osmodel-1dd3-b1df-3c64-1c3d-1721326584-0/resources/generated_files",
+      "./files",
+      "./weather",
+      "../../files",
+      "../../weather",
+      "./"
+   ],
+   "hash" : "ACACA932",
+   "run_options" : null,
+   "seed_file" : "../model.osm",
+   "started_at" : "20240722T005039Z",
+   "steps" : 
+   [
+      {
+         "arguments" : {},
+         "description" : "Replace this text with an explanation of what the measure does in terms that can be understood by a general building professional audience (building owners, architects, engineers, contractors, etc.).  This description will be used to create reports aimed at convincing the owner and/or design team to implement the measure in the actual building design.  For this reason, the description may include details about how the measure would be implemented, along with explanations of qualitative benefits associated with the measure.  It is good practice to include citations in the measure if the description is taken from a known source or if specific benefits are listed.",
+         "measure_dir_name" : "new_measure",
+         "modeler_description" : "Replace this text with an explanation for the energy modeler specifically.  It should explain how the measure is modeled, including any requirements about how the baseline model must be set up, major assumptions, citations of references to applicable modeling resources, etc.  The energy modeler should be able to read this description and understand what changes the measure is making to the model and why these changes are being made.  Because the Modeler Description is written for an expert audience, using common abbreviations for brevity is good practice.",
+         "name" : "New Measure",
+         "result" : 
+         {
+            "completed_at" : "20240722T005039Z",
+            "measure_class_name" : "NewMeasure",
+            "measure_display_name" : "New Measure",
+            "measure_name" : "new_measure",
+            "measure_taxonomy" : "Envelope.Form",
+            "measure_type" : "ModelMeasure",
+            "measure_uid" : "1651b48f-3742-4480-a52b-1afd31ac2ad7",
+            "measure_version_id" : "7d3eac6d-3cc0-463e-a28f-a65806cae6e8",
+            "measure_version_modified" : "20240722T005027Z",
+            "measure_xml_checksum" : "2E80787A",
+            "started_at" : "20240722T005039Z",
+            "stderr" : "",
+            "stdout" : "[openstudio.measure.OSRunner] <Error> Script argument 'space_name' is required, but the user argument does not have a value or default value set.\n",
+            "step_errors" : 
+            [
+               "Script argument 'space_name' is required, but the user argument does not have a value or default value set."
+            ],
+            "step_files" : [],
+            "step_info" : [],
+            "step_result" : "Fail",
+            "step_values" : [],
+            "step_warnings" : []
+         }
+      }
+   ],
+   "updated_at" : "20240722T005039Z"
+}

@@ -1,0 +1,765 @@
+
+OS:Version,
+  {035d9cd9-88c9-4bc2-9458-3faccf58cddf}, !- Handle
+  3.7.0;                                  !- Version Identifier
+
+OS:Site,
+  {6c9765db-067a-420a-a312-701ac08eadb7}, !- Handle
+  Site 1,                                 !- Name
+  ,                                       !- Latitude {deg}
+  ,                                       !- Longitude {deg}
+  ,                                       !- Time Zone {hr}
+  ,                                       !- Elevation {m}
+  ;                                       !- Terrain
+
+OS:YearDescription,
+  {3055755c-0930-48d0-b42f-8cf0d9f99aa7}; !- Handle
+
+OS:ClimateZones,
+  {73231c28-fc31-4ff1-9069-916873d09eee}, !- Handle
+  ASHRAE,                                 !- Climate Zone Institution Name 1
+  ANSI/ASHRAE Standard 169,               !- Climate Zone Document Name 1
+  2006,                                   !- Climate Zone Document Year 1
+  ,                                       !- Climate Zone Value 1
+  CEC,                                    !- Climate Zone Institution Name 2
+  California Climate Zone Descriptions,   !- Climate Zone Document Name 2
+  1995,                                   !- Climate Zone Document Year 2
+  ;                                       !- Climate Zone Value 2
+
+OS:Building,
+  {51e24b25-75aa-4f25-9c4d-07cffa1345b8}, !- Handle
+  Building 1,                             !- Name
+  ,                                       !- Building Sector Type
+  ,                                       !- North Axis {deg}
+  ,                                       !- Nominal Floor to Floor Height {m}
+  ,                                       !- Space Type Name
+  ,                                       !- Default Construction Set Name
+  ;                                       !- Default Schedule Set Name
+
+OS:Facility,
+  {8f04bdac-6f29-43e8-a796-829875d28d45}; !- Handle
+
+OS:SimulationControl,
+  {d161c4c4-9aae-46e8-b524-510f38d9d9f7}; !- Handle
+
+OS:Sizing:Parameters,
+  {22a65e36-afee-4d47-8572-067af328c906}, !- Handle
+  1.25,                                   !- Heating Sizing Factor
+  1.15;                                   !- Cooling Sizing Factor
+
+OS:Timestep,
+  {c816bdf5-58b3-44ec-974c-3ea21481945b}, !- Handle
+  6;                                      !- Number of Timesteps per Hour
+
+OS:ShadowCalculation,
+  {7d6c2d55-eab0-4d9f-b52e-2cb7d734d7cf}, !- Handle
+  PolygonClipping,                        !- Shading Calculation Method
+  ,                                       !- Shading Calculation Update Frequency Method
+  20,                                     !- Shading Calculation Update Frequency
+  15000,                                  !- Maximum Figures in Shadow Overlap Calculations
+  ,                                       !- Polygon Clipping Algorithm
+  512,                                    !- Pixel Counting Resolution
+  ,                                       !- Sky Diffuse Modeling Algorithm
+  No,                                     !- Output External Shading Calculation Results
+  No,                                     !- Disable Self-Shading Within Shading Zone Groups
+  No;                                     !- Disable Self-Shading From Shading Zone Groups to Other Zones
+
+OS:HeatBalanceAlgorithm,
+  {57b6c44a-1015-4741-a86b-4f251ff615e5}, !- Handle
+  ConductionTransferFunction,             !- Algorithm
+  200;                                    !- Surface Temperature Upper Limit {C}
+
+OS:RunPeriod,
+  {6dcc6480-b196-438e-870a-37c41d78ec31}, !- Handle
+  Run Period 1,                           !- Name
+  1,                                      !- Begin Month
+  1,                                      !- Begin Day of Month
+  12,                                     !- End Month
+  31,                                     !- End Day of Month
+  ,                                       !- Use Weather File Holidays and Special Days
+  ,                                       !- Use Weather File Daylight Saving Period
+  ,                                       !- Apply Weekend Holiday Rule
+  ,                                       !- Use Weather File Rain Indicators
+  ,                                       !- Use Weather File Snow Indicators
+  ;                                       !- Number of Times Runperiod to be Repeated
+
+OS:LifeCycleCost:Parameters,
+  {8254a388-d1e4-4a67-9897-2401bf374094}, !- Handle
+  ,                                       !- Analysis Type
+  ,                                       !- Discounting Convention
+  ,                                       !- Inflation Approach
+  ,                                       !- Real Discount Rate
+  ,                                       !- Nominal Discount Rate
+  ,                                       !- Inflation
+  ,                                       !- Base Date Month
+  ,                                       !- Base Date Year
+  ,                                       !- Service Date Month
+  ,                                       !- Service Date Year
+  ;                                       !- Length of Study Period in Years
+
+OS:SpaceType,
+  {d6a68441-ec0d-4c33-b6d6-b1277d1b9cf6}, !- Handle
+  189.1-2009 - Office - ClosedOffice - CZ1-3, !- Name
+  ,                                       !- Default Construction Set Name
+  {dc288e49-dcb5-4e60-955a-83ed9f4d15aa}, !- Default Schedule Set Name
+  {5a162e6c-bbac-4553-aecd-131c111ce63f}, !- Group Rendering Name
+  {413dd9a0-37f3-4796-9c78-65926febdb14}, !- Design Specification Outdoor Air Object Name
+  ,                                       !- Standards Template
+  Office,                                 !- Standards Building Type
+  ClosedOffice;                           !- Standards Space Type
+
+OS:DefaultScheduleSet,
+  {dc288e49-dcb5-4e60-955a-83ed9f4d15aa}, !- Handle
+  189.1-2009 - Office - ClosedOffice - CZ1-3 Schedule Set, !- Name
+  ,                                       !- Hours of Operation Schedule Name
+  {9b8f53b7-dd98-469f-a6f9-67ac2b0fb31d}, !- Number of People Schedule Name
+  {085ab7fd-da3d-488f-a1ee-b139f182f75b}, !- People Activity Level Schedule Name
+  {e14cc371-3133-4fb5-ac43-a3c9cdf4b78b}, !- Lighting Schedule Name
+  {02360097-220d-4df9-9901-5545c0f317b7}, !- Electric Equipment Schedule Name
+  ,                                       !- Gas Equipment Schedule Name
+  ,                                       !- Hot Water Equipment Schedule Name
+  {f13d2e18-cb70-4f82-a1f5-aea33b37694e}, !- Infiltration Schedule Name
+  ,                                       !- Steam Equipment Schedule Name
+  ;                                       !- Other Equipment Schedule Name
+
+OS:Rendering:Color,
+  {5a162e6c-bbac-4553-aecd-131c111ce63f}, !- Handle
+  Rendering Color 2,                      !- Name
+  120,                                    !- Rendering Red Value
+  230,                                    !- Rendering Green Value
+  199;                                    !- Rendering Blue Value
+
+OS:DesignSpecification:OutdoorAir,
+  {413dd9a0-37f3-4796-9c78-65926febdb14}, !- Handle
+  189.1-2009 - Office - ClosedOffice - CZ1-3 Ventilation, !- Name
+  Sum,                                    !- Outdoor Air Method
+  0.009438948864,                         !- Outdoor Air Flow per Person {m3/s-person}
+  ,                                       !- Outdoor Air Flow per Floor Area {m3/s-m2}
+  ,                                       !- Outdoor Air Flow Rate {m3/s}
+  ,                                       !- Outdoor Air Flow Air Changes per Hour {1/hr}
+  ;                                       !- Outdoor Air Flow Rate Fraction Schedule Name
+
+OS:Schedule:Ruleset,
+  {9b8f53b7-dd98-469f-a6f9-67ac2b0fb31d}, ! Handle
+  Office Work Occ,                        ! Name
+  {ef9b682b-141e-420e-b820-3de3358cd46d}, ! Schedule Type Limits Name
+  {9af0668c-a80a-46c7-83e8-b1fff5f0b522}, ! Default Day Schedule Name
+  {698b24f6-42a9-442d-b19c-d5911890669a}, ! Summer Design Day Schedule Name
+  {ace86926-dd60-4ab9-80c3-0415c9014241}; ! Winter Design Day Schedule Name
+
+OS:Schedule:Day,
+  {9af0668c-a80a-46c7-83e8-b1fff5f0b522}, ! Handle
+  Office Bldg Occ Default Schedule,       ! Name
+  {ef9b682b-141e-420e-b820-3de3358cd46d}, ! Schedule Type Limits Name
+  ,                                       ! Interpolate to Timestep
+  6,                                      !- Hour 1
+  0,                                      !- Minute 1
+  0,                                      !- Value Until Time 1
+  7,                                      !- Hour 2
+  0,                                      !- Minute 2
+  0.100000001490116,                      !- Value Until Time 2
+  8,                                      !- Hour 3
+  0,                                      !- Minute 3
+  0.200000002980232,                      !- Value Until Time 3
+  12,                                     !- Hour 4
+  0,                                      !- Minute 4
+  0.850000023841858,                      !- Value Until Time 4
+  13,                                     !- Hour 5
+  0,                                      !- Minute 5
+  0.5,                                    !- Value Until Time 5
+  17,                                     !- Hour 6
+  0,                                      !- Minute 6
+  0.850000023841858,                      !- Value Until Time 6
+  18,                                     !- Hour 7
+  0,                                      !- Minute 7
+  0.699999988079071,                      !- Value Until Time 7
+  20,                                     !- Hour 8
+  0,                                      !- Minute 8
+  0.400000005960464,                      !- Value Until Time 8
+  22,                                     !- Hour 9
+  0,                                      !- Minute 9
+  0.100000001490116,                      !- Value Until Time 9
+  24,                                     !- Hour 10
+  0,                                      !- Minute 10
+  0.0500000007450581;                     !- Value Until Time 10
+
+OS:Schedule:Day,
+  {698b24f6-42a9-442d-b19c-d5911890669a}, ! Handle
+  Office Bldg Occ Summer Design Day,      ! Name
+  {ef9b682b-141e-420e-b820-3de3358cd46d}, ! Schedule Type Limits Name
+  ,                                       ! Interpolate to Timestep
+  6,                                      ! Hour 1
+  0,                                      ! Minute 1
+  0,                                      ! Value Until Time 1
+  22,                                     ! Hour 2
+  0,                                      ! Minute 2
+  1,                                      ! Value Until Time 2
+  24,                                     ! Hour 3
+  0,                                      ! Minute 3
+  0.050000000000000003;                   ! Value Until Time 3
+
+OS:Schedule:Day,
+  {ace86926-dd60-4ab9-80c3-0415c9014241}, ! Handle
+  Office Bldg Occ Winter Design Day,      ! Name
+  {ef9b682b-141e-420e-b820-3de3358cd46d}, ! Schedule Type Limits Name
+  ,                                       ! Interpolate to Timestep
+  24,                                     ! Hour 1
+  0,                                      ! Minute 1
+  0;                                      ! Value Until Time 1
+
+OS:Schedule:Rule,
+  {07a2de34-ad60-4b77-ba82-693a8610e325}, !- Handle
+  Office Work Occ Rule 1,                 !- Name
+  {9b8f53b7-dd98-469f-a6f9-67ac2b0fb31d}, !- Schedule Ruleset Name
+  0,                                      !- Rule Order
+  {8ba80354-7cb5-4713-88c6-140f3113b72c}, !- Day Schedule Name
+  Yes,                                    !- Apply Sunday
+  No,                                     !- Apply Monday
+  No,                                     !- Apply Tuesday
+  No,                                     !- Apply Wednesday
+  No,                                     !- Apply Thursday
+  No,                                     !- Apply Friday
+  No,                                     !- Apply Saturday
+  DateRange,                              !- Date Specification Type
+  1,                                      !- Start Month
+  1,                                      !- Start Day
+  12,                                     !- End Month
+  31;                                     !- End Day
+
+OS:Schedule:Rule,
+  {2adfdc10-524c-4a1c-ae45-b603c204af5d}, !- Handle
+  Office Work Occ Rule 2,                 !- Name
+  {9b8f53b7-dd98-469f-a6f9-67ac2b0fb31d}, !- Schedule Ruleset Name
+  1,                                      !- Rule Order
+  {64119d0e-f832-4665-8f6e-26c5fd5c4ac7}, !- Day Schedule Name
+  No,                                     !- Apply Sunday
+  No,                                     !- Apply Monday
+  No,                                     !- Apply Tuesday
+  No,                                     !- Apply Wednesday
+  No,                                     !- Apply Thursday
+  No,                                     !- Apply Friday
+  Yes,                                    !- Apply Saturday
+  DateRange,                              !- Date Specification Type
+  1,                                      !- Start Month
+  1,                                      !- Start Day
+  12,                                     !- End Month
+  31;                                     !- End Day
+
+OS:Schedule:Day,
+  {8ba80354-7cb5-4713-88c6-140f3113b72c}, ! Handle
+  Office Bldg Occ Rule 1 Day Schedule,    ! Name
+  {ef9b682b-141e-420e-b820-3de3358cd46d}, ! Schedule Type Limits Name
+  ,                                       ! Interpolate to Timestep
+  24,                                     ! Hour 1
+  0,                                      ! Minute 1
+  0;                                      ! Value Until Time 1
+
+OS:Schedule:Day,
+  {64119d0e-f832-4665-8f6e-26c5fd5c4ac7}, ! Handle
+  Office Bldg Occ Rule 2 Day Schedule,    ! Name
+  {ef9b682b-141e-420e-b820-3de3358cd46d}, ! Schedule Type Limits Name
+  ,                                       ! Interpolate to Timestep
+  6,                                      !- Hour 1
+  0,                                      !- Minute 1
+  0,                                      !- Value Until Time 1
+  8,                                      !- Hour 2
+  0,                                      !- Minute 2
+  0.100000001490116,                      !- Value Until Time 2
+  14,                                     !- Hour 3
+  0,                                      !- Minute 3
+  0.400000005960464,                      !- Value Until Time 3
+  17,                                     !- Hour 4
+  0,                                      !- Minute 4
+  0.100000001490116,                      !- Value Until Time 4
+  24,                                     !- Hour 5
+  0,                                      !- Minute 5
+  0;                                      !- Value Until Time 5
+
+OS:Schedule:Ruleset,
+  {085ab7fd-da3d-488f-a1ee-b139f182f75b}, ! Handle
+  Office Activity,                        ! Name
+  {7735ed71-4707-4fc3-a011-f575f01d6bab}, ! Schedule Type Limits Name
+  {3f4f9744-9fe9-4ce6-893b-15a52bdfcbb3}, ! Default Day Schedule Name
+  {cfe949a0-50ce-46e2-a2f1-bd78b1b263f6}, ! Summer Design Day Schedule Name
+  {c22eb320-cf39-4f05-b4d3-a4febc0238d3}; ! Winter Design Day Schedule Name
+
+OS:Schedule:Day,
+  {3f4f9744-9fe9-4ce6-893b-15a52bdfcbb3}, ! Handle
+  Office Activity Default Schedule,       ! Name
+  {7735ed71-4707-4fc3-a011-f575f01d6bab}, ! Schedule Type Limits Name
+  ,                                       ! Interpolate to Timestep
+  24,                                     !- Hour 1
+  0,                                      !- Minute 1
+  132;                                    !- Value Until Time 1
+
+OS:Schedule:Day,
+  {cfe949a0-50ce-46e2-a2f1-bd78b1b263f6}, ! Handle
+  Office Activity Summer Design Day,      ! Name
+  {7735ed71-4707-4fc3-a011-f575f01d6bab}, ! Schedule Type Limits Name
+  ,                                       ! Interpolate to Timestep
+  24,                                     !- Hour 1
+  0,                                      !- Minute 1
+  132;                                    !- Value Until Time 1
+
+OS:Schedule:Day,
+  {c22eb320-cf39-4f05-b4d3-a4febc0238d3}, ! Handle
+  Office Activity Winter Design Day,      ! Name
+  {7735ed71-4707-4fc3-a011-f575f01d6bab}, ! Schedule Type Limits Name
+  ,                                       ! Interpolate to Timestep
+  24,                                     !- Hour 1
+  0,                                      !- Minute 1
+  132;                                    !- Value Until Time 1
+
+OS:Schedule:Ruleset,
+  {e14cc371-3133-4fb5-ac43-a3c9cdf4b78b}, ! Handle
+  Office Bldg Light,                      ! Name
+  {ef9b682b-141e-420e-b820-3de3358cd46d}, ! Schedule Type Limits Name
+  {a5a280f7-06b8-4280-8025-d09cce8f1cf5}, ! Default Day Schedule Name
+  {2575b8a4-5c6e-4151-9712-b8b3d5b5fec7}, ! Summer Design Day Schedule Name
+  {8ecffb2a-c029-4daf-9cc7-0922d0d87ac8}; ! Winter Design Day Schedule Name
+
+OS:Schedule:Day,
+  {a5a280f7-06b8-4280-8025-d09cce8f1cf5}, ! Handle
+  Office Bldg Light Default Schedule,     ! Name
+  {ef9b682b-141e-420e-b820-3de3358cd46d}, ! Schedule Type Limits Name
+  ,                                       ! Interpolate to Timestep
+  5,                                      !- Hour 1
+  0,                                      !- Minute 1
+  0.05,                                   !- Value Until Time 1
+  7,                                      !- Hour 2
+  0,                                      !- Minute 2
+  0.1,                                    !- Value Until Time 2
+  8,                                      !- Hour 3
+  0,                                      !- Minute 3
+  0.3,                                    !- Value Until Time 3
+  17,                                     !- Hour 4
+  0,                                      !- Minute 4
+  0.9,                                    !- Value Until Time 4
+  18,                                     !- Hour 5
+  0,                                      !- Minute 5
+  0.7,                                    !- Value Until Time 5
+  20,                                     !- Hour 6
+  0,                                      !- Minute 6
+  0.5,                                    !- Value Until Time 6
+  22,                                     !- Hour 7
+  0,                                      !- Minute 7
+  0.3,                                    !- Value Until Time 7
+  23,                                     !- Hour 8
+  0,                                      !- Minute 8
+  0.1,                                    !- Value Until Time 8
+  24,                                     !- Hour 9
+  0,                                      !- Minute 9
+  0.05;                                   !- Value Until Time 9
+
+OS:Schedule:Day,
+  {2575b8a4-5c6e-4151-9712-b8b3d5b5fec7}, ! Handle
+  Office Bldg Light Summer Design Day,    ! Name
+  {ef9b682b-141e-420e-b820-3de3358cd46d}, ! Schedule Type Limits Name
+  ,                                       ! Interpolate to Timestep
+  24,                                     ! Hour 1
+  0,                                      ! Minute 1
+  1;                                      ! Value Until Time 1
+
+OS:Schedule:Day,
+  {8ecffb2a-c029-4daf-9cc7-0922d0d87ac8}, ! Handle
+  Office Bldg Light Winter Design Day,    ! Name
+  {ef9b682b-141e-420e-b820-3de3358cd46d}, ! Schedule Type Limits Name
+  ,                                       ! Interpolate to Timestep
+  24,                                     ! Hour 1
+  0,                                      ! Minute 1
+  0;                                      ! Value Until Time 1
+
+OS:Schedule:Rule,
+  {d1619c1f-04de-4ef0-a43a-c12682784f41}, !- Handle
+  Office Bldg Light Rule 1,               !- Name
+  {e14cc371-3133-4fb5-ac43-a3c9cdf4b78b}, !- Schedule Ruleset Name
+  0,                                      !- Rule Order
+  {6f2617ba-495b-42ee-9a06-a3fadb67d5ce}, !- Day Schedule Name
+  Yes,                                    !- Apply Sunday
+  No,                                     !- Apply Monday
+  No,                                     !- Apply Tuesday
+  No,                                     !- Apply Wednesday
+  No,                                     !- Apply Thursday
+  No,                                     !- Apply Friday
+  No,                                     !- Apply Saturday
+  DateRange,                              !- Date Specification Type
+  1,                                      !- Start Month
+  1,                                      !- Start Day
+  12,                                     !- End Month
+  31;                                     !- End Day
+
+OS:Schedule:Rule,
+  {e9600e37-d5d7-4056-97e8-e5372fc73ddb}, !- Handle
+  Office Bldg Light Rule 2,               !- Name
+  {e14cc371-3133-4fb5-ac43-a3c9cdf4b78b}, !- Schedule Ruleset Name
+  1,                                      !- Rule Order
+  {3553b047-ede4-46ca-b5ab-d3882a3e43aa}, !- Day Schedule Name
+  No,                                     !- Apply Sunday
+  No,                                     !- Apply Monday
+  No,                                     !- Apply Tuesday
+  No,                                     !- Apply Wednesday
+  No,                                     !- Apply Thursday
+  No,                                     !- Apply Friday
+  Yes,                                    !- Apply Saturday
+  DateRange,                              !- Date Specification Type
+  1,                                      !- Start Month
+  1,                                      !- Start Day
+  12,                                     !- End Month
+  31;                                     !- End Day
+
+OS:Schedule:Day,
+  {6f2617ba-495b-42ee-9a06-a3fadb67d5ce}, ! Handle
+  Office Bldg Light Rule 1 Day Schedule,  ! Name
+  {ef9b682b-141e-420e-b820-3de3358cd46d}, ! Schedule Type Limits Name
+  ,                                       ! Interpolate to Timestep
+  24,                                     ! Hour 1
+  0,                                      ! Minute 1
+  0.050000000000000003;                   ! Value Until Time 1
+
+OS:Schedule:Day,
+  {3553b047-ede4-46ca-b5ab-d3882a3e43aa}, ! Handle
+  Office Bldg Light Rule 2 Day Schedule,  ! Name
+  {ef9b682b-141e-420e-b820-3de3358cd46d}, ! Schedule Type Limits Name
+  ,                                       ! Interpolate to Timestep
+  6,                                      ! Hour 1
+  0,                                      ! Minute 1
+  0.050000000000000003,                   ! Value Until Time 1
+  8,                                      ! Hour 2
+  0,                                      ! Minute 2
+  0.10000000000000001,                    ! Value Until Time 2
+  14,                                     ! Hour 3
+  0,                                      ! Minute 3
+  0.5,                                    ! Value Until Time 3
+  17,                                     ! Hour 4
+  0,                                      ! Minute 4
+  0.14999999999999999,                    ! Value Until Time 4
+  24,                                     ! Hour 5
+  0,                                      ! Minute 5
+  0.050000000000000003;                   ! Value Until Time 5
+
+OS:Schedule:Ruleset,
+  {02360097-220d-4df9-9901-5545c0f317b7}, ! Handle
+  Office Bldg Equip,                      ! Name
+  {ef9b682b-141e-420e-b820-3de3358cd46d}, ! Schedule Type Limits Name
+  {4565d6c1-db36-4b98-a9b6-4c0af5ee2936}, ! Default Day Schedule Name
+  {0488b536-9849-459b-b07b-bda2aab68a6c}, ! Summer Design Day Schedule Name
+  {423b0508-a820-40a0-9003-977c97ea2f2c}; ! Winter Design Day Schedule Name
+
+OS:Schedule:Day,
+  {4565d6c1-db36-4b98-a9b6-4c0af5ee2936}, ! Handle
+  Office Bldg Equip Default Schedule,     ! Name
+  {ef9b682b-141e-420e-b820-3de3358cd46d}, ! Schedule Type Limits Name
+  ,                                       ! Interpolate to Timestep
+  8,                                      !- Hour 1
+  0,                                      !- Minute 1
+  0.4,                                    !- Value Until Time 1
+  12,                                     !- Hour 2
+  0,                                      !- Minute 2
+  0.9,                                    !- Value Until Time 2
+  13,                                     !- Hour 3
+  0,                                      !- Minute 3
+  0.8,                                    !- Value Until Time 3
+  17,                                     !- Hour 4
+  0,                                      !- Minute 4
+  0.9,                                    !- Value Until Time 4
+  18,                                     !- Hour 5
+  0,                                      !- Minute 5
+  0.8,                                    !- Value Until Time 5
+  20,                                     !- Hour 6
+  0,                                      !- Minute 6
+  0.6,                                    !- Value Until Time 6
+  22,                                     !- Hour 7
+  0,                                      !- Minute 7
+  0.5,                                    !- Value Until Time 7
+  24,                                     !- Hour 8
+  0,                                      !- Minute 8
+  0.4;                                    !- Value Until Time 8
+
+OS:Schedule:Day,
+  {0488b536-9849-459b-b07b-bda2aab68a6c}, ! Handle
+  Office Bldg Equip Summer Design Day,    ! Name
+  {ef9b682b-141e-420e-b820-3de3358cd46d}, ! Schedule Type Limits Name
+  ,                                       ! Interpolate to Timestep
+  24,                                     ! Hour 1
+  0,                                      ! Minute 1
+  1;                                      ! Value Until Time 1
+
+OS:Schedule:Day,
+  {423b0508-a820-40a0-9003-977c97ea2f2c}, ! Handle
+  Office Bldg Equip Winter Design Day,    ! Name
+  {ef9b682b-141e-420e-b820-3de3358cd46d}, ! Schedule Type Limits Name
+  ,                                       ! Interpolate to Timestep
+  24,                                     ! Hour 1
+  0,                                      ! Minute 1
+  0;                                      ! Value Until Time 1
+
+OS:Schedule:Rule,
+  {30a45fab-aeeb-4355-9f93-5003a6cdb5bc}, !- Handle
+  Office Bldg Equip Rule 1,               !- Name
+  {02360097-220d-4df9-9901-5545c0f317b7}, !- Schedule Ruleset Name
+  0,                                      !- Rule Order
+  {ffbe93ec-1e66-453b-ba22-79e2a1b209bd}, !- Day Schedule Name
+  Yes,                                    !- Apply Sunday
+  No,                                     !- Apply Monday
+  No,                                     !- Apply Tuesday
+  No,                                     !- Apply Wednesday
+  No,                                     !- Apply Thursday
+  No,                                     !- Apply Friday
+  No,                                     !- Apply Saturday
+  DateRange,                              !- Date Specification Type
+  1,                                      !- Start Month
+  1,                                      !- Start Day
+  12,                                     !- End Month
+  31;                                     !- End Day
+
+OS:Schedule:Rule,
+  {17593c16-8fd7-4025-b4f0-46764a53c30f}, !- Handle
+  Office Bldg Equip Rule 2,               !- Name
+  {02360097-220d-4df9-9901-5545c0f317b7}, !- Schedule Ruleset Name
+  1,                                      !- Rule Order
+  {3b3e4f87-c6dd-492d-9d41-e02eb9d1bb79}, !- Day Schedule Name
+  No,                                     !- Apply Sunday
+  No,                                     !- Apply Monday
+  No,                                     !- Apply Tuesday
+  No,                                     !- Apply Wednesday
+  No,                                     !- Apply Thursday
+  No,                                     !- Apply Friday
+  Yes,                                    !- Apply Saturday
+  DateRange,                              !- Date Specification Type
+  1,                                      !- Start Month
+  1,                                      !- Start Day
+  12,                                     !- End Month
+  31;                                     !- End Day
+
+OS:Schedule:Day,
+  {ffbe93ec-1e66-453b-ba22-79e2a1b209bd}, ! Handle
+  Office Bldg Equip Rule 1 Day Schedule,  ! Name
+  {ef9b682b-141e-420e-b820-3de3358cd46d}, ! Schedule Type Limits Name
+  ,                                       ! Interpolate to Timestep
+  24,                                     ! Hour 1
+  0,                                      ! Minute 1
+  0.29999999999999999;                    ! Value Until Time 1
+
+OS:Schedule:Day,
+  {3b3e4f87-c6dd-492d-9d41-e02eb9d1bb79}, ! Handle
+  Office Bldg Equip Rule 2 Day Schedule,  ! Name
+  {ef9b682b-141e-420e-b820-3de3358cd46d}, ! Schedule Type Limits Name
+  ,                                       ! Interpolate to Timestep
+  6,                                      ! Hour 1
+  0,                                      ! Minute 1
+  0.29999999999999999,                    ! Value Until Time 1
+  8,                                      ! Hour 2
+  0,                                      ! Minute 2
+  0.40000000000000002,                    ! Value Until Time 2
+  14,                                     ! Hour 3
+  0,                                      ! Minute 3
+  0.5,                                    ! Value Until Time 3
+  17,                                     ! Hour 4
+  0,                                      ! Minute 4
+  0.34999999999999998,                    ! Value Until Time 4
+  24,                                     ! Hour 5
+  0,                                      ! Minute 5
+  0.29999999999999999;                    ! Value Until Time 5
+
+OS:Schedule:Ruleset,
+  {f13d2e18-cb70-4f82-a1f5-aea33b37694e}, ! Handle
+  Office Infil Quarter On,                ! Name
+  {ef9b682b-141e-420e-b820-3de3358cd46d}, ! Schedule Type Limits Name
+  {5a61bf14-28b0-40fc-b26d-bdf3eb32d169}, ! Default Day Schedule Name
+  {3079a9ad-6630-4040-be8d-6efce98c6e3a}, ! Summer Design Day Schedule Name
+  {50d3544a-c6c0-4331-984c-c931e3bd9ef1}; ! Winter Design Day Schedule Name
+
+OS:Schedule:Day,
+  {5a61bf14-28b0-40fc-b26d-bdf3eb32d169}, ! Handle
+  Office Infil Quarter On Default Schedule, ! Name
+  {ef9b682b-141e-420e-b820-3de3358cd46d}, ! Schedule Type Limits Name
+  ,                                       ! Interpolate to Timestep
+  6,                                      !- Hour 1
+  0,                                      !- Minute 1
+  1,                                      !- Value Until Time 1
+  22,                                     !- Hour 2
+  0,                                      !- Minute 2
+  0.25,                                   !- Value Until Time 2
+  24,                                     !- Hour 3
+  0,                                      !- Minute 3
+  1;                                      !- Value Until Time 3
+
+OS:Schedule:Day,
+  {3079a9ad-6630-4040-be8d-6efce98c6e3a}, ! Handle
+  Office Infil Quarter On Summer Design Day, ! Name
+  {ef9b682b-141e-420e-b820-3de3358cd46d}, ! Schedule Type Limits Name
+  ,                                       ! Interpolate to Timestep
+  6,                                      ! Hour 1
+  0,                                      ! Minute 1
+  1,                                      ! Value Until Time 1
+  22,                                     ! Hour 2
+  0,                                      ! Minute 2
+  0.25,                                   ! Value Until Time 2
+  24,                                     ! Hour 3
+  0,                                      ! Minute 3
+  1;                                      ! Value Until Time 3
+
+OS:Schedule:Day,
+  {50d3544a-c6c0-4331-984c-c931e3bd9ef1}, ! Handle
+  Office Infil Quarter On Winter Design Day, ! Name
+  {ef9b682b-141e-420e-b820-3de3358cd46d}, ! Schedule Type Limits Name
+  ,                                       ! Interpolate to Timestep
+  6,                                      ! Hour 1
+  0,                                      ! Minute 1
+  1,                                      ! Value Until Time 1
+  18,                                     ! Hour 2
+  0,                                      ! Minute 2
+  0.25,                                   ! Value Until Time 2
+  24,                                     ! Hour 3
+  0,                                      ! Minute 3
+  1;                                      ! Value Until Time 3
+
+OS:Schedule:Rule,
+  {209aa6e2-91d9-405a-b9b4-58bd12924290}, !- Handle
+  Office Infil Quarter On Rule 1,         !- Name
+  {f13d2e18-cb70-4f82-a1f5-aea33b37694e}, !- Schedule Ruleset Name
+  0,                                      !- Rule Order
+  {0ec176fa-a4bc-41f0-87f0-ca462ee4bc66}, !- Day Schedule Name
+  Yes,                                    !- Apply Sunday
+  No,                                     !- Apply Monday
+  No,                                     !- Apply Tuesday
+  No,                                     !- Apply Wednesday
+  No,                                     !- Apply Thursday
+  No,                                     !- Apply Friday
+  No,                                     !- Apply Saturday
+  DateRange,                              !- Date Specification Type
+  1,                                      !- Start Month
+  1,                                      !- Start Day
+  12,                                     !- End Month
+  31;                                     !- End Day
+
+OS:Schedule:Rule,
+  {9349f616-e583-4c21-81d1-33cf1be5700b}, !- Handle
+  Office Infil Quarter On Rule 2,         !- Name
+  {f13d2e18-cb70-4f82-a1f5-aea33b37694e}, !- Schedule Ruleset Name
+  1,                                      !- Rule Order
+  {3f5b8868-cd67-419c-bd07-117fd6746ef7}, !- Day Schedule Name
+  No,                                     !- Apply Sunday
+  No,                                     !- Apply Monday
+  No,                                     !- Apply Tuesday
+  No,                                     !- Apply Wednesday
+  No,                                     !- Apply Thursday
+  No,                                     !- Apply Friday
+  Yes,                                    !- Apply Saturday
+  DateRange,                              !- Date Specification Type
+  1,                                      !- Start Month
+  1,                                      !- Start Day
+  12,                                     !- End Month
+  31;                                     !- End Day
+
+OS:Schedule:Day,
+  {0ec176fa-a4bc-41f0-87f0-ca462ee4bc66}, ! Handle
+  Office Infil Quarter On Rule 1 Day Schedule, ! Name
+  {ef9b682b-141e-420e-b820-3de3358cd46d}, ! Schedule Type Limits Name
+  ,                                       ! Interpolate to Timestep
+  24,                                     ! Hour 1
+  0,                                      ! Minute 1
+  1;                                      ! Value Until Time 1
+
+OS:Schedule:Day,
+  {3f5b8868-cd67-419c-bd07-117fd6746ef7}, ! Handle
+  Office Infil Quarter On Rule 2 Day Schedule, ! Name
+  {ef9b682b-141e-420e-b820-3de3358cd46d}, ! Schedule Type Limits Name
+  ,                                       ! Interpolate to Timestep
+  6,                                      ! Hour 1
+  0,                                      ! Minute 1
+  1,                                      ! Value Until Time 1
+  18,                                     ! Hour 2
+  0,                                      ! Minute 2
+  0.25,                                   ! Value Until Time 2
+  24,                                     ! Hour 3
+  0,                                      ! Minute 3
+  1;                                      ! Value Until Time 3
+
+OS:ScheduleTypeLimits,
+  {ef9b682b-141e-420e-b820-3de3358cd46d}, ! Handle
+  Fraction,                               ! Name
+  0,                                      ! Lower Limit Value
+  1,                                      ! Upper Limit Value
+  CONTINUOUS;                             ! Numeric Type
+
+OS:ScheduleTypeLimits,
+  {7735ed71-4707-4fc3-a011-f575f01d6bab}, !- Handle
+  ActivityLevel,                          !- Name
+  0,                                      !- Lower Limit Value
+  ,                                       !- Upper Limit Value
+  Continuous,                             !- Numeric Type
+  ActivityLevel;                          !- Unit Type
+
+OS:People,
+  {de96c775-e8f5-4d58-a2e8-c00dff48b509}, !- Handle
+  189.1-2009 - Office - ClosedOffice - CZ1-3 People, !- Name
+  {51fff75a-a48f-4644-8b1a-3ec541d30ee4}, !- People Definition Name
+  {d6a68441-ec0d-4c33-b6d6-b1277d1b9cf6}, !- Space or SpaceType Name
+  ,                                       !- Number of People Schedule Name
+  ,                                       !- Activity Level Schedule Name
+  ,                                       !- Surface Name/Angle Factor List Name
+  ,                                       !- Work Efficiency Schedule Name
+  ,                                       !- Clothing Insulation Schedule Name
+  ,                                       !- Air Velocity Schedule Name
+  1;                                      !- Multiplier
+
+OS:People:Definition,
+  {51fff75a-a48f-4644-8b1a-3ec541d30ee4}, !- Handle
+  189.1-2009 - Office - ClosedOffice - CZ1-3 People Definition, !- Name
+  People/Area,                            !- Number of People Calculation Method
+  ,                                       !- Number of People {people}
+  0.0511285744793712,                     !- People per Space Floor Area {person/m2}
+  ,                                       !- Space Floor Area per Person {m2/person}
+  0.3;                                    !- Fraction Radiant
+
+OS:Lights,
+  {15478244-a432-4eac-a14c-625a20de3c69}, !- Handle
+  189.1-2009 - Office - ClosedOffice - CZ1-3 Lights, !- Name
+  {6075f4eb-9da2-4183-9497-f6f209fd53dd}, !- Lights Definition Name
+  {d6a68441-ec0d-4c33-b6d6-b1277d1b9cf6}, !- Space or SpaceType Name
+  ,                                       !- Schedule Name
+  ,                                       !- Fraction Replaceable
+  ,                                       !- Multiplier
+  General;                                !- End-Use Subcategory
+
+OS:Lights:Definition,
+  {6075f4eb-9da2-4183-9497-f6f209fd53dd}, !- Handle
+  189.1-2009 - Office - ClosedOffice - CZ1-3 Lights Definition, !- Name
+  Watts/Area,                             !- Design Level Calculation Method
+  ,                                       !- Lighting Level {W}
+  10.6562713125426,                       !- Watts per Space Floor Area {W/m2}
+  ;                                       !- Watts per Person {W/person}
+
+OS:ElectricEquipment,
+  {7743fa15-0c9d-4bbc-bb29-ecaa9524b9bc}, !- Handle
+  189.1-2009 - Office - ClosedOffice - CZ1-3 Electric Equipment, !- Name
+  {c8369698-1f2a-43db-be44-e28b56b22e25}, !- Electric Equipment Definition Name
+  {d6a68441-ec0d-4c33-b6d6-b1277d1b9cf6}, !- Space or SpaceType Name
+  ,                                       !- Schedule Name
+  ,                                       !- Multiplier
+  General;                                !- End-Use Subcategory
+
+OS:ElectricEquipment:Definition,
+  {c8369698-1f2a-43db-be44-e28b56b22e25}, !- Handle
+  189.1-2009 - Office - ClosedOffice - CZ1-3 Electric Equipment Definition, !- Name
+  Watts/Area,                             !- Design Level Calculation Method
+  ,                                       !- Design Level {W}
+  6.88890266669422,                       !- Watts per Space Floor Area {W/m2}
+  ;                                       !- Watts per Person {W/person}
+
+OS:SpaceInfiltration:DesignFlowRate,
+  {1ae02d53-21d1-4788-8d76-bbb934b9371e}, !- Handle
+  189.1-2009 - Office - ClosedOffice - CZ1-3 Infiltration, !- Name
+  {d6a68441-ec0d-4c33-b6d6-b1277d1b9cf6}, !- Space or SpaceType Name
+  ,                                       !- Schedule Name
+  Flow/ExteriorArea,                      !- Design Flow Rate Calculation Method
+  ,                                       !- Design Flow Rate {m3/s}
+  ,                                       !- Flow per Space Floor Area {m3/s-m2}
+  0.00030226,                             !- Flow per Exterior Surface Area {m3/s-m2}
+  ,                                       !- Air Changes per Hour {1/hr}
+  ,                                       !- Constant Term Coefficient
+  ,                                       !- Temperature Term Coefficient
+  ,                                       !- Velocity Term Coefficient
+  ;                                       !- Velocity Squared Term Coefficient
+

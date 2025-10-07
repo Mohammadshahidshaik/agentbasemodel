@@ -1,0 +1,16 @@
+{
+  "measure_paths": ["measures"],
+  "seed_file": "simple_model.osm",
+  "weather_file": "USA_IL_Chicago-OHare.Intl.AP.725300_TMY3.epw",
+  "steps": [
+    {
+      "measure_dir_name": "SetRunPeriod",
+      "arguments": {
+        "begin_month": 1,
+        "begin_day_of_month": 1,
+        "end_month": 12,
+        "end_day_of_month": 31
+      }
+    }
+  ]
+}

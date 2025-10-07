@@ -1,0 +1,8 @@
+[22:15:53.805099 WARN] [openstudio.osversion.VersionTranslator] Version extracted from file '3.8.0' is one increment ahead of OpenStudio Version 3.7.0. Proceeding as if these versions are the same. Use with caution.
+[22:15:53.816250 WARN] [openstudio.EpwFile] Successive data points (1986-Jan-31 to 1974-Feb-01, ending on line 753) are greater than 1 day apart in EPW file '/Users/shaikmohammadshaid/Documents/projects/opsample/USA_IL_Chicago-OHare.725300_TMY2.epw'. Data will be treated as typical (TMY)
+[22:15:53.841225 WARN] [utilities.idf.WorkspaceObject] Object of type 'Schedule:Constant' and named 'Always On Discrete', points to an object named OnOff from field 1, but that object cannot be located.
+[22:15:53.841242 WARN] [utilities.idf.WorkspaceObject] Object of type 'Schedule:Constant' and named 'Always Off Discrete', points to an object named OnOff 1 from field 1, but that object cannot be located.
+[22:15:53.841251 WARN] [utilities.idf.WorkspaceObject] Object of type 'Schedule:Constant' and named 'Always On Continuous', points to an object named Fractional from field 1, but that object cannot be located.
+[22:15:54.081969 WARN] [openstudio.workflow.OSWorkflow] EnergyPlus returned a non-zero exit code (1). Check the stdout-energyplus log
+[22:15:54.082392 FATAL] [openstudio.workflow.OSWorkflow] EnergyPlus Terminated with a Fatal Error. Check eplusout.err log.
+[22:15:54.082477 ERROR] [openstudio.workflow.OSWorkflow] Found error in state 'EnergyPlus' with message: '/Users/julien/Software/Others/OpenStudio/src/workflow/RunEnergyPlus.cpp@291 : EnergyPlus Terminated with a Fatal Error. Check eplusout.err log.'

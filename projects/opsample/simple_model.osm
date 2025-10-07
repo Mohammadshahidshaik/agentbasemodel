@@ -1,0 +1,157 @@
+
+OS:Version,
+  {a1e9b110-1e66-4ced-9ae6-6fa60be23780}, !- Handle
+  3.8.0;                                  !- Version Identifier
+
+OS:Building,
+  {3217297e-e7c6-4591-88f8-fa787694d959}, !- Handle
+  My Building,                            !- Name
+  ,                                       !- Building Sector Type
+  ,                                       !- North Axis {deg}
+  ,                                       !- Nominal Floor to Floor Height {m}
+  ,                                       !- Space Type Name
+  {c354f24d-b98a-494d-abc1-249a77f32dfc}, !- Default Construction Set Name
+  ;                                       !- Default Schedule Set Name
+
+OS:BuildingStory,
+  {a77c3dd3-de94-4c59-b3bf-30838115ab18}, !- Handle
+  My Building Story,                      !- Name
+  ,                                       !- Nominal Z Coordinate {m}
+  ,                                       !- Nominal Floor to Floor Height {m}
+  ,                                       !- Default Construction Set Name
+  ,                                       !- Default Schedule Set Name
+  ;                                       !- Group Rendering Name
+
+OS:Space,
+  {b11abca6-7900-470e-9a3d-4cce2c6dc615}, !- Handle
+  My Space,                               !- Name
+  {e642696e-fcbc-4d3e-a194-30c9fdb0b30c}, !- Space Type Name
+  ,                                       !- Default Construction Set Name
+  {889004aa-2e0b-479f-b4c4-ff7ab372b131}, !- Default Schedule Set Name
+  ,                                       !- Direction of Relative North {deg}
+  ,                                       !- X Origin {m}
+  ,                                       !- Y Origin {m}
+  ,                                       !- Z Origin {m}
+  {a77c3dd3-de94-4c59-b3bf-30838115ab18}, !- Building Story Name
+  {2c37f71f-f0b3-4519-8945-ecff69fc971b}; !- Thermal Zone Name
+
+OS:ThermalZone,
+  {2c37f71f-f0b3-4519-8945-ecff69fc971b}, !- Handle
+  My Thermal Zone,                        !- Name
+  ,                                       !- Multiplier
+  ,                                       !- Ceiling Height {m}
+  ,                                       !- Volume {m3}
+  ,                                       !- Floor Area {m2}
+  ,                                       !- Zone Inside Convection Algorithm
+  ,                                       !- Zone Outside Convection Algorithm
+  ,                                       !- Zone Conditioning Equipment List Name
+  {3228edec-200f-4cdf-a800-dbb5d314d1d7}, !- Zone Air Inlet Port List
+  {954a0797-6945-4ed3-b59f-957c0f34a7a5}, !- Zone Air Exhaust Port List
+  {33f58201-f9f6-43a5-bf89-b65bd76e7c1f}, !- Zone Air Node Name
+  {7efece54-44ff-4cf4-b457-920ffc8f1564}, !- Zone Return Air Port List
+  ,                                       !- Primary Daylighting Control Name
+  ,                                       !- Fraction of Zone Controlled by Primary Daylighting Control
+  ,                                       !- Secondary Daylighting Control Name
+  ,                                       !- Fraction of Zone Controlled by Secondary Daylighting Control
+  ,                                       !- Illuminance Map Name
+  ,                                       !- Group Rendering Name
+  ,                                       !- Thermostat Name
+  No;                                     !- Use Ideal Air Loads
+
+OS:Node,
+  {44d92fde-dd64-4713-bc13-68c00362faae}, !- Handle
+  Node 1,                                 !- Name
+  {33f58201-f9f6-43a5-bf89-b65bd76e7c1f}, !- Inlet Port
+  ;                                       !- Outlet Port
+
+OS:Connection,
+  {33f58201-f9f6-43a5-bf89-b65bd76e7c1f}, !- Handle
+  {2c37f71f-f0b3-4519-8945-ecff69fc971b}, !- Source Object
+  11,                                     !- Outlet Port
+  {44d92fde-dd64-4713-bc13-68c00362faae}, !- Target Object
+  2;                                      !- Inlet Port
+
+OS:PortList,
+  {3228edec-200f-4cdf-a800-dbb5d314d1d7}, !- Handle
+  {2c37f71f-f0b3-4519-8945-ecff69fc971b}; !- HVAC Component
+
+OS:PortList,
+  {954a0797-6945-4ed3-b59f-957c0f34a7a5}, !- Handle
+  {2c37f71f-f0b3-4519-8945-ecff69fc971b}; !- HVAC Component
+
+OS:PortList,
+  {7efece54-44ff-4cf4-b457-920ffc8f1564}, !- Handle
+  {2c37f71f-f0b3-4519-8945-ecff69fc971b}; !- HVAC Component
+
+OS:Sizing:Zone,
+  {1b5f3f35-af16-4eb7-b8cb-104b794fb954}, !- Handle
+  {2c37f71f-f0b3-4519-8945-ecff69fc971b}, !- Zone or ZoneList Name
+  SupplyAirTemperature,                   !- Zone Cooling Design Supply Air Temperature Input Method
+  14,                                     !- Zone Cooling Design Supply Air Temperature {C}
+  11.11,                                  !- Zone Cooling Design Supply Air Temperature Difference {deltaC}
+  SupplyAirTemperature,                   !- Zone Heating Design Supply Air Temperature Input Method
+  40,                                     !- Zone Heating Design Supply Air Temperature {C}
+  11.11,                                  !- Zone Heating Design Supply Air Temperature Difference {deltaC}
+  0.0085,                                 !- Zone Cooling Design Supply Air Humidity Ratio {kg-H2O/kg-air}
+  0.008,                                  !- Zone Heating Design Supply Air Humidity Ratio {kg-H2O/kg-air}
+  ,                                       !- Zone Heating Sizing Factor
+  ,                                       !- Zone Cooling Sizing Factor
+  DesignDay,                              !- Cooling Design Air Flow Method
+  ,                                       !- Cooling Design Air Flow Rate {m3/s}
+  ,                                       !- Cooling Minimum Air Flow per Zone Floor Area {m3/s-m2}
+  ,                                       !- Cooling Minimum Air Flow {m3/s}
+  ,                                       !- Cooling Minimum Air Flow Fraction
+  DesignDay,                              !- Heating Design Air Flow Method
+  ,                                       !- Heating Design Air Flow Rate {m3/s}
+  ,                                       !- Heating Maximum Air Flow per Zone Floor Area {m3/s-m2}
+  ,                                       !- Heating Maximum Air Flow {m3/s}
+  ,                                       !- Heating Maximum Air Flow Fraction
+  No,                                     !- Account for Dedicated Outdoor Air System
+  NeutralSupplyAir,                       !- Dedicated Outdoor Air System Control Strategy
+  autosize,                               !- Dedicated Outdoor Air Low Setpoint Temperature for Design {C}
+  autosize,                               !- Dedicated Outdoor Air High Setpoint Temperature for Design {C}
+  Sensible Load Only No Latent Load,      !- Zone Load Sizing Method
+  HumidityRatioDifference,                !- Zone Latent Cooling Design Supply Air Humidity Ratio Input Method
+  ,                                       !- Zone Dehumidification Design Supply Air Humidity Ratio {kgWater/kgDryAir}
+  0.005,                                  !- Zone Cooling Design Supply Air Humidity Ratio Difference {kgWater/kgDryAir}
+  HumidityRatioDifference,                !- Zone Latent Heating Design Supply Air Humidity Ratio Input Method
+  ,                                       !- Zone Humidification Design Supply Air Humidity Ratio {kgWater/kgDryAir}
+  0.005;                                  !- Zone Humidification Design Supply Air Humidity Ratio Difference {kgWater/kgDryAir}
+
+OS:ZoneHVAC:EquipmentList,
+  {8a210bf8-d750-495d-94fb-c0f38269a17d}, !- Handle
+  Zone HVAC Equipment List 1,             !- Name
+  {2c37f71f-f0b3-4519-8945-ecff69fc971b}; !- Thermal Zone
+
+OS:SpaceType,
+  {e642696e-fcbc-4d3e-a194-30c9fdb0b30c}, !- Handle
+  Space Type 1;                           !- Name
+
+OS:DefaultConstructionSet,
+  {c354f24d-b98a-494d-abc1-249a77f32dfc}, !- Handle
+  Default Construction Set 1,             !- Name
+  ,                                       !- Default Exterior Surface Constructions Name
+  ,                                       !- Default Interior Surface Constructions Name
+  ,                                       !- Default Ground Contact Surface Constructions Name
+  ,                                       !- Default Exterior SubSurface Constructions Name
+  ,                                       !- Default Interior SubSurface Constructions Name
+  ,                                       !- Interior Partition Construction Name
+  ,                                       !- Space Shading Construction Name
+  ,                                       !- Building Shading Construction Name
+  ,                                       !- Site Shading Construction Name
+  ;                                       !- Adiabatic Surface Construction Name
+
+OS:DefaultScheduleSet,
+  {889004aa-2e0b-479f-b4c4-ff7ab372b131}, !- Handle
+  Default Schedule Set 1,                 !- Name
+  ,                                       !- Hours of Operation Schedule Name
+  ,                                       !- Number of People Schedule Name
+  ,                                       !- People Activity Level Schedule Name
+  ,                                       !- Lighting Schedule Name
+  ,                                       !- Electric Equipment Schedule Name
+  ,                                       !- Gas Equipment Schedule Name
+  ,                                       !- Hot Water Equipment Schedule Name
+  ,                                       !- Infiltration Schedule Name
+  ,                                       !- Steam Equipment Schedule Name
+  ;                                       !- Other Equipment Schedule Name
+

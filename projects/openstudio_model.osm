@@ -1,0 +1,305 @@
+
+OS:Version,
+  {652d5073-7524-44b5-b6b5-fdc7a6eb281a}, !- Handle
+  3.8.0;                                  !- Version Identifier
+
+OS:Space,
+  {9a88f0fe-de9d-4503-ac58-1fb8a2ef963f}, !- Handle
+  Space 1;                                !- Name
+
+OS:ThermalZone,
+  {e19290e9-ea43-4d13-9ea0-f91f575304b2}, !- Handle
+  Thermal Zone 1,                         !- Name
+  ,                                       !- Multiplier
+  ,                                       !- Ceiling Height {m}
+  ,                                       !- Volume {m3}
+  ,                                       !- Floor Area {m2}
+  ,                                       !- Zone Inside Convection Algorithm
+  ,                                       !- Zone Outside Convection Algorithm
+  ,                                       !- Zone Conditioning Equipment List Name
+  {d95cbb6e-12e0-468a-8cb2-3eba95af8d5d}, !- Zone Air Inlet Port List
+  {68c7d34c-a0b0-496a-adbf-01f402d6432d}, !- Zone Air Exhaust Port List
+  {a7e3ce57-1a0d-4940-b746-6e5085fe407a}, !- Zone Air Node Name
+  {b0028b9a-5332-47ea-b5e0-a6ecf760d3e9}, !- Zone Return Air Port List
+  ,                                       !- Primary Daylighting Control Name
+  ,                                       !- Fraction of Zone Controlled by Primary Daylighting Control
+  ,                                       !- Secondary Daylighting Control Name
+  ,                                       !- Fraction of Zone Controlled by Secondary Daylighting Control
+  ,                                       !- Illuminance Map Name
+  ,                                       !- Group Rendering Name
+  ,                                       !- Thermostat Name
+  No;                                     !- Use Ideal Air Loads
+
+OS:Node,
+  {55a31a9a-4623-4229-8269-5def9cd2e853}, !- Handle
+  Node 1,                                 !- Name
+  {a7e3ce57-1a0d-4940-b746-6e5085fe407a}, !- Inlet Port
+  ;                                       !- Outlet Port
+
+OS:Connection,
+  {a7e3ce57-1a0d-4940-b746-6e5085fe407a}, !- Handle
+  {e19290e9-ea43-4d13-9ea0-f91f575304b2}, !- Source Object
+  11,                                     !- Outlet Port
+  {55a31a9a-4623-4229-8269-5def9cd2e853}, !- Target Object
+  2;                                      !- Inlet Port
+
+OS:PortList,
+  {d95cbb6e-12e0-468a-8cb2-3eba95af8d5d}, !- Handle
+  {e19290e9-ea43-4d13-9ea0-f91f575304b2}, !- HVAC Component
+  {ea2c0687-a398-49ad-b31e-3909d375da66}; !- Port 1
+
+OS:PortList,
+  {68c7d34c-a0b0-496a-adbf-01f402d6432d}, !- Handle
+  {e19290e9-ea43-4d13-9ea0-f91f575304b2}; !- HVAC Component
+
+OS:PortList,
+  {b0028b9a-5332-47ea-b5e0-a6ecf760d3e9}, !- Handle
+  {e19290e9-ea43-4d13-9ea0-f91f575304b2}, !- HVAC Component
+  {b1599d34-2b5c-4470-84c8-5c10d30e8105}; !- Port 1
+
+OS:Sizing:Zone,
+  {6e49995e-07c8-4ac4-a1bf-f7198ca8fa9a}, !- Handle
+  {e19290e9-ea43-4d13-9ea0-f91f575304b2}, !- Zone or ZoneList Name
+  SupplyAirTemperature,                   !- Zone Cooling Design Supply Air Temperature Input Method
+  14,                                     !- Zone Cooling Design Supply Air Temperature {C}
+  11.11,                                  !- Zone Cooling Design Supply Air Temperature Difference {deltaC}
+  SupplyAirTemperature,                   !- Zone Heating Design Supply Air Temperature Input Method
+  40,                                     !- Zone Heating Design Supply Air Temperature {C}
+  11.11,                                  !- Zone Heating Design Supply Air Temperature Difference {deltaC}
+  0.0085,                                 !- Zone Cooling Design Supply Air Humidity Ratio {kg-H2O/kg-air}
+  0.008,                                  !- Zone Heating Design Supply Air Humidity Ratio {kg-H2O/kg-air}
+  ,                                       !- Zone Heating Sizing Factor
+  ,                                       !- Zone Cooling Sizing Factor
+  DesignDay,                              !- Cooling Design Air Flow Method
+  ,                                       !- Cooling Design Air Flow Rate {m3/s}
+  ,                                       !- Cooling Minimum Air Flow per Zone Floor Area {m3/s-m2}
+  ,                                       !- Cooling Minimum Air Flow {m3/s}
+  ,                                       !- Cooling Minimum Air Flow Fraction
+  DesignDay,                              !- Heating Design Air Flow Method
+  ,                                       !- Heating Design Air Flow Rate {m3/s}
+  ,                                       !- Heating Maximum Air Flow per Zone Floor Area {m3/s-m2}
+  ,                                       !- Heating Maximum Air Flow {m3/s}
+  ,                                       !- Heating Maximum Air Flow Fraction
+  No,                                     !- Account for Dedicated Outdoor Air System
+  NeutralSupplyAir,                       !- Dedicated Outdoor Air System Control Strategy
+  autosize,                               !- Dedicated Outdoor Air Low Setpoint Temperature for Design {C}
+  autosize,                               !- Dedicated Outdoor Air High Setpoint Temperature for Design {C}
+  Sensible Load Only No Latent Load,      !- Zone Load Sizing Method
+  HumidityRatioDifference,                !- Zone Latent Cooling Design Supply Air Humidity Ratio Input Method
+  ,                                       !- Zone Dehumidification Design Supply Air Humidity Ratio {kgWater/kgDryAir}
+  0.005,                                  !- Zone Cooling Design Supply Air Humidity Ratio Difference {kgWater/kgDryAir}
+  HumidityRatioDifference,                !- Zone Latent Heating Design Supply Air Humidity Ratio Input Method
+  ,                                       !- Zone Humidification Design Supply Air Humidity Ratio {kgWater/kgDryAir}
+  0.005;                                  !- Zone Humidification Design Supply Air Humidity Ratio Difference {kgWater/kgDryAir}
+
+OS:ZoneHVAC:EquipmentList,
+  {9c7bc044-dbe0-4708-bc84-0320a169dc2f}, !- Handle
+  Zone HVAC Equipment List 1,             !- Name
+  {e19290e9-ea43-4d13-9ea0-f91f575304b2}; !- Thermal Zone
+
+OS:AirLoopHVAC,
+  {3cb89ffb-629d-49fd-84e1-0b744acfd3f8}, !- Handle
+  Air Loop HVAC 1,                        !- Name
+  ,                                       !- Controller List Name
+  {5692d970-1fb0-47ee-9cbe-24f25bff9b74}, !- Availability Schedule
+  {e37b21fc-5761-4bb3-8d60-5fc1a713c88a}, !- Availability Manager List Name
+  autosize,                               !- Design Supply Air Flow Rate {m3/s}
+  1,                                      !- Design Return Air Flow Fraction of Supply Air Flow
+  ,                                       !- Branch List Name
+  ,                                       !- Connector List Name
+  {4ddab98b-fe6b-4098-bfe3-04d55acbffc0}, !- Supply Side Inlet Node Name
+  {b69b317c-48c6-42fe-bad9-1af064d95bad}, !- Demand Side Outlet Node Name
+  {a2c0e4fd-b59b-4df4-9568-751fbd643609}, !- Demand Side Inlet Node A
+  {362b3830-029e-4199-b8dd-b7da66f7301e}, !- Supply Side Outlet Node A
+  ,                                       !- Demand Side Inlet Node B
+  ,                                       !- Supply Side Outlet Node B
+  ,                                       !- Return Air Bypass Flow Temperature Setpoint Schedule Name
+  {175e56ed-39cd-4dde-a5c0-442d5e3443cd}, !- Demand Mixer Name
+  {9696bbe8-eca4-43af-b8a0-fdb275d6363a}, !- Demand Splitter A Name
+  ,                                       !- Demand Splitter B Name
+  ;                                       !- Supply Splitter Name
+
+OS:Node,
+  {6769c7df-29d6-489c-9ae3-00d00a9773fb}, !- Handle
+  Node 2,                                 !- Name
+  {4ddab98b-fe6b-4098-bfe3-04d55acbffc0}, !- Inlet Port
+  {3e333470-d6ae-4251-93be-c55d42732654}; !- Outlet Port
+
+OS:Node,
+  {86930733-af99-41f0-89fd-fdc51dfd2be5}, !- Handle
+  Node 3,                                 !- Name
+  {3e333470-d6ae-4251-93be-c55d42732654}, !- Inlet Port
+  {362b3830-029e-4199-b8dd-b7da66f7301e}; !- Outlet Port
+
+OS:Connection,
+  {4ddab98b-fe6b-4098-bfe3-04d55acbffc0}, !- Handle
+  {3cb89ffb-629d-49fd-84e1-0b744acfd3f8}, !- Source Object
+  9,                                      !- Outlet Port
+  {6769c7df-29d6-489c-9ae3-00d00a9773fb}, !- Target Object
+  2;                                      !- Inlet Port
+
+OS:Connection,
+  {3e333470-d6ae-4251-93be-c55d42732654}, !- Handle
+  {6769c7df-29d6-489c-9ae3-00d00a9773fb}, !- Source Object
+  3,                                      !- Outlet Port
+  {86930733-af99-41f0-89fd-fdc51dfd2be5}, !- Target Object
+  2;                                      !- Inlet Port
+
+OS:Connection,
+  {362b3830-029e-4199-b8dd-b7da66f7301e}, !- Handle
+  {86930733-af99-41f0-89fd-fdc51dfd2be5}, !- Source Object
+  3,                                      !- Outlet Port
+  {3cb89ffb-629d-49fd-84e1-0b744acfd3f8}, !- Target Object
+  12;                                     !- Inlet Port
+
+OS:Node,
+  {855da189-0b94-4503-9000-b18b5b3b61a6}, !- Handle
+  Node 4,                                 !- Name
+  {a2c0e4fd-b59b-4df4-9568-751fbd643609}, !- Inlet Port
+  {3d3a412a-9a84-445f-9bc8-83c61a2e8b3a}; !- Outlet Port
+
+OS:Node,
+  {64af0873-09d5-4db6-a286-988774cbcb99}, !- Handle
+  Node 5,                                 !- Name
+  {17a4fd36-9e8b-4130-86ac-dfa8682ada4d}, !- Inlet Port
+  {b69b317c-48c6-42fe-bad9-1af064d95bad}; !- Outlet Port
+
+OS:Node,
+  {42bef30e-2991-4de7-a8a9-3dfec6e9b76f}, !- Handle
+  Node 6,                                 !- Name
+  {80469b4c-eda8-4d91-9090-7321cc8e3961}, !- Inlet Port
+  {ea2c0687-a398-49ad-b31e-3909d375da66}; !- Outlet Port
+
+OS:Connection,
+  {a2c0e4fd-b59b-4df4-9568-751fbd643609}, !- Handle
+  {3cb89ffb-629d-49fd-84e1-0b744acfd3f8}, !- Source Object
+  11,                                     !- Outlet Port
+  {855da189-0b94-4503-9000-b18b5b3b61a6}, !- Target Object
+  2;                                      !- Inlet Port
+
+OS:Connection,
+  {b69b317c-48c6-42fe-bad9-1af064d95bad}, !- Handle
+  {64af0873-09d5-4db6-a286-988774cbcb99}, !- Source Object
+  3,                                      !- Outlet Port
+  {3cb89ffb-629d-49fd-84e1-0b744acfd3f8}, !- Target Object
+  10;                                     !- Inlet Port
+
+OS:AirLoopHVAC:ZoneSplitter,
+  {9696bbe8-eca4-43af-b8a0-fdb275d6363a}, !- Handle
+  Air Loop HVAC Zone Splitter 1,          !- Name
+  {3d3a412a-9a84-445f-9bc8-83c61a2e8b3a}, !- Inlet Node Name
+  {80469b4c-eda8-4d91-9090-7321cc8e3961}; !- Outlet Node Name 1
+
+OS:AirLoopHVAC:ZoneMixer,
+  {175e56ed-39cd-4dde-a5c0-442d5e3443cd}, !- Handle
+  Air Loop HVAC Zone Mixer 1,             !- Name
+  {17a4fd36-9e8b-4130-86ac-dfa8682ada4d}, !- Outlet Node Name
+  {6173c513-8a1c-4ebc-9287-7eea010cb188}; !- Inlet Node Name 1
+
+OS:Connection,
+  {3d3a412a-9a84-445f-9bc8-83c61a2e8b3a}, !- Handle
+  {855da189-0b94-4503-9000-b18b5b3b61a6}, !- Source Object
+  3,                                      !- Outlet Port
+  {9696bbe8-eca4-43af-b8a0-fdb275d6363a}, !- Target Object
+  2;                                      !- Inlet Port
+
+OS:Connection,
+  {80469b4c-eda8-4d91-9090-7321cc8e3961}, !- Handle
+  {9696bbe8-eca4-43af-b8a0-fdb275d6363a}, !- Source Object
+  3,                                      !- Outlet Port
+  {42bef30e-2991-4de7-a8a9-3dfec6e9b76f}, !- Target Object
+  2;                                      !- Inlet Port
+
+OS:Connection,
+  {17a4fd36-9e8b-4130-86ac-dfa8682ada4d}, !- Handle
+  {175e56ed-39cd-4dde-a5c0-442d5e3443cd}, !- Source Object
+  2,                                      !- Outlet Port
+  {64af0873-09d5-4db6-a286-988774cbcb99}, !- Target Object
+  2;                                      !- Inlet Port
+
+OS:Sizing:System,
+  {5fff2a00-4075-48b3-acec-d5fe6d411695}, !- Handle
+  {3cb89ffb-629d-49fd-84e1-0b744acfd3f8}, !- AirLoop Name
+  ,                                       !- Type of Load to Size On
+  ,                                       !- Design Outdoor Air Flow Rate {m3/s}
+  0.3,                                    !- Central Heating Maximum System Air Flow Ratio
+  7,                                      !- Preheat Design Temperature {C}
+  0.008,                                  !- Preheat Design Humidity Ratio {kg-H2O/kg-Air}
+  12.8,                                   !- Precool Design Temperature {C}
+  0.008,                                  !- Precool Design Humidity Ratio {kg-H2O/kg-Air}
+  12.8,                                   !- Central Cooling Design Supply Air Temperature {C}
+  16.7,                                   !- Central Heating Design Supply Air Temperature {C}
+  ,                                       !- Sizing Option
+  Yes,                                    !- 100% Outdoor Air in Cooling
+  Yes,                                    !- 100% Outdoor Air in Heating
+  0.0085,                                 !- Central Cooling Design Supply Air Humidity Ratio {kg-H2O/kg-Air}
+  ,                                       !- Central Heating Design Supply Air Humidity Ratio {kg-H2O/kg-Air}
+  ,                                       !- Cooling Design Air Flow Method
+  ,                                       !- Cooling Design Air Flow Rate {m3/s}
+  ,                                       !- Heating Design Air Flow Method
+  ,                                       !- Heating Design Air Flow Rate {m3/s}
+  ,                                       !- System Outdoor Air Method
+  1,                                      !- Zone Maximum Outdoor Air Fraction {dimensionless}
+  0.0099676501,                           !- Cooling Supply Air Flow Rate Per Floor Area {m3/s-m2}
+  1,                                      !- Cooling Fraction of Autosized Cooling Supply Air Flow Rate
+  3.9475456e-05,                          !- Cooling Supply Air Flow Rate Per Unit Cooling Capacity {m3/s-W}
+  0.0099676501,                           !- Heating Supply Air Flow Rate Per Floor Area {m3/s-m2}
+  1,                                      !- Heating Fraction of Autosized Heating Supply Air Flow Rate
+  1,                                      !- Heating Fraction of Autosized Cooling Supply Air Flow Rate
+  3.1588213e-05,                          !- Heating Supply Air Flow Rate Per Unit Heating Capacity {m3/s-W}
+  CoolingDesignCapacity,                  !- Cooling Design Capacity Method
+  autosize,                               !- Cooling Design Capacity {W}
+  234.7,                                  !- Cooling Design Capacity Per Floor Area {W/m2}
+  1,                                      !- Fraction of Autosized Cooling Design Capacity
+  HeatingDesignCapacity,                  !- Heating Design Capacity Method
+  autosize,                               !- Heating Design Capacity {W}
+  157,                                    !- Heating Design Capacity Per Floor Area {W/m2}
+  1,                                      !- Fraction of Autosized Heating Design Capacity
+  OnOff,                                  !- Central Cooling Capacity Control Method
+  autosize;                               !- Occupant Diversity
+
+OS:Schedule:Constant,
+  {5692d970-1fb0-47ee-9cbe-24f25bff9b74}, !- Handle
+  Always On Discrete,                     !- Name
+  {5e7525e5-6910-4820-b01a-0d0efd9fbbc0}, !- Schedule Type Limits Name
+  1;                                      !- Value
+
+OS:ScheduleTypeLimits,
+  {5e7525e5-6910-4820-b01a-0d0efd9fbbc0}, !- Handle
+  OnOff,                                  !- Name
+  0,                                      !- Lower Limit Value
+  1,                                      !- Upper Limit Value
+  Discrete,                               !- Numeric Type
+  Availability;                           !- Unit Type
+
+OS:AvailabilityManagerAssignmentList,
+  {e37b21fc-5761-4bb3-8d60-5fc1a713c88a}, !- Handle
+  Air Loop HVAC 1 AvailabilityManagerAssignmentList; !- Name
+
+OS:Node,
+  {ac6273fa-dd14-4fd3-8a71-66141098eaf7}, !- Handle
+  Node 7,                                 !- Name
+  {b1599d34-2b5c-4470-84c8-5c10d30e8105}, !- Inlet Port
+  {6173c513-8a1c-4ebc-9287-7eea010cb188}; !- Outlet Port
+
+OS:Connection,
+  {ea2c0687-a398-49ad-b31e-3909d375da66}, !- Handle
+  {42bef30e-2991-4de7-a8a9-3dfec6e9b76f}, !- Source Object
+  3,                                      !- Outlet Port
+  {d95cbb6e-12e0-468a-8cb2-3eba95af8d5d}, !- Target Object
+  2;                                      !- Inlet Port
+
+OS:Connection,
+  {b1599d34-2b5c-4470-84c8-5c10d30e8105}, !- Handle
+  {b0028b9a-5332-47ea-b5e0-a6ecf760d3e9}, !- Source Object
+  2,                                      !- Outlet Port
+  {ac6273fa-dd14-4fd3-8a71-66141098eaf7}, !- Target Object
+  2;                                      !- Inlet Port
+
+OS:Connection,
+  {6173c513-8a1c-4ebc-9287-7eea010cb188}, !- Handle
+  {ac6273fa-dd14-4fd3-8a71-66141098eaf7}, !- Source Object
+  3,                                      !- Outlet Port
+  {175e56ed-39cd-4dde-a5c0-442d5e3443cd}, !- Target Object
+  3;                                      !- Inlet Port
+

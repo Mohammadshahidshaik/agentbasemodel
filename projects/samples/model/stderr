@@ -1,0 +1,2 @@
+Failed to run workflow. Last Error:
+  Found error in state 'OpenStudioMeasures' with message: 'Measure 'new_measure' reported an error with [Script argument 'space_name' is required, but the user argument does not have a value or default value set.]'

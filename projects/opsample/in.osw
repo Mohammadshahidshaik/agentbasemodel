@@ -1,0 +1,6 @@
+{
+  "seed_file": "minimal_model.osm",
+  "weather_file": "/Users/shaikmohammadshaid/Documents/projects/opsample/USA_IL_Chicago-OHare.725300_TMY2.epw",
+  "measure_paths": [],
+  "steps": []
+}

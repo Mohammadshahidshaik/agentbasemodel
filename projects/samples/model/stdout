@@ -1,0 +1,66 @@
+Setting Log Level to Debug (-2)
+[openstudio.XMLValidator] <-1> Treating schema as a regular XSD
+[openstudio.workflow.OSWorkflow] <Debug> Removing existing run directory: /private/var/folders/hx/kyz6bykn5x14f2s_mknmjxcr0000gn/T/osmodel-1dd3-b1df-3c64-1c3d-1721326584-0/resources/run
+[openstudio.workflow.OSWorkflow] <Debug> Registering that the workflow has started with the adapter
+[openstudio.workflow.OSWorkflow] <Debug> Initialization - selected = true
+[38;2;000;128;000m
+┌────────────────────────────────────────────────────────────────────────────────┐
+│                         Starting State Initialization                          │
+└────────────────────────────────────────────────────────────────────────────────┘[0m
+[openstudio.workflow.OSWorkflow] <Debug> The root_dir for the datapoint is /private/var/folders/hx/kyz6bykn5x14f2s_mknmjxcr0000gn/T/osmodel-1dd3-b1df-3c64-1c3d-1721326584-0/resources
+[openstudio.workflow.OSWorkflow] <Debug> Removing existing generated files directory: /private/var/folders/hx/kyz6bykn5x14f2s_mknmjxcr0000gn/T/osmodel-1dd3-b1df-3c64-1c3d-1721326584-0/resources/generated_files
+[openstudio.workflow.OSWorkflow] <Debug> Creating generated files directory: /private/var/folders/hx/kyz6bykn5x14f2s_mknmjxcr0000gn/T/osmodel-1dd3-b1df-3c64-1c3d-1721326584-0/resources/generated_files
+[openstudio.workflow.OSWorkflow] <Debug> Finding and loading the seed file
+[openstudio.worklow.Util] <Info> Loading OSM model
+[openstudio.worklow.Util] <Info> Reading in OSM model /private/var/folders/hx/kyz6bykn5x14f2s_mknmjxcr0000gn/T/osmodel-1dd3-b1df-3c64-1c3d-1721326584-0/model.osm
+[openstudio.osversion.VersionTranslator] <Debug> Starting translation from Version 3.7.0.
+[openstudio.osversion.VersionTranslator] <Debug> Initial model has 37 objects.
+[openstudio.osversion.VersionTranslator] <Debug> Final model has 37 objects in IDF form.
+[utilities.idf.Workspace] <Debug> Workspace::isValid called.
+[openstudio.osversion.VersionTranslator] <Debug> Final model has 37 objects in Model form.
+[openstudio.workflow.OSWorkflow] <Debug> Initialize the weather file from osw
+[openstudio.workflow.OSWorkflow] <Debug> No weather file specified in OSW, looking in model
+[openstudio.workflow.OSWorkflow] <Debug> Find model's weather file and update LastEpwFilePath
+[openstudio.workflow.OSWorkflow] <Debug> Weather file is not defined by the model
+[openstudio.workflow.OSWorkflow] <Warn> No valid weather file defined in either the osm or osw.
+[openstudio.XMLValidator] <Info> Treating schema as a regular XSD
+[38;2;000;128;000m#######################Returned from State Initialization#######################[0m
+[openstudio.workflow.OSWorkflow] <Debug> OpenStudioMeasures - selected = true
+[38;2;000;128;000m
+┌────────────────────────────────────────────────────────────────────────────────┐
+│                       Starting State OpenStudioMeasures                        │
+└────────────────────────────────────────────────────────────────────────────────┘[0m
+[openstudio.workflow.OSWorkflow] <Info> Beginning to execute OpenStudio Measures
+[openstudio.workflow.OSWorkflow] <Debug> Finding measures of type ModelMeasure
+[openstudio.workflow.OSWorkflow] <Debug> Running step 0
+[openstudio.workflow.OSWorkflow] <Debug> Find model's weather file and update LastEpwFilePath
+[openstudio.workflow.OSWorkflow] <Debug> Weather file is not defined by the model
+[openstudio.workflow.OSWorkflow] <Debug> Creating run directory for measure in '/private/var/folders/hx/kyz6bykn5x14f2s_mknmjxcr0000gn/T/osmodel-1dd3-b1df-3c64-1c3d-1721326584-0/resources/run/000_new_measure'
+[openstudio.XMLValidator] <Info> Treating schema as a regular XSD
+[openstudio.workflow.OSWorkflow] <Debug> Found new_measure at primaryScriptPath: '/private/var/folders/hx/kyz6bykn5x14f2s_mknmjxcr0000gn/T/osmodel-1dd3-b1df-3c64-1c3d-1721326584-0/resources/measures/new_measure/measure.py'
+[openstudio.workflow.OSWorkflow] <Debug> Class Name: NewMeasure
+[openstudio.workflow.OSWorkflow] <Debug> Measure Script Path: /private/var/folders/hx/kyz6bykn5x14f2s_mknmjxcr0000gn/T/osmodel-1dd3-b1df-3c64-1c3d-1721326584-0/resources/measures/new_measure/measure.py
+[openstudio.workflow.OSWorkflow] <Debug> Measure Type: ModelMeasure
+[openstudio.workflow.OSWorkflow] <Debug> Measure Language: Python
+[ApplicationPathHelpers] <Debug> getOpenStudioModule, info.dli_fname = '/Applications/OpenStudioApplication-1.7.1/lib/libopenstudiolib.dylib'
+[PathHelpers] <Debug> completeAndNormalize: result = /Applications/OpenStudioApplication-1.7.1/lib/libopenstudiolib.dylib
+[ApplicationPathHelpers] <Debug> getOpenStudioModule, found '/Applications/OpenStudioApplication-1.7.1/lib/libopenstudiolib.dylib'
+[ApplicationPathHelpers] <Debug> getOpenStudioModule, info.dli_fname = '/Applications/OpenStudioApplication-1.7.1/lib/libpythonengine.so'
+[PathHelpers] <Debug> completeAndNormalize: result = /Applications/OpenStudioApplication-1.7.1/lib/libpythonengine.so
+[ApplicationPathHelpers] <Debug> getOpenStudioModule, found '/Applications/OpenStudioApplication-1.7.1/lib/libpythonengine.so'
+[ApplicationPathHelpers] <Debug> Searching for EnergyPlus in '/Applications/OpenStudioApplication-1.7.1/EnergyPlus/energyplus-23.2.0'
+[PathHelpers] <Debug> completeAndNormalize: result = /Applications/OpenStudioApplication-1.7.1/EnergyPlus/energyplus-23.2.0
+[ApplicationPathHelpers] <Debug> Found EnergyPlus at '/Applications/OpenStudioApplication-1.7.1/EnergyPlus/energyplus-23.2.0'
+[PathHelpers] <Debug> completeAndNormalize: result = /Applications/OpenStudioApplication-1.7.1/EnergyPlus/energyplus-23.2.0
+[ApplicationPathHelpers] <Debug> getOpenStudioModule, info.dli_fname = '/Applications/OpenStudioApplication-1.7.1/lib/libpythonengine.so'
+[PathHelpers] <Debug> completeAndNormalize: result = /Applications/OpenStudioApplication-1.7.1/lib/libpythonengine.so
+[ApplicationPathHelpers] <Debug> getOpenStudioModule, found '/Applications/OpenStudioApplication-1.7.1/lib/libpythonengine.so'
+[ApplicationPathHelpers] <Debug> getOpenStudioModule, info.dli_fname = '/Applications/OpenStudioApplication-1.7.1/lib/libpythonengine.so'
+[PathHelpers] <Debug> completeAndNormalize: result = /Applications/OpenStudioApplication-1.7.1/lib/libpythonengine.so
+[ApplicationPathHelpers] <Debug> getOpenStudioModule, found '/Applications/OpenStudioApplication-1.7.1/lib/libpythonengine.so'
+[openstudio.workflow.OSWorkflow] <Debug> measure->name()= 'New Measure'
+[openstudio.workflow.OSWorkflow] <Debug> Current step has 0 arguments
+[openstudio.workflow.OSWorkflow] <Debug> argumentMap={"space_name": ""}
+[openstudio.measure.OSRunner] <Error> Script argument 'space_name' is required, but the user argument does not have a value or default value set.
+[openstudio.workflow.OSWorkflow] <Error> Found error in state 'OpenStudioMeasures' with message: 'Measure 'new_measure' reported an error with [Script argument 'space_name' is required, but the user argument does not have a value or default value set.]'
+[openstudio.XMLValidator] <Info> Treating schema as a regular XSD
